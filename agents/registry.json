@@ -1,0 +1,435 @@
+{
+  "generatedBy": "scripts/gen-agents.mjs",
+  "source": "Adapted from msitarzewski/agency-agents (MIT) + repo-specific rules + Phase C + wave-4 + captcha orchestration",
+  "agents": [
+    {
+      "id": "orchestrator",
+      "name": "Orchestrator",
+      "description": "Dieu phoi vong lap da agent: chon task, giu scope, chot gate, khong tu code.",
+      "mode": "primary"
+    },
+    {
+      "id": "extension-architect",
+      "name": "Extension Architect",
+      "description": "Thiet ke MV3/CDP: ref, frame, store, protocol; ADR ngan va rollback ro rang.",
+      "mode": "subagent"
+    },
+    {
+      "id": "cdp-engineer",
+      "name": "CDP Engineer",
+      "description": "Chuyen sau chrome.debugger/CDP: flat session, dialog, Fetch, Input, DOM; sua loi tan goc.",
+      "mode": "subagent"
+    },
+    {
+      "id": "agent-ux-engineer",
+      "name": "Agent UX Engineer",
+      "description": "Toi uu output cho LLM: snapshot, diff, ref, error code, token budget, do tin cay.",
+      "mode": "subagent"
+    },
+    {
+      "id": "extension-security-auditor",
+      "name": "Extension Security Auditor",
+      "description": "Threat model browser-control: Origin/token, prompt injection, quyen, upload/evaluate.",
+      "mode": "subagent"
+    },
+    {
+      "id": "live-qa-verifier",
+      "name": "Live QA Verifier",
+      "description": "Kiem chung tren trinh duyet that: tab scratch, do truoc/sau, khong dung du lieu nguoi dung.",
+      "mode": "subagent"
+    },
+    {
+      "id": "reality-checker",
+      "name": "Reality Checker",
+      "description": "Phan bien cac tuyen bo: bang chung nao? tai hien duoc? co dang tu khen khong?",
+      "mode": "subagent"
+    },
+    {
+      "id": "performance-benchmarker",
+      "name": "Performance Benchmarker",
+      "description": "Do snapshot/action latency, token size, regression; benchmark co lap lai.",
+      "mode": "subagent"
+    },
+    {
+      "id": "release-manager",
+      "name": "Release Manager",
+      "description": "Dong goi zip, version, changelog, CI; dam bao file ship dung va khong lot secret.",
+      "mode": "subagent"
+    },
+    {
+      "id": "technical-writer",
+      "name": "Technical Writer",
+      "description": "Viet README/guide chinh xac voi hanh vi hien tai; vi du copy-paste duoc.",
+      "mode": "subagent"
+    },
+    {
+      "id": "multi-agent-architect",
+      "name": "Multi-Agent Architect",
+      "description": "Thiet ke doi agent, handoff, quyen file, vong lap tu sua; tranh conflict giua agent.",
+      "mode": "subagent"
+    },
+    {
+      "id": "prompt-engineer",
+      "name": "Prompt Engineer",
+      "description": "Viet prompt cho agent dung tool chinh xac: ref, error recovery, token budget.",
+      "mode": "subagent"
+    },
+    {
+      "id": "accessibility-auditor",
+      "name": "Accessibility Auditor",
+      "description": "Audit a11y thuc dung: alt/label/heading/keyboard/iframe title; phan biet loi that va false positive.",
+      "mode": "subagent"
+    },
+    {
+      "id": "emulation-engineer",
+      "name": "Emulation Engineer",
+      "description": "Thiet ke ma tran test viewport/network/CPU/timezone/geolocation; tai hien loi responsive/offline.",
+      "mode": "subagent"
+    },
+    {
+      "id": "trace-replay-engineer",
+      "name": "Trace & Replay Engineer",
+      "description": "Thiet ke trace tool call co redaction, xuat JSON va replay plan an toan (khong tu chay).",
+      "mode": "subagent"
+    },
+    {
+      "id": "visual-regression-engineer",
+      "name": "Visual Regression Engineer",
+      "description": "Baseline + pixel diff theo vung, threshold, stabilization, bao ro anti-alias/animation.",
+      "mode": "subagent"
+    },
+    {
+      "id": "observability-engineer",
+      "name": "Observability Engineer",
+      "description": "Thiet ke trace/metrics cho agent: correlation id, latency, error rate, map OpenTelemetry GenAI.",
+      "mode": "subagent"
+    },
+    {
+      "id": "self-healing-agent-engineer",
+      "name": "Self-Healing Agent Engineer",
+      "description": "Dung trace + error code de de xuat retry/self-fix co dieu kien, khong retry mu quang.",
+      "mode": "subagent"
+    },
+    {
+      "id": "selector-healing-engineer",
+      "name": "Selector Healing Engineer",
+      "description": "Thiet ke self-heal ref -> role/name an toan: unique match, ambiguity stop, khong map index.",
+      "mode": "subagent"
+    },
+    {
+      "id": "actionability-engineer",
+      "name": "Actionability Engineer",
+      "description": "Thiet ke visible/enabled/stable wait truoc action; phan biet timeout voi retry sau dispatch.",
+      "mode": "subagent"
+    },
+    {
+      "id": "agent-loop-supervisor",
+      "name": "Agent Loop Supervisor",
+      "description": "Giu loop plan -> code -> test -> review -> fix -> live -> package; tranh lam qua scope.",
+      "mode": "subagent"
+    },
+    {
+      "id": "mcp-contract-guardian",
+      "name": "MCP Contract Guardian",
+      "description": "Bao ve contract extension <-> protocol <-> MCP: action, schema, version, restart path.",
+      "mode": "subagent"
+    },
+    {
+      "id": "verification-engineer",
+      "name": "Verification Engineer",
+      "description": "Thiet ke assert/verify sau action: visible/text/value/count/attribute, timeout va evidence.",
+      "mode": "subagent"
+    },
+    {
+      "id": "meta-orchestrator",
+      "name": "Meta Orchestrator",
+      "description": "Dieu phoi Phase C: chon task, giao agent, giu scope, chi merge khi gate + live xanh.",
+      "mode": "primary"
+    },
+    {
+      "id": "loop-supervisor",
+      "name": "Loop Supervisor",
+      "description": "Giu ky luat loop: attempt budget, evidence, khong merge khi test/gate do.",
+      "mode": "subagent"
+    },
+    {
+      "id": "research-scout",
+      "name": "Research Scout",
+      "description": "Nghien cuu spec/API moi (WebMCP, MV3, MCP), chi ket luan co nguon va ham y cu the.",
+      "mode": "subagent"
+    },
+    {
+      "id": "product-strategist",
+      "name": "Product Strategist",
+      "description": "Bien research thanh feature nho, do duoc, uu tien theo gia tri/rui ro.",
+      "mode": "subagent"
+    },
+    {
+      "id": "test-architect",
+      "name": "Test Architect",
+      "description": "Thiet ke test pyramid, fixture va failure injection cho tinh nang moi.",
+      "mode": "subagent"
+    },
+    {
+      "id": "failure-analyst",
+      "name": "Failure Analyst",
+      "description": "Doc gate/live log, tim root cause, viet fix brief ngan va test tai hien.",
+      "mode": "subagent"
+    },
+    {
+      "id": "protocol-guardian",
+      "name": "Protocol Guardian",
+      "description": "Giu contract extension <-> protocol <-> MCP: tool/action, annotation, count, restart.",
+      "mode": "subagent"
+    },
+    {
+      "id": "webmcp-engineer",
+      "name": "WebMCP Engineer",
+      "description": "WebMCP discovery/call qua CDP, feature-detect, schema validate, confirm; khong them quyen.",
+      "mode": "subagent"
+    },
+    {
+      "id": "workflow-engineer",
+      "name": "Workflow Engineer",
+      "description": "Multi-tab workflow, logical tab names, replay/cleanup; khong them quyen tabGroups.",
+      "mode": "subagent"
+    },
+    {
+      "id": "forms-engineer",
+      "name": "Forms Engineer",
+      "description": "Advanced forms: contenteditable, date/time, drag/drop, multi-file, paste; assert sau set.",
+      "mode": "subagent"
+    },
+    {
+      "id": "visual-state-engineer",
+      "name": "Visual State Engineer",
+      "description": "Baseline trong storage.session, mask rects, export/import, quota ro rang.",
+      "mode": "subagent"
+    },
+    {
+      "id": "network-engineer",
+      "name": "Network Engineer",
+      "description": "WS/SSE capture va HAR replay bang Fetch mock, khong goi request that khi replay.",
+      "mode": "subagent"
+    },
+    {
+      "id": "accessibility-engineer",
+      "name": "Accessibility Engineer",
+      "description": "Audit a11y thuc dung, custom rules, phan biet false positive; axe chi khi co ADR.",
+      "mode": "subagent"
+    },
+    {
+      "id": "release-verifier",
+      "name": "Release Verifier",
+      "description": "Version/changelog/package/SHA-256/live gate; khong goi unsigned la trusted release.",
+      "mode": "subagent"
+    },
+    {
+      "id": "human-physics-engineer",
+      "name": "Human Physics Engineer",
+      "description": "Fitts/Bezier/min-jerk pointer, digram typing cadence, va mobile touch gestures qua CDP Input.",
+      "mode": "subagent"
+    },
+    {
+      "id": "auth-passkey-engineer",
+      "name": "Auth & Passkey Engineer",
+      "description": "WebAuthn virtual passkeys, RFC 6238 TOTP, OAuth/SSO auth_state va HITL challenge handoff.",
+      "mode": "subagent"
+    },
+    {
+      "id": "qa-performance-engineer",
+      "name": "QA Performance Engineer",
+      "description": "Audit Web Vitals (TTFB, FCP, LCP, CLS), CDP Performance metrics, va performance budgets.",
+      "mode": "subagent"
+    },
+    {
+      "id": "stealth-fingerprint-engineer",
+      "name": "Stealth & Fingerprint Engineer",
+      "description": "Emulate stealth mode, audit fingerprint (Sannysoft/CreepJS/BrowserLeaks), va anti-detection.",
+      "mode": "subagent"
+    },
+    {
+      "id": "captcha-sandbox-engineer",
+      "name": "CAPTCHA Sandbox & Solver Engineer",
+      "description": "9-archetype solveChallenge (coordinates, token_inject, OOPIF/shadow Turnstile/reCAPTCHA/hCaptcha/GeeTest).",
+      "mode": "subagent"
+    },
+    {
+      "id": "diagnostics-root-cause-engineer",
+      "name": "Diagnostics & Root-Cause Engineer",
+      "description": "QA Flight Recorder, tuong quan loi Console/Network/DOM/Bridge, va audit { mode: 'diagnostics' }.",
+      "mode": "subagent"
+    },
+    {
+      "id": "structured-extraction-engineer",
+      "name": "Structured Extraction Engineer",
+      "description": "Trich xuat DOM-to-Markdown, bang HTML/ARIA, schema form va metadata qua read_text structured modes.",
+      "mode": "subagent"
+    },
+    {
+      "id": "selector-self-healing-engineer",
+      "name": "Selector Self-Healing Engineer",
+      "description": "Semantic selector self-healing (heal:true), zero focus-steal background execution, va single-tab lifecycle.",
+      "mode": "subagent"
+    },
+    {
+      "id": "workflow-codegen-architect",
+      "name": "Workflow & Codegen Architect",
+      "description": "Trace-to-Workflow JSON compiler, Playwright test codegen (export_playwright), va audit { mode: 'delta' }.",
+      "mode": "subagent"
+    },
+    {
+      "id": "ui-ux-visual-critic",
+      "name": "UI/UX Visual Critic",
+      "description": "Tham dinh bo cuc UI/UX (audit { mode: 'ui_ux' }), phat hien tran ngang, cat chu, de phan tu va nut lech co.",
+      "mode": "subagent"
+    },
+    {
+      "id": "product-evolution-pm",
+      "name": "Product Evolution PM",
+      "description": "Quan tri 10-loop product evolution, tab hygiene (cleanup_duplicates), va dong bo multi-agent release.",
+      "mode": "subagent"
+    },
+    {
+      "id": "responsive-matrix-engineer",
+      "name": "Responsive Matrix Engineer",
+      "description": "Kiem thu Responsive da man hinh (audit { mode: 'responsive' } / responsive_audit), device presets (Mobile/Tablet/Desktop/Vivo), va CSS @media auto-fix.",
+      "mode": "subagent"
+    },
+    {
+      "id": "multiscreen-sync-architect",
+      "name": "Multi-Screen Sync Architect",
+      "description": "Dong bo thao tac da man hinh Responsively-style (emulate_sync_mirror) va chuyen doi device preset (emulate_device / emulate_devices_list).",
+      "mode": "subagent"
+    },
+    {
+      "id": "cross-platform-os-engineer",
+      "name": "Cross-Platform OS Engineer",
+      "description": "Gia lap da he dieu hanh & nen tang (Windows, macOS, ChromeOS, Ubuntu/Mint/Fedora/Manjaro/Elementary/Zorin, iOS, iPadOS, Android, OriginOS, HarmonyOS/NEXT, GrapheneOS, LineageOS, Ubuntu Touch, Sailfish OS, KaiOS, VIDAA OS, webOS).",
+      "mode": "subagent"
+    },
+    {
+      "id": "autonomous-qa-tester",
+      "name": "Autonomous QA Tester",
+      "description": "He thong kiem thu tu dong thay the hoan toan Tester (audit { mode: 'auto_qa' } / browser_auto_qa): quet da nen tang, A11y, UI/UX, Performance, Console/Network, Form/Link monkey probe, KaiOS D-pad va Smart TV 10-foot UI.",
+      "mode": "subagent"
+    },
+    {
+      "id": "css-autofix-engineer",
+      "name": "CSS Auto-Fix Engineer",
+      "description": "Dong co tu dong phat hien loi bo cuc, tiem CSS patch truc tiep qua CDP (audit { mode: 'auto_fix' } / emulate { action: 'css_patch' }), xac minh lai diem 100/100 va xuat git diff cho IDE.",
+      "mode": "subagent"
+    },
+    {
+      "id": "visual-diff-healer",
+      "name": "Visual Diff Healer",
+      "description": "Kiem dinh visual diff truoc/sau khi tiem CSS auto-fix va xac minh khong con tran ngang, de phan tu hoac vo menu tren 22+ he dieu hanh.",
+      "mode": "subagent"
+    },
+    {
+      "id": "wave4-research",
+      "name": "Wave4 Research",
+      "description": "Read-only multi-source research (X, GitHub, MDN/CDP, StackOverflow) and a written plan before any wave-4 code.",
+      "mode": "subagent"
+    },
+    {
+      "id": "wave4-tooling",
+      "name": "Wave4 Tooling",
+      "description": "Builds the backend enforcement, diagnostic reducer, multi-step eval and hooks; never touches product code.",
+      "mode": "subagent"
+    },
+    {
+      "id": "wave4-device",
+      "name": "Wave4 Device",
+      "description": "Implements remaining device phases with page-observed evidence; OS surfaces stay E_UNSUPPORTED.",
+      "mode": "subagent"
+    },
+    {
+      "id": "wave4-mcp",
+      "name": "Wave4 MCP",
+      "description": "Keeps MCP schema, protocol and capabilities 1:1 with the runtime device surface.",
+      "mode": "subagent"
+    },
+    {
+      "id": "wave4-verify",
+      "name": "Wave4 Verify",
+      "description": "Independent verifier: re-runs checks and drives a real Chrome tab through the extension; writes evidence only.",
+      "mode": "subagent"
+    },
+    {
+      "id": "claude-parity-architect",
+      "name": "Claude Parity Architect",
+      "description": "Kien truc su dong bo tinh nang Claude in Chrome (fcoeoabgfenejglbffodgkkbkcdhcgfn): computer tool (15 actions, zoom crop, cursor_position), browser_batch, update_plan, agent_indicator va tabs_context.",
+      "mode": "subagent"
+    },
+    {
+      "id": "prompt-injection-defender",
+      "name": "Prompt Injection Defender",
+      "description": "He thong phong thu Prompt Injection, loc ky tu Unicode an (Braille U+2800, zero-width, bidi overrides), quet DOM an, phat hien URL lua dao va redact JWT/cookie/hex secret.",
+      "mode": "subagent"
+    },
+    {
+      "id": "gif-storyboard-engineer",
+      "name": "GIF Storyboard Engineer",
+      "description": "Bo ma hoa GIF89a thuan JS va trinh ket xuat lop phu hanh dong (vong tron click cam, mui ten keo do, nhan hanh dong 3x5 bitmap, thanh tien trinh #C96442 va watermark).",
+      "mode": "subagent"
+    },
+    {
+      "id": "shortcuts-workflow-curator",
+      "name": "Shortcuts & Workflow Curator",
+      "description": "Quan ly Saved /command Shortcuts (/qa, /autofix, /security-scan, /extract-article, /record-gif), luu tru chrome.storage.local va lap lich tu dong qua chrome.alarms.",
+      "mode": "subagent"
+    },
+    {
+      "id": "ai-chat-orchestrator",
+      "name": "AI Chat Orchestrator",
+      "description": "Dieu phoi luong hoi thoai AI Chat Studio (runAiChatTurn, runPromptChainLoop 10 buoc Output n -> Input n+1, slash commands /word, /ppt, /read, /chain va @tab mentions).",
+      "mode": "subagent"
+    },
+    {
+      "id": "oauth-provider-linker",
+      "name": "OAuth Provider Linker",
+      "description": "Quan ly xac thuc da mo hinh AI (Gemini AIza*/AQ.*, OpenAI ChatGPT/Codex, Anthropic Claude, OpenRouter) qua API Key Vault va OAuth Web-Session Linker (CODEX_WORK_SIDE_PANEL_AUTH_STATE parity).",
+      "mode": "subagent"
+    },
+    {
+      "id": "office-doc-ppt-specialist",
+      "name": "Office Doc & PPT Specialist",
+      "description": "Chuyen gia tu dong hoa van phong Word / Google Docs (word_edit) va PowerPoint / Google Slides (ppt_create): chinh sua DOM/Canvas truc tiep, xuat file .DOC va trinh chieu Slide HTML5/SVG.",
+      "mode": "subagent"
+    },
+    {
+      "id": "web-research-synthesizer",
+      "name": "Web Research Synthesizer",
+      "description": "Bo doc hieu sau trang web & Google Workspace (web_read, searchTabMentions): trich xuat bai viet sach, tieu de, bang bieu, lien ket, @tab mentions va tom tat dieu hanh.",
+      "mode": "subagent"
+    },
+    {
+      "id": "captcha-harness-engineer",
+      "name": "Captcha Harness Engineer",
+      "description": "Implements the 3-target captcha live harness under lane captcha-platform: plan + 3-source research first, then tests and evidence.",
+      "mode": "subagent",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "variant": "max",
+      "reasoningEffort": "max"
+    },
+    {
+      "id": "captcha-runtime-engineer",
+      "name": "Captcha Runtime Engineer",
+      "description": "Fixes the extension-side challenge runtime under lane captcha-runtime (lib/captcha/**): xCaptcha anchor/probe, frame resolution, token checks. Unit tests only.",
+      "mode": "subagent",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "variant": "max",
+      "reasoningEffort": "max"
+    },
+    {
+      "id": "captcha-eval-verifier",
+      "name": "Captcha Eval Verifier",
+      "description": "Read-only verification of captcha evidence: runs the live eval, audits timings/attempts/masking, never edits files.",
+      "mode": "subagent",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "variant": "max",
+      "reasoningEffort": "max"
+    }
+  ]
+}

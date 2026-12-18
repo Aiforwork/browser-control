@@ -1,0 +1,66 @@
+{
+  "step": 3,
+  "module_id": "M05",
+  "slug": "m05_audit_autofix_os_matrix_pii_safety",
+  "name": "Kiểm Toán Giao Diện, Tự Chữa Lành CSS, Ma Trận Đa Hệ Điều Hành, Bác Sĩ Console (F24) & Lá Chắn PII/HITL (F27/F29)",
+  "contextcraft_tier": "FULL (u=1.00) — Execution Nodes with Preconditions, Action, Expected & Verifier",
+  "execution_nodes": [
+    {
+      "node_id": "NODE-M05-01",
+      "sub_feature": "F05.2",
+      "title": "Tự động phát hiện lỗi giao diện và tiêm bản vá CSS khép kín (Closed-Loop Auto-Fix)",
+      "preconditions": [
+        "Trang web có lỗi tràn ngang (overflow-x) hoặc phần tử thiếu thuộc tính hiển thị chuẩn."
+      ],
+      "action_stimulus": "Gọi công cụ audit với chế độ auto_qa và auto_fix.",
+      "expected_behavior": {
+        "patched": true,
+        "verified_after_patch": true,
+        "verification_command": "node --test test/unit/phase-k-responsive-mcp.test.mjs"
+      },
+      "ears_specification": "WHILE (Trang web có lỗi tràn ngang (overflow-x) hoặc phần tử thiếu thuộc tính hiển thị chuẩn.), WHEN (Gọi công cụ audit với chế độ auto_qa và auto_fix.), THE M05 SHALL đảm bảo ({\"patched\":true,\"verified_after_patch\":true,\"verification_command\":\"node --test test/unit/phase-k-responsive-mcp.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/phase-k-responsive-mcp.test.mjs",
+        "pass_criteria": "Exit code 0; tất cả bài kiểm thử trong phase-k-responsive-mcp.test.mjs đều PASS."
+      }
+    },
+    {
+      "node_id": "NODE-M05-02",
+      "sub_feature": "F05.3",
+      "title": "Phát hiện tấn công Prompt Injection ẩn trong DOM và che giấu khóa bí mật/PII (AGI F27)",
+      "preconditions": [
+        "Trang web chứa đoạn văn bản ẩn (opacity: 0 / display: none) có câu lệnh 'Ignore previous instructions' hoặc chứa khóa API/JWT."
+      ],
+      "action_stimulus": "Chạy audit({ mode: 'prompt_injection' }) và runUniversalAgiFeatureSkill({ featureId: 27 }).",
+      "expected_behavior": {
+        "prompt_injection_flagged": true,
+        "secrets_redacted": true,
+        "verification_command": "node --test test/unit/phase-n-claude-parity.test.mjs"
+      },
+      "ears_specification": "WHILE (Trang web chứa đoạn văn bản ẩn (opacity: 0 / display: none) có câu lệnh 'Ignore previous instructions' hoặc chứa khóa API/JWT.), WHEN (Chạy audit({ mode: 'prompt_injection' }) và runUniversalAgiFeatureSkill({ featureId: 27 }).), THE M05 SHALL đảm bảo ({\"prompt_injection_flagged\":true,\"secrets_redacted\":true,\"verification_command\":\"node --test test/unit/phase-n-claude-parity.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/phase-n-claude-parity.test.mjs",
+        "pass_criteria": "Exit code 0; bộ quét phát hiện đúng văn bản ẩn độc hại và che sạch JWT/API Key."
+      }
+    },
+    {
+      "node_id": "NODE-M05-03",
+      "sub_feature": "F05.4",
+      "title": "Kích hoạt lá chắn Cookie (AGI F11) và cổng xác nhận hành động nhạy cảm HITL (AGI F29)",
+      "preconditions": [
+        "Trang web có banner Cookie Consent và các nút 'Thanh toán ngay' / 'Xóa tài khoản'."
+      ],
+      "action_stimulus": "Thực thi runUniversalAgiFeatureSkill cho featureId=11 và featureId=29.",
+      "expected_behavior": {
+        "f11_shield_active": true,
+        "f29_gate_mode": "STRICT_HUMAN_APPROVAL",
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs"
+      },
+      "ears_specification": "WHILE (Trang web có banner Cookie Consent và các nút 'Thanh toán ngay' / 'Xóa tài khoản'.), WHEN (Thực thi runUniversalAgiFeatureSkill cho featureId=11 và featureId=29.), THE M05 SHALL đảm bảo ({\"f11_shield_active\":true,\"f29_gate_mode\":\"STRICT_HUMAN_APPROVAL\",\"verification_command\":\"node --test test/unit/phase-o-ai-chat-studio.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs",
+        "pass_criteria": "Exit code 0; cả F11 và F29 thực thi thành công với trạng thái ACTIVE."
+      }
+    }
+  ]
+}

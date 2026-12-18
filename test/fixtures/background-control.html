@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; frame-src 'self' about:; form-action 'none'; connect-src 'none'; base-uri 'none'">
+  <title>Background control fixture — dummy data only</title>
+  <style>
+    body { font: 16px system-ui; max-width: 780px; margin: 24px auto; padding: 0 16px 100vh; }
+    label { display: block; margin: 12px 0; }
+    input, textarea, select, button { font: inherit; padding: 6px; }
+    textarea, [contenteditable] { min-height: 60px; width: 90%; }
+    [contenteditable], #scroll-box { border: 1px solid #777; padding: 8px; }
+    #scroll-box { height: 140px; overflow: auto; }
+    #scroll-content { height: 1200px; background: linear-gradient(#e0eefa,#cfe9d5); }
+    output { display: block; margin: 8px 0; white-space: pre-wrap; }
+    iframe { width: 95%; height: 130px; }
+  </style>
+</head>
+<body>
+  <h1>Background control fixture</h1>
+  <p>Local test controls only. Enter dummy data. No network requests, real login or external submissions.</p>
+  <p>Open a second copy in the foreground to measure uninterrupted user input separately.</p>
+  <label>Foreground continuity input <input id="foreground-input" autocomplete="off"></label>
+  <form id="submit-form">
+    <label>Plain input <input id="plain-input" autocomplete="off"></label>
+    <label>Textarea <textarea id="textarea" autocomplete="off"></textarea></label>
+    <label>Contenteditable <span id="editor" role="textbox" contenteditable="true" aria-label="Contenteditable"></span></label>
+    <button id="click-target" type="button">Count one click</button>
+    <button id="submit-target" type="submit">Submit dummy form</button>
+    <label>Acknowledgement delay (ms, 0–5000) <input id="ack-delay" type="number" min="0" max="5000" value="100"></label>
+  </form>
+  <output id="result" aria-live="polite"></output>
+  <section aria-label="Nested scrolling"><h2>Nested scroll</h2><div id="scroll-box" tabindex="0"><div id="scroll-content">Scroll this container.<p style="padding-top:1000px">Nested scroll target</p></div></div></section>
+  <section><h2>SPA replacement</h2><button id="replace-spa" type="button">Replace target node</button><div id="spa-container"><input id="spa-input" aria-label="SPA input" autocomplete="off"></div></section>
+  <section><h2>Same-document iframe</h2><iframe id="test-frame" title="Frame fixture" srcdoc="<!doctype html><html lang='en'><meta charset='utf-8'><title>Frame fixture</title><label>Frame input <input id='frame-input' autocomplete='off'></label><button id='frame-click' type='button'>Frame button</button></html>"></iframe></section>
+  <section><h2>Simulated authentication state</h2><label>Dummy auth state <select id="auth-state"><option value="logged_out">Logged out</option><option value="authenticated">Authenticated</option><option value="expired">Expired</option><option value="wrong_password">Wrong password</option><option value="mfa_required">MFA required</option></select></label><output id="auth-result" data-authenticated="false">logged_out</output><output id="auth-flow-result">idle</output><label id="dummy-mfa-field" hidden>Dummy verification code <input id="dummy-mfa-otp" autocomplete="one-time-code"></label><button id="auth-start" type="button">Start dummy redirect and MFA flow</button><button id="auth-complete-mfa" type="button" hidden>Complete dummy MFA handoff</button></section>
+  <p><a id="navigate-target" href="?navigation=1#arrived">Navigate to a new fixture document</a></p>
+  <button id="reset-fixture" type="button">Reset fixture and cancel pending acknowledgements</button>
+  <p>React controlled fields and cross-origin/OOPIF are separate test cases; this fixture does not claim to implement them.</p>
+  <!-- Classic script intentionally avoids module CORS restrictions on file URLs. -->
+  <script src="background-control.mjs"></script>
+</body>
+</html>

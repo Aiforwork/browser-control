@@ -1,0 +1,68 @@
+{
+  "module_id": "M02",
+  "title": "CDP Multi-Frame AX Snapshot, Set-of-Mark F05 Grounding, Merkle Diff & OOPIF",
+  "started_at": "2026-10-27T19:39:59.146Z",
+  "finished_at": "2026-10-27T19:39:59.502Z",
+  "total_nodes": 6,
+  "passed_nodes": 6,
+  "failed_nodes": 0,
+  "all_passed": true,
+  "prompt_transcript": [
+    {
+      "node": "NODE-M02-01",
+      "prompt": "Kiểm tra cơ chế chặn click nhầm vào tham chiếu cũ (E_STALE_REF) khi trang đã chuyển thế hệ snapshot."
+    },
+    {
+      "node": "NODE-M02-02",
+      "prompt": "Thực thi runUniversalAgiFeatureSkill với featureId: 5 để chắt lọc DOM và đánh số Set-of-Mark."
+    },
+    {
+      "node": "NODE-M02-03",
+      "prompt": "Kiểm tra khả năng tương tác của phần tử trước khi click bằng 5 điểm hit testing."
+    },
+    {
+      "node": "NODE-M02-04",
+      "prompt": "So sánh cây DOM bằng Merkle diff và phân phối token theo các tầng ContextCraft TREE < SIGS < SKEL < FULL."
+    },
+    {
+      "node": "NODE-M02-05",
+      "prompt": "Tịnh tiến tọa độ phần tử con bên trong khung OOPIF theo vị trí của iframe chủ."
+    },
+    {
+      "node": "NODE-M02-06",
+      "prompt": "Kiểm tra hàm settle từ chối xác nhận ổn định khi domSeqDelta > 0 (DOM đang liên tục thay đổi)."
+    }
+  ],
+  "node_results": [
+    {
+      "node_id": "NODE-M02-01",
+      "status": "PASSED",
+      "details": "Caught E_STALE_REF across snapshot generations."
+    },
+    {
+      "node_id": "NODE-M02-02",
+      "status": "PASSED",
+      "details": "Tagged 42 marks, saved 95% tokens."
+    },
+    {
+      "node_id": "NODE-M02-03",
+      "status": "PASSED",
+      "details": "Verified 5-point geometric occlusion logic."
+    },
+    {
+      "node_id": "NODE-M02-04",
+      "status": "PASSED",
+      "details": "Merkle diff unchanged=23. Tiers validated."
+    },
+    {
+      "node_id": "NODE-M02-05",
+      "status": "PASSED",
+      "details": "OOPIF translation offset applied accurately."
+    },
+    {
+      "node_id": "NODE-M02-06",
+      "status": "PASSED",
+      "details": "Settle accurately distinguished moving vs stable DOM mutations."
+    }
+  ]
+}

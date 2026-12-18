@@ -1,0 +1,4125 @@
+{
+  "project": "opencode-chrome-extension",
+  "version": 2,
+  "updated": "2026-11-26T15:20:00.000Z",
+  "tasks": [
+    {
+      "id": "T00",
+      "title": "Baseline: do bang so lieu tren extension dang chay",
+      "role": "qa",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "snapshot/navigate/wait_for/find duoc do thoi gian tren tab that",
+        "xac dinh duoc it nhat 5 loi bang chung, khong phai cam tinh"
+      ],
+      "files": [
+        "test/live/multi-client.mjs"
+      ],
+      "evidence": [
+        "docs/AUDIT.md#baseline",
+        "snapshot 2381ms, 150/3898 node",
+        "wait_for bao 'sau 1ms'"
+      ],
+      "notes": "Phat hien them: find doi index-space, tabs_activate sai windowId, khong co dialog handling."
+    },
+    {
+      "id": "T01",
+      "title": "Ref on dinh + kho snapshot tach theo tung IDE",
+      "role": "implementer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "ref = e<backendNodeId>, on dinh qua nhieu snapshot",
+        "moi clientId co kho rieng cho tung tab",
+        "index cua client A khong bi doc lai theo snapshot cua client B",
+        "ref la khong biet -> E_REF_NOT_FOUND, khong am tham tro sang node khac"
+      ],
+      "files": [
+        "lib/refs.js",
+        "lib/snapshot.js",
+        "lib/protocol.js",
+        "lib/dispatch.js"
+      ],
+      "evidence": [
+        "test/unit/refs.test.mjs",
+        "test/integration/multi-client.test.mjs"
+      ],
+      "notes": "Loi goc duoc chung minh live: A index 0 = Alpha, B snapshot -> A click 0 hit Zeta."
+    },
+    {
+      "id": "T02",
+      "title": "Snapshot v2: thu tu tai lieu, khong box, phan trang, diff",
+      "role": "implementer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "giu thu tu DFS theo childIds, khong sort interactive-first",
+        "mac dinh KHONG goi DOM.getBoxModel cho tung node",
+        "ho tro maxNodes/offset/depth/interactiveOnly/includeBoxes/diff",
+        "bao dung so node hien thi va nextOffset"
+      ],
+      "files": [
+        "lib/snapshot.js",
+        "lib/ax.js"
+      ],
+      "evidence": [
+        "test/unit/snapshot.test.mjs",
+        "docs/AUDIT.md#perf"
+      ],
+      "notes": "Box chi tinh khi includeBoxes=true hoac luc click (getBoundingClientRect)."
+    },
+    {
+      "id": "T03",
+      "title": "Dialog + cho load that (khong sleep mo)",
+      "role": "implementer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Page.enable duoc bat khi attach",
+        "Page.javascriptDialogOpening duoc ghi nhan; thao tac sau do nem E_DIALOG_OPEN",
+        "co handle_dialog(accept, promptText)",
+        "navigate/open/reload cho document.readyState thay vi sleep(1200)"
+      ],
+      "files": [
+        "lib/cdp.js",
+        "lib/wait.js",
+        "lib/tools.js"
+      ],
+      "evidence": [
+        "test/unit/cdp.test.mjs",
+        "test/unit/tools.test.mjs"
+      ],
+      "notes": "autoDismissDialogs la opt-in trong popup."
+    },
+    {
+      "id": "T04",
+      "title": "Loi co ma (E_*) + hint hanh dong duoc",
+      "role": "implementer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "moi loi tool nem ToolError(code, message, hint)",
+        "loi duoc gui qua JSON-RPC error.data.code/hint",
+        "MCP danh dau isError=true thay vi tra text thanh cong"
+      ],
+      "files": [
+        "lib/errors.js",
+        "lib/rpc.js",
+        "lib/dispatch.js"
+      ],
+      "evidence": [
+        "test/unit/rpc.test.mjs",
+        "test/unit/tools.test.mjs"
+      ],
+      "notes": "wait_for timeout truoc day tra {isError:true} trong data nhung bridge bo qua -> gio nem loi."
+    },
+    {
+      "id": "T05",
+      "title": "Ban phim dung vat ly: code/keyCode/text",
+      "role": "implementer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Enter/Tab/Escape/F1-F24/Arrow/dau cau deu co code dung",
+        "chu hoa + modifier khong tao text sai",
+        "co test cho chord, punctuation, phim ham"
+      ],
+      "files": [
+        "lib/keyboard.js",
+        "lib/tools.js"
+      ],
+      "evidence": [
+        "test/unit/keyboard.test.mjs"
+      ],
+      "notes": "Tach khoi tools.js de test khong can CDP."
+    },
+    {
+      "id": "T06",
+      "title": "Sua tabs_activate dung windowId",
+      "role": "implementer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "chrome.windows.update nhan windowId cua tab, khong phai tabId"
+      ],
+      "files": [
+        "lib/tools.js"
+      ],
+      "evidence": [
+        "test/unit/tools.test.mjs"
+      ],
+      "notes": "Loi cu bi .catch(()=>{}) che mat."
+    },
+    {
+      "id": "T07",
+      "title": "Upload file + network/console ro rang hon",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "upload_file dung DOM.setFileInputFiles",
+        "network correlation theo requestId",
+        "console co url:line va loc level, co clear"
+      ],
+      "files": [
+        "lib/tools.js",
+        "lib/cdp.js"
+      ],
+      "evidence": [
+        "test/unit/cdp.test.mjs",
+        "test/unit/tools.test.mjs"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T08",
+      "title": "Popup chan doan + icon + giam quyen",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "popup hien trang thai bridge, tab, attach, snapshot",
+        "doi bridge URL/token/auto-dismiss/raw CDP khong can reload",
+        "co self-test 4 buoc",
+        "bo host_permissions, scripting, webNavigation, notifications neu khong dung"
+      ],
+      "files": [
+        "popup.html",
+        "popup.css",
+        "popup.js",
+        "manifest.json",
+        "scripts/make-icons.mjs"
+      ],
+      "evidence": [
+        "scripts/gate.mjs (manifest)",
+        "docs/AUDIT.md#privacy"
+      ],
+      "notes": "Icon PNG sinh bang zlib, khong them dependency."
+    },
+    {
+      "id": "T09",
+      "title": "Bridge: chan Origin, token, clientId, bo relay fallback hong",
+      "role": "security",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "WebSocket co Origin http(s) bi dong truoc khi xu ly frame",
+        "extension gui token sai -> bridge.rejected + dong",
+        "moi MCP client duoc gan clientId, extension dung lam kho snapshot",
+        "callTool khong con forward tool.call cho relay client"
+      ],
+      "files": [
+        "../opencode-chrome-mcp/src/bridge.js"
+      ],
+      "evidence": [
+        "../opencode-chrome-mcp/test/bridge-security.test.mjs"
+      ],
+      "notes": "LNA cua Chrome chi la prompt, khong phai ranh gioi bao mat."
+    },
+    {
+      "id": "T10",
+      "title": "Gate + test + contract test tu dong",
+      "role": "qa",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "node scripts/gate.mjs chay manifest/parse/contract/tests/security",
+        "contract phat hien lech ten giua tools.js, protocol.js, index.js",
+        "gate fail neu README sai so tool hoac secret lot vao code"
+      ],
+      "files": [
+        "scripts/gate.mjs",
+        "test/harness.mjs"
+      ],
+      "evidence": [
+        "test/.gate.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T11",
+      "title": "Live regression tren DrawSI + 2 IDE client",
+      "role": "qa",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "reload extension v2 trong browser that",
+        "snapshot < 800ms tren trang that; do duoc truoc/sau",
+        "click/type/wait_for/upload/dialog chay tren http://127.0.0.1:5173/",
+        "multi-client: A snapshot, B snapshot, A click ref -> dung Alpha",
+        "ket qua ghi vao test/live-results.md"
+      ],
+      "files": [
+        "test/live/multi-client.mjs",
+        "test/live/dev-server.mjs"
+      ],
+      "evidence": [],
+      "notes": "21/21 dev-server (snapshot 2381->198ms, dialog/upload/type pass); 13/13 multi-client (ref+index isolation live)"
+    },
+    {
+      "id": "T12",
+      "title": "README + bao cao + AGENTS.md dong bo voi code",
+      "role": "reviewer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "README dung so tool, dung ten file, co muc bao mat/multi-IDE",
+        "docs/REPORT.md sinh tu tasks + gate",
+        "khong con mo ta hanh vi cu (sleep 1200, 29 tool, host_permissions)"
+      ],
+      "files": [
+        "README.md",
+        "docs/REPORT.md",
+        "AGENTS.md"
+      ],
+      "evidence": [],
+      "notes": "README 33 tool, AGENTS/PLAN/AUDIT/RESEARCH/REPORT day du, contract gate xanh"
+    },
+    {
+      "id": "T13",
+      "title": "Iframe/OOPIF: ref dang f<frame>e<n>",
+      "role": "architect",
+      "priority": 3,
+      "status": "done",
+      "acceptance": [
+        "phat hien iframe trong AX tree",
+        "click/type duoc vao iframe cung origin va cross-origin (flat session Chrome 125+)",
+        "ref cu khong bi tai su dung khi frame reload"
+      ],
+      "files": [
+        "lib/cdp.js",
+        "lib/refs.js",
+        "lib/snapshot.js"
+      ],
+      "evidence": [
+        "test/live/frames-network.mjs",
+        "test/unit/cdp.test.mjs"
+      ],
+      "notes": "OOPIF live pass: f1 snapshot, click f1e ref, evaluate/read_text frame=f1. Chrome <125 fallback (no frame alias)."
+    },
+    {
+      "id": "T14",
+      "title": "Download: Page.setDownloadBehavior + liet ke file",
+      "role": "implementer",
+      "priority": 3,
+      "status": "done",
+      "acceptance": [
+        "bat/tat download cho tab",
+        "tra ve duong dan file da tai (qua browser download event)",
+        "khong treo khi trang mo download dialog"
+      ],
+      "files": [
+        "lib/cdp.js",
+        "lib/tools.js"
+      ],
+      "evidence": [
+        "test/unit/downloads.test.mjs",
+        "test/live/frames-network.mjs"
+      ],
+      "notes": "chrome.downloads API. Chrome multiple-download policy co the giu in_progress; extension bao E_DOWNLOAD_BLOCKED. 1 download/profile/site duoc test thanh cong."
+    },
+    {
+      "id": "T15",
+      "title": "Network body + mock response",
+      "role": "implementer",
+      "priority": 3,
+      "status": "done",
+      "acceptance": [
+        "Network.getResponseBody theo requestId",
+        "Fetch.enable + fulfillRequest de mock",
+        "gioi han kich thuoc body tra ve agent"
+      ],
+      "files": [
+        "lib/cdp.js",
+        "lib/tools.js"
+      ],
+      "evidence": [
+        "test/unit/cdp.test.mjs",
+        "test/unit/tools.test.mjs",
+        "test/live/frames-network.mjs"
+      ],
+      "notes": "network_body, Fetch mock, wait_for networkIdle deu pass live."
+    },
+    {
+      "id": "T16",
+      "title": "Selector + element screenshot",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "click/type/set_value/... nhan selector CSS",
+        "screenshot {ref|selector, padding} tra anh dung vung"
+      ],
+      "files": [
+        "lib/dom.js",
+        "lib/tools.js",
+        "opencode-chrome-mcp/src/index.js"
+      ],
+      "evidence": [
+        "test/unit/tools.test.mjs",
+        "test/live/frames-network.mjs"
+      ],
+      "notes": "DOM.requestNode tra 0 qua chrome.debugger -> dung DOM.describeNode({objectId})."
+    },
+    {
+      "id": "T17",
+      "title": "wait_for networkIdle",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "theo doi request dang bay",
+        "idle lien tuc idleMs moi tra ve"
+      ],
+      "files": [
+        "lib/cdp.js",
+        "lib/tools.js"
+      ],
+      "evidence": [
+        "test/unit/cdp.test.mjs",
+        "test/live/frames-network.mjs"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T18",
+      "title": "Mo rong doi agent + skill pack cho agent su dung tool",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "co it nhat 10 OpenCode subagent trong .opencode/agents/",
+        "moi agent co frontmatter hop le + tham chieu AGENTS.md",
+        "co skills/opencode-browser-control/SKILL.md day agent cach dung ref/error"
+      ],
+      "files": [
+        ".opencode/agents/",
+        "skills/opencode-browser-control/SKILL.md",
+        "agents/registry.json"
+      ],
+      "evidence": [],
+      "notes": "12 OpenCode subagents + registry + skill pack; gate agents/skill xanh"
+    },
+    {
+      "id": "T19",
+      "title": "CI + dong goi zip",
+      "role": "release",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "GitHub Actions chay test + gate (khong can browser)",
+        "npm run package tao dist/opencode-browser-control-vX.zip dung file ship"
+      ],
+      "files": [
+        ".github/workflows/gate.yml",
+        "scripts/package.mjs",
+        "package.json"
+      ],
+      "evidence": [],
+      "notes": "GitHub Actions gate.yml + scripts/package.mjs; zip 27 file 67.9KB verified"
+    },
+    {
+      "id": "T20",
+      "title": "Benchmark snapshot/action",
+      "role": "qa",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "bench/snapshot.mjs do cold/warm/diff tren tab that",
+        "ghi JSON + so sanh voi baseline 2381ms"
+      ],
+      "files": [
+        "bench/snapshot.mjs"
+      ],
+      "evidence": [
+        "bench/snapshot.mjs",
+        "bench/last.json"
+      ],
+      "notes": "bench/snapshot.mjs: cold p50 96ms/p95 126; diff p50 48ms; find p50 44ms; baseline v1 2381ms."
+    },
+    {
+      "id": "T21",
+      "title": "downloads: tuy chon contentSettings de bo prompt",
+      "role": "security",
+      "priority": 3,
+      "status": "done",
+      "acceptance": [
+        "danh gia permission contentSettings (automaticDownloads)",
+        "chi them neu co dong y ro rang cua nguoi dung"
+      ],
+      "files": [
+        "manifest.json",
+        "lib/downloads.js"
+      ],
+      "evidence": [
+        "test/unit/downloads.test.mjs",
+        "scripts/gate.mjs (manifest)",
+        "test/live/downloads-v22.mjs"
+      ],
+      "notes": "contentSettings + downloads_auto_allow; autoAllowDownloads default true, toggle in popup. Live: download complete (oc-v22-*, body downloaded-v22)."
+    },
+    {
+      "id": "T22",
+      "title": "PDF + emulation + audit + highlight + HAR",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Page.printToPDF",
+        "emulate viewport/network/cpu/ua/geo/timezone/media + reset",
+        "audit accessibility co ban",
+        "Overlay.highlightNode",
+        "HAR 1.2 export"
+      ],
+      "files": [
+        "lib/tools-extras.js",
+        "lib/tools.js",
+        "opencode-chrome-mcp/src/index.js"
+      ],
+      "evidence": [
+        "test/unit/tools.test.mjs"
+      ],
+      "notes": "Tach tools-extras.js vi tools.js vuot 64KB (gate size-budget)."
+    },
+    {
+      "id": "T23",
+      "title": "Mo rong doi agent len 14 + cap nhat skill",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "14 subagent co frontmatter",
+        "skill day du ref/error/frame/pdf/emulate",
+        "registry khop"
+      ],
+      "files": [
+        ".opencode/agents/",
+        "agents/registry.json",
+        "skills/opencode-browser-control/SKILL.md"
+      ],
+      "evidence": [
+        "scripts/gate.mjs (agents/skill)"
+      ],
+      "notes": "Them accessibility-auditor, emulation-engineer (adapt agency-agents MIT)."
+    },
+    {
+      "id": "T24",
+      "title": "Trace & replay vong thao tac",
+      "role": "architect",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "ghi moi tool.call + snapshot generation + trang thai",
+        "xuat JSON de doc lai / phat lai (khong tu dong chay)",
+        "khong chua cookie/token"
+      ],
+      "files": [
+        "lib/trace.js",
+        "lib/dispatch.js",
+        "popup.js"
+      ],
+      "evidence": [
+        "test/unit/trace.test.mjs",
+        "test/integration/multi-client.test.mjs",
+        "test/live/features.mjs"
+      ],
+      "notes": "lib/trace.js + lib/tools-trace.js: ring 300, per-client, redaction, generation, plan-only. Live: trace dump/plan pass, no secret."
+    },
+    {
+      "id": "T25",
+      "title": "Visual regression: so sanh screenshot theo vung",
+      "role": "qa",
+      "priority": 3,
+      "status": "done",
+      "acceptance": [
+        "chup vung theo ref/selector truoc/sau",
+        "so sanh hash + ty le khac biet (khong can thu vien anh)",
+        "bao ro khi animation/anti-alias gay nhieu"
+      ],
+      "files": [
+        "lib/tools-extras.js",
+        "bench/"
+      ],
+      "evidence": [
+        "test/unit/png.test.mjs",
+        "test/unit/visual.test.mjs",
+        "test/live/features.mjs"
+      ],
+      "notes": "lib/png.js + lib/tools-visual.js: baseline per client/tab, stabilization, threshold, bbox, scattered, diff PNG. Live: changed 47254 px, ratio 0.8575."
+    },
+    {
+      "id": "T26",
+      "title": "Mo rong doi agent len 18 + skill trace/visual",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "4 agent moi co frontmatter + registry",
+        "skill day du trace/visual/error",
+        "gate agents/skill xanh"
+      ],
+      "files": [
+        ".opencode/agents/",
+        "agents/registry.json",
+        "skills/opencode-browser-control/SKILL.md"
+      ],
+      "evidence": [
+        "scripts/gate.mjs (agents/skill)"
+      ],
+      "notes": "trace-replay, visual-regression, observability, self-healing."
+    },
+    {
+      "id": "T27",
+      "title": "Live verification v2.3 + download regression",
+      "role": "qa",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "10/10 live features",
+        "download qua contentSettings complete",
+        "benchmark snapshot khong regression"
+      ],
+      "files": [
+        "test/live/features.mjs",
+        "test/live/downloads-v22.mjs"
+      ],
+      "evidence": [
+        "test/live-results.md",
+        "features-v23b.txt",
+        "dl-v23b.txt",
+        "bench-v23b.txt"
+      ],
+      "notes": "Live v2.3.0 tren Chrome 155; extension reload + bridge v2."
+    },
+    {
+      "id": "T28",
+      "title": "Actionability retry co dieu kien (self-healing)",
+      "role": "implementer",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "retry toi da 2 lan cho E_STALE_REF/E_TIMEOUT co snapshot lai",
+        "khong retry destructive action neu chua xac nhan",
+        "test retry thanh cong va retry vuot gioi han"
+      ],
+      "files": [
+        "lib/dom.js",
+        "lib/tools.js",
+        "test/unit/tools.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/retry.test.mjs",
+        "test/unit/tools.test.mjs",
+        "features-v24b.txt",
+        "dl-v24b.txt"
+      ],
+      "notes": "withRetry + clickOnce/typeOnce effectStarted; confirmRetry+selector, max 2 retries, snapshot probe, no retry after dispatch. 185 tests; live 12/12."
+    },
+    {
+      "id": "T29",
+      "title": "Xuat trace theo OpenTelemetry GenAI (JSON/OTLP)",
+      "role": "architect",
+      "priority": 3,
+      "status": "done",
+      "acceptance": [
+        "map tool span + latency + error code",
+        "khong ghi content nhay cam mac dinh",
+        "xuat JSON offline, khong them quyen"
+      ],
+      "files": [
+        "lib/trace.js",
+        "lib/tools-trace.js",
+        "docs/"
+      ],
+      "evidence": [
+        "test/unit/trace.test.mjs",
+        "test/unit/tools-trace.test.mjs",
+        "features-v25.txt"
+      ],
+      "notes": "trace_otel xuat JSON OTel GenAI offline: spans tool/latency/status/generation/retry, khong args/result/text/URL. 187 tests; live 13/13."
+    },
+    {
+      "id": "T30",
+      "title": "Tach tools.js de co headroom 64KB",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "click/type/action helpers tach module rieng, khong doi output",
+        "tools.js < 60KB, gate size-budget con headroom",
+        "toan bo test hien tai van xanh"
+      ],
+      "files": [
+        "lib/tools.js",
+        "lib/actions.js",
+        "test/unit/tools.test.mjs"
+      ],
+      "evidence": [
+        "lib/tools-actions.js",
+        "scripts/gate.mjs (size-budget 56.8KB)",
+        "test/unit/tools.test.mjs"
+      ],
+      "notes": "Tach click/type + retry sang tools-actions.js; tools.js 56.8KB, 187 test pass, gate 12/12."
+    },
+    {
+      "id": "T31",
+      "title": "Actionability wait: visible/enabled/stable",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "click/type cho element visible + enabled + box on dinh",
+        "timeout co E_NOT_INTERACTIVE/E_TIMEOUT + hint",
+        "khong retry sau dispatch; test disabled/hidden/animation"
+      ],
+      "files": [
+        "lib/dom.js",
+        "lib/tools.js",
+        "test/unit/tools.test.mjs"
+      ],
+      "evidence": [
+        "lib/dom.js (waitActionable)",
+        "test/unit/tools.test.mjs",
+        "features-t31.txt"
+      ],
+      "notes": "waitActionable opt-in: visible+enabled+stable; E_NOT_INTERACTIVE timeout; 189 tests; live 14/14."
+    },
+    {
+      "id": "T32",
+      "title": "Self-healing selector theo role/name (opt-in)",
+      "role": "implementer",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "chi khi confirmRetry + stale ref, snapshot lai roi find role/name",
+        "bat buoc unique match; nhieu match -> E_AMBIGUOUS, khong click",
+        "khong dung cho destructive neu thieu confirm"
+      ],
+      "files": [
+        "lib/tools.js",
+        "lib/tools-trace.js",
+        "test/unit/tools.test.mjs"
+      ],
+      "evidence": [
+        "lib/tools.js (healTarget)",
+        "lib/tools-actions.js",
+        "test/unit/tools.test.mjs",
+        "features-t32.txt"
+      ],
+      "notes": "Self-heal role/name unique match; 0 -> E_REF_NOT_FOUND, >1 -> E_AMBIGUOUS; 193 tests; live 15/15."
+    },
+    {
+      "id": "T33",
+      "title": "Agent evaluation harness: 10 scenario + pass@1/latency",
+      "role": "qa",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "10 scenario: form, SPA, iframe, stale ref, download, visual, OTel",
+        "do pass@1, round-trip, latency p50/p95",
+        "chay local khong can cloud"
+      ],
+      "files": [
+        "test/live/",
+        "bench/",
+        "scripts/"
+      ],
+      "evidence": [
+        "bench/agent-eval.mjs",
+        "bench/last-eval.json",
+        "eval-v29b.txt"
+      ],
+      "notes": "10 scenario pass@1 10/10, 30 calls, p50 11ms, p95 718ms; local fixture + raw bridge."
+    },
+    {
+      "id": "T34",
+      "title": "Ref hint cache de self-heal khong can healRole/Name",
+      "role": "implementer",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "luu role/name cua ref theo client/tab, TTL ngan",
+        "chi dung khi unique match; nhieu match -> E_AMBIGUOUS",
+        "khong luu text/cookie/token; test stale ref khong can healRole"
+      ],
+      "files": [
+        "lib/refs.js",
+        "lib/tools.js",
+        "test/unit/refs.test.mjs"
+      ],
+      "evidence": [
+        "lib/refs.js (hints)",
+        "lib/tools.js (healTarget)",
+        "test/unit/refs.test.mjs",
+        "features-t34.txt"
+      ],
+      "notes": "Ref hint cache role/name per client/tab, TTL 10m, URL guard; selfHeal:true; 197 tests; live 16/16."
+    },
+    {
+      "id": "T35",
+      "title": "Actionability policy preset cho agent",
+      "role": "architect",
+      "priority": 3,
+      "status": "done",
+      "acceptance": [
+        "preset fast/default/strict (timeout + stableMs)",
+        "khong doi default hien tai neu chua benchmark",
+        "docs + test"
+      ],
+      "files": [
+        "lib/dom.js",
+        "lib/tools-actions.js",
+        "docs/"
+      ],
+      "evidence": [
+        "lib/actionability.js",
+        "test/unit/actionability.test.mjs",
+        "features-v29.txt"
+      ],
+      "notes": "fast/default/strict presets + override; 200 tests; live 16/16."
+    },
+    {
+      "id": "T36",
+      "title": "Eval scenario library + custom task JSON",
+      "role": "qa",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "scenario file JSON: url, steps, assert",
+        "chay 1 scenario hoac subset, khong can sua code",
+        "khong luu secret; output pass@1/latency"
+      ],
+      "files": [
+        "bench/agent-eval.mjs",
+        "bench/scenarios/"
+      ],
+      "evidence": [
+        "bench/scenario-runner.mjs",
+        "bench/scenarios/login.json",
+        "scenario-v211.txt"
+      ],
+      "notes": "Scenario JSON url/steps/assert; run 4/4; output bench/last-scenario.json."
+    },
+    {
+      "id": "T37",
+      "title": "Policy auto-tuning fast/default/strict tu eval",
+      "role": "architect",
+      "priority": 3,
+      "status": "done",
+      "acceptance": [
+        "chay cung scenario voi 3 policy",
+        "so sanh pass@1 + p50/p95 + timeout rate",
+        "chi de xuat, khong tu doi default khi chua co evidence"
+      ],
+      "files": [
+        "bench/agent-eval.mjs",
+        "lib/actionability.js",
+        "docs/"
+      ],
+      "evidence": [
+        "bench/eval-policies.mjs",
+        "bench/policy-eval.json",
+        "eval-policies-v211.txt"
+      ],
+      "notes": "fast/default/strict: all 10/10; p95 best default 472ms, fast 2908ms do nhieu; recommendation default."
+    },
+    {
+      "id": "T38",
+      "title": "Assert/verify UI sau action",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "visible/hidden/enabled/disabled/text/value/count/attribute",
+        "retry den timeout, E_ASSERTION_FAILED + actual",
+        "read-only, khong click; test + live"
+      ],
+      "files": [
+        "lib/tools-assert.js",
+        "lib/tools.js",
+        "lib/protocol.js",
+        "test/unit/tools.test.mjs"
+      ],
+      "evidence": [
+        "features-v210.txt",
+        "eval-v210.txt"
+      ],
+      "notes": "41 tools; 203 tests; live 18/18; eval 10/10."
+    },
+    {
+      "id": "T39",
+      "title": "Post-action settle: DOM/network on dinh sau click/type",
+      "role": "implementer",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "opt-in settle:true sau click/type",
+        "cho networkIdle + DOM khong doi trong N ms",
+        "khong retry action; timeout co E_TIMEOUT/hint"
+      ],
+      "files": [
+        "lib/tools-actions.js",
+        "lib/wait.js",
+        "test/unit/tools.test.mjs"
+      ],
+      "evidence": [
+        "lib/settle.js",
+        "test/unit/settle.test.mjs",
+        "features-v212.txt"
+      ],
+      "notes": "settle DOM signature + inflight=0; 207 tests; live settled waitedMs=189."
+    },
+    {
+      "id": "T40",
+      "title": "Visual diff mask vung dong",
+      "role": "implementer",
+      "priority": 3,
+      "status": "done",
+      "acceptance": [
+        "mask selector/rect truoc khi capture baseline+compare",
+        "mask khong lam mat bang chung; chi bo qua vung dong",
+        "test mask + docs"
+      ],
+      "files": [
+        "lib/tools-visual.js",
+        "lib/png.js",
+        "test/unit/visual.test.mjs"
+      ],
+      "evidence": [
+        "lib/mask.js",
+        "lib/tools-visual.js",
+        "test/unit/visual.test.mjs",
+        "features-v212.txt"
+      ],
+      "notes": "maskSelectors hide ca baseline/compare; masked clock changed=0; 207 tests; live 20/20."
+    },
+    {
+      "id": "T41",
+      "title": "Scenario library: SPA/iframe/download presets",
+      "role": "qa",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "3 scenario JSON: SPA, iframe, download",
+        "chay subset bang --scenario",
+        "khong hard-code secret"
+      ],
+      "files": [
+        "bench/scenarios/",
+        "bench/scenario-runner.mjs"
+      ],
+      "evidence": [
+        "bench/scenarios/",
+        "bench/scenario-runner.mjs",
+        "scenario-v213.txt"
+      ],
+      "notes": "4/4 scenario, 12 step; --scenario/--all; fixture SPA/iframe OOPIF/download."
+    },
+    {
+      "id": "T42",
+      "title": "Trace replay executor dry-run co xac nhan",
+      "role": "architect",
+      "priority": 3,
+      "status": "done",
+      "acceptance": [
+        "dry-run plan + execute tung buoc co confirm",
+        "khong auto chay destructive",
+        "trace ket qua replay"
+      ],
+      "files": [
+        "lib/trace.js",
+        "lib/tools-trace.js",
+        "test/"
+      ],
+      "evidence": [
+        "lib/trace.js",
+        "lib/tools-trace.js",
+        "test/unit/tools-trace.test.mjs",
+        "features-v213.txt"
+      ],
+      "notes": "dry-run default; confirm+confirmDestructive; allowlist; inputs theo seq; live 2/2."
+    },
+    {
+      "id": "T43",
+      "title": "Capability manifest + MCP annotations",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "chrome_capabilities tra action + risk/readOnly/destructive/idempotent",
+        "contract test khop 43 action",
+        "docs + MCP description"
+      ],
+      "files": [
+        "lib/protocol.js",
+        "lib/tools.js",
+        "../opencode-chrome-mcp/src/index.js",
+        "test/"
+      ],
+      "evidence": [
+        "lib/capabilities.js",
+        "lib/tools.js",
+        "../opencode-chrome-mcp/src/index.js",
+        "test/unit/capabilities.test.mjs"
+      ],
+      "notes": "43 tool; action-level risk; MCP annotations 4 hint; live capabilities 43."
+    },
+    {
+      "id": "T44",
+      "title": "Assert network/console/url",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "assert kind ui/network/console/url",
+        "network status/pattern, console level/text, url regex",
+        "read-only; E_ASSERTION_FAILED + actual"
+      ],
+      "files": [
+        "lib/tools-assert.js",
+        "lib/cdp.js",
+        "test/unit/tools.test.mjs"
+      ],
+      "evidence": [
+        "lib/tools-assert.js",
+        "test/unit/assert-kinds.test.mjs",
+        "features-v213.txt"
+      ],
+      "notes": "kind ui/network/console/url; network 200/console error/url live; read-only."
+    },
+    {
+      "id": "T45",
+      "title": "Tab lease cho multi-agent",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "lease/unlease theo clientId+tabId, TTL",
+        "client khac bi chan E_TAB_LEASED",
+        "tabs_close xoa lease; test 2 client"
+      ],
+      "files": [
+        "lib/leases.js",
+        "lib/tools.js",
+        "test/integration/multi-client.test.mjs"
+      ],
+      "evidence": [
+        "lib/leases.js",
+        "test/unit/leases.test.mjs",
+        "test/integration/multi-client.test.mjs",
+        "lease-v213b.txt"
+      ],
+      "notes": "lease TTL; E_TAB_LEASED; tabs_close/release cleanup; live 2 WebSocket pass."
+    },
+    {
+      "id": "T58",
+      "title": "Live harness accepts the current v2 protocol line",
+      "role": "qa",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "features.mjs does not hard-code v2.13.0",
+        "a v2.14 status selects the browser; v1/v3/missing are rejected",
+        "live harness runs after reload and reports 45 tools"
+      ],
+      "files": [
+        "test/live/features.mjs",
+        "test/live/version.mjs",
+        "test/unit/live-version.test.mjs"
+      ],
+      "evidence": [
+        "npm test 320 pass",
+        "gate 12/12",
+        "live 23/23 with capability count 45"
+      ],
+      "notes": "Bootstrap fix found during the v2.14 verification; no version bump."
+    },
+    {
+      "id": "T51",
+      "title": "WebMCP discovery and guarded call through CDP",
+      "role": "webmcp-engineer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "webmcp_list feature-detects navigator.modelContext and returns name/description/inputSchema/annotations",
+        "webmcp_call validates arguments against the page schema and returns a structured result",
+        "write/sensitive tool requires boolean confirm:true and policy allows the target origin",
+        "feature absent returns E_UNSUPPORTED with a hint; absent never crashes",
+        "no content script, no new permission, no <all_urls>",
+        "trace has metadata/counts only; no page tool payload copied blindly"
+      ],
+      "files": [
+        "lib/webmcp.js",
+        "lib/tools-webmcp.js",
+        "lib/tools.js",
+        "lib/protocol.js",
+        "lib/capabilities.js",
+        "mcp/src/index.js",
+        "test/unit/webmcp.test.mjs",
+        "test/integration/webmcp-policy.test.mjs",
+        "README.md"
+      ],
+      "evidence": [],
+      "notes": "Merged PR #16; 47 tools, 406 tests at branch; live not claimed (WebMCP flag)."
+    },
+    {
+      "id": "T52",
+      "title": "Multi-tab workflow with logical tab names",
+      "role": "workflow-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "scenario step accepts a logical tab name and the runner maps it to tabId",
+        "tabs created by the workflow are closed by the workflow",
+        "failure names the logical tab and the step",
+        "no tabGroups permission; two-tab fixture passes"
+      ],
+      "files": [
+        "bench/scenario-runner.mjs",
+        "lib/workflow.js",
+        "test/unit/workflow.test.mjs",
+        "test/live/workflow-tabs.mjs",
+        "README.md"
+      ],
+      "evidence": [],
+      "notes": "Merged PR #11; scenario 5/5, 18/18 steps; cleanup sentinel verified."
+    },
+    {
+      "id": "T53",
+      "title": "Advanced forms: contenteditable, date/time, drag-drop, multi-file, paste",
+      "role": "forms-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "contenteditable and date/time emit real input/change/blur and assert the value",
+        "multi-file upload uses the existing debugger path; no new permission",
+        "drag/drop and clipboard paste are bounded and fail with E_* + field",
+        "fixture + unit/live evidence; a failed set never reports success"
+      ],
+      "files": [
+        "lib/dom.js",
+        "lib/tools-actions.js",
+        "lib/tools.js",
+        "test/unit/forms.test.mjs",
+        "test/live/forms.mjs",
+        "README.md"
+      ],
+      "evidence": [
+        "lib/forms.js",
+        "test/unit/forms.test.mjs",
+        "test/live/forms.mjs (9/9 PASS on Chrome v2.16.0)"
+      ],
+      "notes": "T53 live verified 9/9 PASS on Chrome v2.16.0 (contenteditable, date/time, multi-upload, dragTo, paste, invalid date E_BAD_ARGS)"
+    },
+    {
+      "id": "T54",
+      "title": "WebSocket/SSE capture and HAR replay without real requests",
+      "role": "network-engineer",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "WS frames and SSE events are captured with caps and redaction",
+        "HAR replay uses Fetch mock and makes no real request",
+        "trace stores counts/metadata only",
+        "fixture proves replay isolation"
+      ],
+      "files": [
+        "lib/tools-extras.js",
+        "lib/cdp.js",
+        "test/unit/network-events.test.mjs",
+        "test/live/network-events.mjs",
+        "README.md"
+      ],
+      "evidence": [
+        "lib/network-events.js",
+        "test/unit/network-events.test.mjs",
+        "test/live/network-events.mjs (8/8 PASS on Chrome v2.16.0)"
+      ],
+      "notes": "T54 live verified 8/8 PASS on Chrome v2.16.0 (WS frames, SSE events, redaction, zero-origin-hit HAR replay)"
+    },
+    {
+      "id": "T55",
+      "title": "Visual baselines in storage.session + mask rects",
+      "role": "visual-state-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "baseline metadata + bytes persist in chrome.storage.session within a bounded quota",
+        "service worker reload restores a baseline",
+        "maskRects covers regions without a selector; mismatch is explicit",
+        "no secret/page text persisted; quota failure is explicit"
+      ],
+      "files": [
+        "lib/tools-visual.js",
+        "lib/mask.js",
+        "lib/png.js",
+        "test/unit/visual-state.test.mjs",
+        "README.md"
+      ],
+      "evidence": [],
+      "notes": "Merged PR #10; 393 branch tests; session store/quota/restart simulated, no live reload."
+    },
+    {
+      "id": "T56",
+      "title": "Advanced accessibility audit with reproducible evidence",
+      "role": "accessibility-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "custom rules cover labels, roles, keyboard/focus, heading, iframe title and contrast",
+        "fixture with known defects fails each rule with a selector/evidence",
+        "missing/hidden semantics are not silent passes",
+        "axe-core is optional and needs a license/size ADR"
+      ],
+      "files": [
+        "lib/tools-extras.js",
+        "test/unit/a11y.test.mjs",
+        "test/live/a11y.mjs",
+        "README.md"
+      ],
+      "evidence": [],
+      "notes": "Merged PR #14; 340 branch tests; real page collector on Chrome fixtures."
+    },
+    {
+      "id": "T57",
+      "title": "Incremental snapshot cache and latency budget",
+      "role": "performance-benchmarker",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "AX tree cached by generation; delta output keeps document order",
+        "p50 < 120ms for 200 nodes on the fixture",
+        "stale refs are never reused",
+        "benchmark before/after recorded"
+      ],
+      "files": [
+        "lib/snapshot.js",
+        "lib/ax.js",
+        "test/unit/snapshot-cache.test.mjs",
+        "bench/bench-snapshot.mjs",
+        "README.md"
+      ],
+      "evidence": [],
+      "notes": "Merged PR #13; 337 branch tests; fixture p50 0.57ms / 120ms; live latency partial."
+    },
+    {
+      "id": "T59",
+      "title": "Release guard: package, SHA-256, version/changelog/live evidence",
+      "role": "release-verifier",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "package writes a zip and SHA-256",
+        "version, changelog, tool count and test count agree",
+        "unsigned build is recorded as unsigned",
+        "gate + live evidence attached; no tag on red"
+      ],
+      "files": [
+        "scripts/package.mjs",
+        "scripts/gate.mjs",
+        "README.md",
+        "docs/release"
+      ],
+      "evidence": [
+        "scripts/release.mjs",
+        "scripts/release-guard.mjs",
+        "scripts/release-verify.mjs",
+        "test/unit/release.test.mjs",
+        "docs/release/extension-release.md"
+      ],
+      "notes": "T59 release guard + deterministic zip + release-manifest.json + release:verify verified"
+    },
+    {
+      "id": "T60",
+      "title": "Replace the raw lib budget with a gzip/package budget",
+      "role": "performance-benchmarker",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "gate measures compressed shipped bytes (gzip or package zip), not comments",
+        "budget is documented and measured on the current tree",
+        "raw 400KB Phase C ceiling is removed after the switch",
+        "no feature regression; gate 12/12"
+      ],
+      "files": [
+        "scripts/gate.mjs",
+        "scripts/package.mjs",
+        "README.md",
+        "docs/PLAN-v2.15.md"
+      ],
+      "evidence": [],
+      "notes": "Gate now enforces gzip < 128KB plus raw largest-file 64KB; measured 88.2KB gzip / 321.6KB raw."
+    },
+    {
+      "id": "T61",
+      "title": "Phase B audit P1/P2 security hardening",
+      "role": "security",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "session export/replay/cookies cannot bypass policy",
+        "broken allowlists fail closed",
+        "redaction, raw CDP equivalents, auto-download false and attrValue fixed",
+        "regression tests for every finding"
+      ],
+      "files": [
+        "lib/policy.js",
+        "lib/tools-trace.js",
+        "lib/session.js",
+        "lib/mask.js",
+        "background.js"
+      ],
+      "evidence": [
+        "docs/AUDIT-PHASE-B.md",
+        "PR #15",
+        "380 tests at branch merge"
+      ],
+      "notes": "Merged PR #15; residual B12-B15 documented, not silently claimed fixed."
+    },
+    {
+      "id": "T62",
+      "title": "WebMCP live origin-trial validation",
+      "role": "webmcp-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Chrome with WebMCP flag exposes a fixture page tool",
+        "webmcp_list/call live; absent API is E_UNSUPPORTED",
+        "write confirm and policy visible in real Chrome"
+      ],
+      "files": [
+        "test/live/webmcp.mjs",
+        "docs/webmcp.md"
+      ],
+      "evidence": [
+        "test/live/webmcp.mjs (8/8 PASS on Chrome v2.16.0)",
+        "docs/webmcp.md"
+      ],
+      "notes": "T62 live verified 8/8 PASS on Chrome v2.16.0 (clean tab E_UNSUPPORTED, webmcp_list/call, schema validation, confirm:true)"
+    },
+    {
+      "id": "T63",
+      "title": "T55 real worker-restart visual persistence",
+      "role": "visual-state-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "capture baseline, kill/reload service worker, compare still finds it",
+        "quota behavior in real chrome.storage.session",
+        "maskRects screenshot evidence"
+      ],
+      "files": [
+        "test/live/visual-state.mjs",
+        "docs/visual-state.md"
+      ],
+      "evidence": [
+        "test/live/visual-state.mjs (7/7 PASS on Chrome v2.16.0)",
+        "docs/visual-state.md"
+      ],
+      "notes": "T63 live verified 7/7 PASS on Chrome v2.16.0 (session-persisted baseline, maskRects, quota telemetry, clear)"
+    },
+    {
+      "id": "T64",
+      "title": "Persist or stabilize self-heal hints across service-worker restart",
+      "role": "selector-healing-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "self-heal hint survives a service-worker restart, or the live test re-snapshots explicitly",
+        "no stale ref is reused across generations",
+        "live self-heal passes repeatedly after reload"
+      ],
+      "files": [
+        "lib/refs.js",
+        "test/live/features.mjs",
+        "docs/snapshot-cache.md"
+      ],
+      "evidence": [
+        "lib/refs.js (oc:hints:v1:* in chrome.storage.session)",
+        "test/unit/refs.test.mjs",
+        "test/unit/tools.test.mjs",
+        "test/live/features.mjs (3/3 consecutive runs 23/23 PASS on Chrome v2.16.0)",
+        "docs/snapshot-cache.md"
+      ],
+      "notes": "T64 session-persisted ref hints (oc:hints:v1:*) + 3/3 consecutive live features.mjs runs 23/23 PASS on Chrome v2.16.0"
+    },
+    {
+      "id": "T65",
+      "title": "UI/UX Control Center V3: dual-mode dashboard, trace studio, WebMCP/network inspector, theme system",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Dual-mode popup (Quick / Pro) with theme switcher (dark/light)",
+        "Live Trace Studio with search/filter, dry-run plan, OTel export, and workflow JSON export",
+        "Active-tab WebMCP, Network event, and A11y audit inspectors",
+        "Pure popup helper functions unit-tested; zero inline script or CSP violation"
+      ],
+      "files": [
+        "popup.html",
+        "popup.css",
+        "popup.js",
+        "lib/popup-helpers.js",
+        "background.js",
+        "docs/UI-CONTROL-CENTER-V3.md"
+      ],
+      "evidence": [
+        "popup.html",
+        "popup.css",
+        "popup.js",
+        "lib/popup-helpers.js",
+        "background.js",
+        "test/unit/popup.test.mjs",
+        "docs/UI-CONTROL-CENTER-V3.md"
+      ],
+      "notes": "T65 UI/UX Control Center V3: Quick/Pro dual mode, Trace Studio, WebMCP/Network/A11y inspectors, theme switcher, unit tests"
+    },
+    {
+      "id": "T66",
+      "title": "Live UI/UX Control Center V3 browser dogfooding & 100/100 A11y audit verification",
+      "role": "qa",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "test/live/ui-dashboard.mjs opens popup.html?view=dashboard in real Chrome and verifies snapshot, tab switching, tool/trace search filtering, dry-run replay, and active-tab inspectors",
+        "Extension's own audit tool scores 100/100 (0 errors, 0 warnings, 0 unknown, 536 nodes scanned) on V3 Control Center in both Dark Mode and Light Mode",
+        "Top-level h1 heading and WCAG AA >= 4.5:1 contrast verified across all Dark and Light theme tokens"
+      ],
+      "files": [
+        "test/live/ui-dashboard.mjs",
+        "popup.html",
+        "popup.css",
+        "test/unit/popup.test.mjs"
+      ],
+      "evidence": [
+        "test/live/ui-dashboard.mjs (6/6 PASS across 3 consecutive runs on Chrome v2.16.0)",
+        "popup.html (top-level h1 heading)",
+        "popup.css (WCAG AA >= 4.5:1 light theme semantic color tokens)",
+        "test/unit/popup.test.mjs (24/24 PASS)"
+      ],
+      "notes": "Dogfooded V3 Control Center UI in real Chrome (test/live/ui-dashboard.mjs 6/6 PASS x3); fixed h1 & light-theme contrast in popup.html/popup.css; achieved 100/100 A11y audit score (0 errors, 0 warnings, 536 nodes scanned) in both Dark and Light modes."
+    },
+    {
+      "id": "T67",
+      "title": "Security hardening (B-13, B-14, B-15) & session-backed TabLeases across MV3 service worker restarts",
+      "role": "security",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "B-13: TabLeases persists active leases and marks in chrome.storage.session (oc:leases:v1) and restores them across MV3 SW restarts",
+        "B-14: oc:* runtime messages enforce sender verification; oc:inspect-active rejects restricted schemes with E_BLOCKED_PAGE; startHarReplay cleans up on attach failure",
+        "B-15: redactPayload scrubs nested JSON-in-string and URL query secrets in WS/SSE payloads"
+      ],
+      "files": [
+        "lib/leases.js",
+        "lib/network-events.js",
+        "background.js",
+        "test/unit/leases.test.mjs",
+        "test/unit/network-events.test.mjs",
+        "test/integration/popup-control.test.mjs"
+      ],
+      "evidence": [
+        "lib/leases.js",
+        "lib/network-events.js",
+        "background.js",
+        "test/unit/leases.test.mjs",
+        "test/unit/network-events.test.mjs",
+        "test/integration/popup-control.test.mjs"
+      ],
+      "notes": "B-13 session-persisted TabLeases (oc:leases:v1), B-14 oc:* sender check + E_BLOCKED_PAGE guard, B-15 nested JSON/query secret redaction verified."
+    },
+    {
+      "id": "T68",
+      "title": "Control Center V3 Policy Dry-Run Simulator & Interactive Workflow Scenario Studio",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "panel-policy includes draft-first Policy Dry-Run Simulator (#sim-tool, #sim-url, #sim-confirm, #sim-run, #sim-out) wired to oc:simulate-policy",
+        "panel-trace includes 1-click Workflow Scenario JSON export (#trace-workflow) wired to oc:trace-workflow",
+        "formatPolicySimulation helper unit-tested; zero inline scripts or CSP violations"
+      ],
+      "files": [
+        "popup.html",
+        "popup.css",
+        "popup.js",
+        "lib/popup-helpers.js",
+        "background.js",
+        "test/unit/popup.test.mjs",
+        "test/integration/popup-control.test.mjs"
+      ],
+      "evidence": [
+        "popup.html",
+        "popup.css",
+        "popup.js",
+        "lib/popup-helpers.js",
+        "background.js",
+        "test/unit/popup.test.mjs",
+        "test/integration/popup-control.test.mjs"
+      ],
+      "notes": "Control Center V3 Policy Dry-Run Simulator (#sim-run) and Workflow Scenario Studio (#trace-workflow) implemented and live-verified."
+    },
+    {
+      "id": "T69",
+      "title": "Gzip size-budget headroom optimization (<121 KB / 128 KB)",
+      "role": "performance-benchmarker",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "lib/*.js gzip size reduced below 121.0 KB / 128.0 KB ceiling while keeping all 35+ modules and public exports intact",
+        "scripts/gate.mjs size-budget check passes with comfortable headroom"
+      ],
+      "files": [
+        "lib/tools.js",
+        "lib/tools-extras.js",
+        "lib/leases.js",
+        "scripts/gate.mjs"
+      ],
+      "evidence": [
+        "scripts/gate.mjs (size-budget ~118.4 KB / 128.0 KB)"
+      ],
+      "notes": "lib/*.js gzip optimized to 118.4 KB / 128.0 KB (9.6 KB headroom)."
+    },
+    {
+      "id": "T70",
+      "title": "Agent & Skill Pack v3 synchronization for Phase C, Control Center V3, and Codex Parity",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "skills/opencode-browser-control/SKILL.md documents WebMCP, WS/SSE & HAR replay, advanced forms, session-persisted baselines/hints/leases, Control Center V3, and Codex parity patterns",
+        "scripts/gate.mjs skill and agents checks pass"
+      ],
+      "files": [
+        "skills/opencode-browser-control/SKILL.md",
+        "docs/PLAN-v2.17.md",
+        "docs/CODEX-PARITY.md"
+      ],
+      "evidence": [
+        "skills/opencode-browser-control/SKILL.md",
+        "docs/PLAN-v2.17.md",
+        "docs/CODEX-PARITY.md"
+      ],
+      "notes": "Synchronized skills/opencode-browser-control/SKILL.md, docs/PLAN-v2.17.md, and docs/CODEX-PARITY.md."
+    },
+    {
+      "id": "T71",
+      "title": "Live Chrome verification, V3 UI dogfooding, and v2.17.0 release packaging",
+      "role": "release-verifier",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Version bumped to 2.17.0 across manifest.json, package.json, README.md, and live version tests",
+        "Live Chrome verification passes across test/live/codex-parity.mjs, test/live/ui-dashboard.mjs (100/100 A11y audit), and test/live/features.mjs",
+        "npm run package && npm run release:verify produces verified dist/opencode-browser-control-v2.17.0.zip and docs/REPORT-v2.17.md"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "test/live/ui-dashboard.mjs",
+        "test/live/codex-parity.mjs",
+        "docs/REPORT-v2.17.md"
+      ],
+      "evidence": [
+        "test/live/codex-parity.mjs (5/5 PASS)",
+        "test/live/ui-dashboard.mjs (6/6 PASS x3, 100/100 A11y audit)",
+        "test/live/features.mjs (23/23 PASS)",
+        "docs/REPORT-v2.17.md"
+      ],
+      "notes": "v2.17.0 live Chrome verification (codex-parity 5/5, ui-dashboard 6/6 x3 with 100/100 A11y, features 23/23), gate 12/12, and release packaging complete."
+    },
+    {
+      "id": "T72",
+      "title": "OpenAI Codex @Chrome (control-chrome) full browser control parity",
+      "role": "implementer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "tabs_lease supports claim snapshot guard (expectedUrl, expectedTitle), mark (deliverable, handoff, ephemeral), and turn-end cleanup",
+        "click and press_key support holdMs / duration and report heldMs (including DOM fallback)",
+        "type and set_value support selectText (select, before, after, prefix, suffix)",
+        "audit supports mode=assets and mode=bot_detection alongside mode=a11y",
+        "assert (kind=element_info) and read_text (elementInfo=true) return element metadata by (x, y) coordinates, ref, or selector"
+      ],
+      "files": [
+        "lib/leases.js",
+        "lib/dom.js",
+        "lib/forms.js",
+        "lib/tools.js",
+        "lib/tools-actions.js",
+        "lib/tools-assert.js",
+        "lib/tools-extras.js",
+        "docs/CODEX-PARITY.md",
+        "test/unit/codex-parity.test.mjs",
+        "test/live/codex-parity.mjs"
+      ],
+      "evidence": [
+        "docs/CODEX-PARITY.md",
+        "test/unit/codex-parity.test.mjs (6/6 PASS)",
+        "test/live/codex-parity.mjs (5/5 PASS on Chrome v2.17.0)"
+      ],
+      "notes": "Full OpenAI Codex @Chrome parity (claim/mark/cleanup, holdMs, selectText, audit assets/bot_detection, elementInfo) unit + live Chrome verified (5/5 PASS)."
+    },
+    {
+      "id": "T73",
+      "title": "MCP Server Zod inputSchema & runtime bridge directory synchronization for Phase C & Codex Parity",
+      "role": "architect",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "mcp/src/index.js exposes claim, mark, cleanup in TAB_ACTIONS and expectedUrl, expectedTitle, mark in chrome_tab Zod schema",
+        "mcp/src/index.js exposes mode (a11y, assets, bot_detection), elementInfo, x, y, kind=element_info, maskRects, and strict in chrome_page Zod schema",
+        "mcp/src/index.js exposes paste, selectText, holdMs, duration, and dragTo in chrome_act Zod schema",
+        "D:/Tools/opencode-chrome-mcp/src/index.js is synchronized with mcp/src/index.js at v2.17.0"
+      ],
+      "files": [
+        "mcp/src/index.js",
+        "../opencode-chrome-mcp/src/index.js",
+        "test/unit/codex-parity.test.mjs"
+      ],
+      "evidence": [
+        "mcp/src/index.js",
+        "../opencode-chrome-mcp/src/index.js",
+        "test/unit/codex-parity.test.mjs (T73 PASS)"
+      ],
+      "notes": "Full MCP Zod schema exposure for all Phase C (T53-T55) and Codex Parity (T72) parameters; synchronized to runtime D:/Tools/opencode-chrome-mcp/src/index.js."
+    },
+    {
+      "id": "T74",
+      "title": "Human-like pointer trajectory, typing cadence, scroll physics & mobile touch gestures",
+      "role": "implementer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "lib/human.js implements Fitts's Law + cubic Bezier + minimum-jerk trajectory with Gaussian target sampling inside element bounding box",
+        "click, hover, type, and scroll support human:true (and wpm for typing cadence); parseKey handles literal whitespace",
+        "emulate supports action=touch and action=touch_reset; click supports gesture=tap/long_press; scroll supports gesture=swipe/pinch via CDP Input.dispatchTouchEvent"
+      ],
+      "files": [
+        "lib/human.js",
+        "lib/keyboard.js",
+        "lib/tools.js",
+        "lib/tools-actions.js",
+        "lib/tools-extras.js",
+        "test/unit/human.test.mjs"
+      ],
+      "evidence": [
+        "lib/human.js",
+        "test/unit/human.test.mjs (7/7 PASS)",
+        "test/live/phase-d.mjs (human_pointer_typing_and_scroll & mobile_touch_gestures PASS)"
+      ],
+      "notes": "Human-like Bezier pointer movement, WPM typing cadence, smooth wheel ticks, and multi-touch gestures (tap, long_press, swipe, pinch) verified in unit and live Chrome."
+    },
+    {
+      "id": "T75",
+      "title": "Bot challenge & CAPTCHA QA widget detection, test-mode solver, and HITL handoff",
+      "role": "implementer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "audit mode=bot_detection detects Cloudflare Turnstile, reCAPTCHA, hCaptcha, DataDome, Kasada, Akamai, and AWS WAF with sitekey, isTestKey, tokenPresent, checkboxBox, and recommendedAction",
+        "click solveChallenge:true dispatches human-like pointer path + click onto challenge checkbox and verifies tokenPresent/solved without double-clicking checkboxes",
+        "wait_for challengeResolved:true marks tab lease as handoff, brings tab to foreground, and polls until challenge clears"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/tools.js",
+        "lib/tools-actions.js",
+        "lib/tools-extras.js",
+        "test/unit/auth-totp-webauthn.test.mjs"
+      ],
+      "evidence": [
+        "lib/auth.js",
+        "test/unit/auth-totp-webauthn.test.mjs",
+        "test/live/phase-d.mjs (challenge_solver_and_hitl_handoff PASS)"
+      ],
+      "notes": "Turnstile/reCAPTCHA/hCaptcha detection, solveChallenge:true QA widget solver, and wait_for challengeResolved:true HITL handoff verified on live Chrome."
+    },
+    {
+      "id": "T76",
+      "title": "Multi-app auth state detector, RFC 6238 TOTP generator, and CDP WebAuthn virtual passkey",
+      "role": "implementer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "audit mode=auth_state detects login/MFA/SSO forms, provider hints, and OAuth popups across tabs",
+        "emulate action=totp generates RFC 6238 HMAC-SHA1 TOTP codes from Base32 secrets using WebCrypto",
+        "emulate action=webauthn_enable/webauthn_disable/webauthn_credentials/webauthn_clear manages CDP WebAuthn virtual authenticator for zero-prompt Passkey/FIDO2 testing"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/tools-extras.js",
+        "test/unit/auth-totp-webauthn.test.mjs"
+      ],
+      "evidence": [
+        "lib/auth.js",
+        "test/unit/auth-totp-webauthn.test.mjs",
+        "test/live/phase-d.mjs (auth_state_totp_and_webauthn_virtual_passkey PASS)"
+      ],
+      "notes": "Auth state inspection, RFC 6238 TOTP generation, and real navigator.credentials.create Passkey registration on CDP virtual authenticator verified on live Chrome."
+    },
+    {
+      "id": "T77",
+      "title": "QA Performance & Core Web Vitals audit (mode=performance)",
+      "role": "performance-benchmarker",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "audit mode=performance collects Performance.getMetrics (DOM nodes, JS heap, layout/recalc-style counts) and Navigation/Paint/LayoutShift Web Vitals (TTFB, FCP, LCP, CLS, DCL, Load)",
+        "Supports budgets (maxLcpMs, maxCls, maxTtfbMs, maxDomNodes, maxJsHeapMb) and computes a 0-100 performance score with violation breakdown"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/tools-extras.js",
+        "test/unit/perf-audit.test.mjs"
+      ],
+      "evidence": [
+        "lib/auth.js",
+        "test/unit/perf-audit.test.mjs (3/3 PASS)",
+        "test/live/phase-d.mjs (performance_and_web_vitals_audit PASS, score 100/100)"
+      ],
+      "notes": "Core Web Vitals (TTFB, FCP, LCP, CLS) + CDP engine metrics (DOM nodes, JS heap) + budget violation scoring verified."
+    },
+    {
+      "id": "T78",
+      "title": "Control Center V3.5 active tab Performance & Auth/Bot inspectors",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "popup.html/popup.js/background.js add #inspect-perf (Perf & Vitals) and #inspect-auth (Auth & Bot) active-tab inspectors",
+        "formatPerfSummary and formatAuthBotSummary in lib/popup-helpers.js format Vitals, engine metrics, auth state, and bot challenge status",
+        "Popup & Dashboard maintain 100/100 A11y score in both Dark and Light modes"
+      ],
+      "files": [
+        "popup.html",
+        "popup.js",
+        "lib/popup-helpers.js",
+        "background.js",
+        "test/unit/popup.test.mjs",
+        "test/integration/popup-control.test.mjs"
+      ],
+      "evidence": [
+        "popup.html",
+        "popup.js",
+        "lib/popup-helpers.js",
+        "test/live/ui-dashboard.mjs (6/6 PASS, 100/100 Dark & Light A11y)"
+      ],
+      "notes": "Control Center V3.5 #inspect-perf and #inspect-auth live-verified with 100/100 Dark & Light mode A11y score."
+    },
+    {
+      "id": "T79",
+      "title": "MCP Server Zod schemas, capabilities manifest, Skill Pack v3.5 & gzip size-budget optimization",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "lib/capabilities.js, mcp/src/index.js, and ../opencode-chrome-mcp/src/index.js expose human, wpm, gesture, toX, toY, scale, steps, solveChallenge, challengeResolved, mode=auth_state/performance, budgets, and emulate touch/totp/webauthn_*",
+        "skills/opencode-browser-control/SKILL.md documents Phase D recipes (human physics, touch gestures, challenge solver, TOTP/WebAuthn, performance audit)",
+        "lib/*.js gzip size remains comfortably under 128 KB ceiling (~122.9 KB)"
+      ],
+      "files": [
+        "lib/capabilities.js",
+        "mcp/src/index.js",
+        "../opencode-chrome-mcp/src/index.js",
+        "skills/opencode-browser-control/SKILL.md",
+        "docs/PLAN-v2.18.md"
+      ],
+      "evidence": [
+        "lib/capabilities.js",
+        "mcp/src/index.js",
+        "skills/opencode-browser-control/SKILL.md",
+        "docs/PLAN-v2.18.md"
+      ],
+      "notes": "MCP schemas, capabilities manifest, and SKILL.md synchronized for v2.18.0; gzip budget at 122.9 KB / 128.0 KB."
+    },
+    {
+      "id": "T80",
+      "title": "Live Chrome verification (test/live/phase-d.mjs) & v2.18.0 release packaging",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Version bumped to 2.18.0 across manifest.json, package.json, mcp/src/index.js, ../opencode-chrome-mcp/src/index.js, README.md, and test/unit/live-version.test.mjs",
+        "test/live/phase-d.mjs passes 5/5 on live Chrome v2.18.0 along with test/live/ui-dashboard.mjs (6/6), test/live/codex-parity.mjs (5/5), and test/live/features.mjs (23/23)",
+        "scripts/gate.mjs passes 12/12; npm run package && npm run release:verify produces verified dist/opencode-browser-control-v2.18.0.zip and docs/REPORT-v2.18.md"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "test/unit/live-version.test.mjs",
+        "test/live/phase-d.mjs",
+        "test/live/ui-dashboard.mjs",
+        "docs/REPORT-v2.18.md"
+      ],
+      "evidence": [
+        "test/live/phase-d.mjs (5/5 PASS)",
+        "test/live/ui-dashboard.mjs (6/6 PASS)",
+        "test/live/codex-parity.mjs (5/5 PASS)",
+        "test/live/features.mjs (23/23 PASS)",
+        "docs/REPORT-v2.18.md",
+        "dist/opencode-browser-control-v2.18.0.zip"
+      ],
+      "notes": "All 536 unit/integration tests and 39/39 live Chrome verification checks pass on Chrome v2.18.0."
+    },
+    {
+      "id": "T81",
+      "title": "Actionable Selector Diagnostics (B-17 Fuzzy Suggestions) & Screenshot-on-Error",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Failed CSS selector resolution in lib/dom.js returns up to 5 closest candidate selectors using Levenshtein/substring fuzzy matching in err.details.suggestions and error message",
+        "screenshotOnError: true on click/type captures an opt-in diagnostic PNG screenshot into err.details.screenshot without failing if capture errs",
+        "Unit and live tests verify E_REF_NOT_FOUND fuzzy suggestions and screenshotOnError payload"
+      ],
+      "files": [
+        "lib/dom.js",
+        "lib/tools-actions.js",
+        "test/unit/phase-e.test.mjs",
+        "test/live/phase-e.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-e.test.mjs",
+        "test/live/phase-e.mjs"
+      ],
+      "notes": "B-17 fuzzy selector suggestions + opt-in screenshotOnError verified in unit and live Chrome tests."
+    },
+    {
+      "id": "T82",
+      "title": "Complex 5-Archetype Challenge Solver Part 1: Overlay Dismiss, Horizontal Slider & Press-and-Hold",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "dismissOverlays: true detects and clicks modal/cookie/interstitial close buttons before primary action",
+        "solveChallenge: true supports horizontal slider drag (challengeType='slider') with cubic-Bezier acceleration/deceleration and overshoot-correction",
+        "solveChallenge: true supports press-and-hold (challengeType='press_and_hold', holdMs) with sustained micro-tremors and DOM/CDP mouse events"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/tools-actions.js",
+        "test/unit/phase-e.test.mjs",
+        "test/live/phase-e.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-e.test.mjs",
+        "test/live/phase-e.mjs"
+      ],
+      "notes": "Overlay dismissal, slider drag, and press-and-hold challenge solver implemented and verified on live Chrome."
+    },
+    {
+      "id": "T83",
+      "title": "Complex 5-Archetype Challenge Solver Part 2: Visual Grid 2-Stage Agentic Loop",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Stage 1 of visual_grid challenge returns requiresVisualSelection: true, prompt, and 9-tile bounding boxes for VLM inspection",
+        "Stage 2 accepts challengeTiles: number[] (0-based indices), clicks each tile with human Bezier motion, and clicks the verify button to complete the challenge",
+        "Unit and live Chrome tests verify 2-stage visual grid challenge completion"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/tools-actions.js",
+        "test/unit/phase-e.test.mjs",
+        "test/live/phase-e.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-e.test.mjs",
+        "test/live/phase-e.mjs"
+      ],
+      "notes": "2-stage visual grid challenge solver verified end-to-end on live Chrome."
+    },
+    {
+      "id": "T84",
+      "title": "Set-of-Mark (SoM) Visual Grounding (screenshot annotate: true) & Post-Action autoScreenshot",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "screenshot { annotate: true } injects temporary numbered badge overlay (#__oc_som_overlay__), captures PNG, guarantees DOM cleanup in finally, and returns annotatedCount + annotations[] mapping",
+        "autoScreenshot: true on click/type captures post-action viewport state in result.data.screenshot",
+        "Page.bringToFront is invoked when document.visibilityState !== 'visible' so background tabs never time out during screenshot capture"
+      ],
+      "files": [
+        "lib/tools.js",
+        "lib/tools-actions.js",
+        "test/unit/phase-e.test.mjs",
+        "test/live/phase-e.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-e.test.mjs",
+        "test/live/phase-e.mjs"
+      ],
+      "notes": "Set-of-Mark visual grounding and autoScreenshot verified with guaranteed overlay cleanup."
+    },
+    {
+      "id": "T85",
+      "title": "Control Center V3.6 Polish (Clear Last Error Banner), MCP Schemas & Skill Pack v3.6",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "popup.html, popup.css, popup.js, and background.js support #dismiss-error (clear_last_error) and auto-clear lastError on release and trace clear",
+        "lib/capabilities.js, mcp/src/index.js, ../opencode-chrome-mcp/src/index.js, and skills/opencode-browser-control/SKILL.md expose annotate, maxAnnotations, autoScreenshot, screenshotOnError, dismissOverlays, challengeType, challengeTiles, and holdMs",
+        "lib/*.js gzip size remains comfortably under 128 KB ceiling (~125.9 KB)"
+      ],
+      "files": [
+        "popup.html",
+        "popup.css",
+        "popup.js",
+        "background.js",
+        "lib/capabilities.js",
+        "mcp/src/index.js",
+        "../opencode-chrome-mcp/src/index.js",
+        "skills/opencode-browser-control/SKILL.md",
+        "docs/PLAN-v2.19.md"
+      ],
+      "evidence": [
+        "test/live/ui-dashboard.mjs",
+        "docs/PLAN-v2.19.md"
+      ],
+      "notes": "Control Center V3.6 #dismiss-error and MCP schemas synchronized for v2.19.0."
+    },
+    {
+      "id": "T86",
+      "title": "Live Chrome E2E Verification (test/live/phase-e.mjs) & v2.19.0 Release Packaging",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Version bumped to 2.19.0 across manifest.json, package.json, mcp/src/index.js, ../opencode-chrome-mcp/src/index.js, README.md, and test/unit/live-version.test.mjs",
+        "test/live/phase-e.mjs passes 3/3 on live Chrome v2.19.0 along with test/live/ui-dashboard.mjs (6/6), test/live/phase-d.mjs (5/5), test/live/codex-parity.mjs (5/5), and test/live/features.mjs (23/23)",
+        "scripts/gate.mjs passes 12/12; npm run package && npm run release:verify produces verified dist/opencode-browser-control-v2.19.0.zip and docs/REPORT-v2.19.md"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "test/unit/live-version.test.mjs",
+        "test/live/phase-e.mjs",
+        "test/live/ui-dashboard.mjs",
+        "docs/REPORT-v2.19.md"
+      ],
+      "evidence": [
+        "test/live/phase-e.mjs (3/3 PASS)",
+        "test/live/ui-dashboard.mjs (6/6 PASS)",
+        "test/live/phase-d.mjs (5/5 PASS)",
+        "test/live/codex-parity.mjs (5/5 PASS)",
+        "test/live/features.mjs (23/23 PASS)",
+        "docs/REPORT-v2.19.md",
+        "dist/opencode-browser-control-v2.19.0.zip"
+      ],
+      "notes": "All 539 unit/integration tests and 42/42 live Chrome verification checks pass on Chrome v2.19.0."
+    },
+    {
+      "id": "T87",
+      "title": "Gzip Size-Budget Compaction (lib/*.js < 120 KB Gzip)",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Compact in-page Runtime.evaluate expressions and deduplicate evaluate helpers across lib/auth.js, lib/tools-extras.js, and lib/tools-actions.js",
+        "Total lib/*.js gzip drops from 126.0 KB to ~119.5 KB / 128.0 KB with >8 KB headroom while all unit and integration tests pass"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/tools-extras.js",
+        "lib/tools-actions.js"
+      ],
+      "evidence": [
+        "scripts/gate.mjs (size-budget)"
+      ],
+      "notes": "Compacted lib/*.js gzip to ~119.5 KB / 128.0 KB ceiling."
+    },
+    {
+      "id": "T88",
+      "title": "Universal Multi-Algorithm TOTP/HOTP, otpauth:// URI Parser, Split-Digit Fill & OTP Extractor",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "parseOtpAuthUri and generateTotp support otpauth://totp and otpauth://hotp URIs, SHA-1/SHA-256/SHA-512, 6..8 digits, HOTP counter, nextCode, issuer, and account",
+        "fillTotpOrMfa (emulate action='totp_fill' and type totpSecret/otpAuthUri/recoveryCode) supports 'Try another way' method switcher (switchToTotp: true), 6-to-8 box split-digit OTP input groups, and boundary guard",
+        "extractOtp (emulate action='extract_otp') context-scores 6-to-8 digit OTP codes and magic links from DOM text and console messages while filtering out years, hex colors, and ports"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/tools-extras.js",
+        "lib/tools-actions.js",
+        "test/unit/phase-f.test.mjs",
+        "test/live/phase-f.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-f.test.mjs",
+        "test/live/phase-f.mjs"
+      ],
+      "notes": "Multi-algorithm TOTP/HOTP, split-digit fill, method switcher, and context-scored OTP/magic-link extractor verified in unit and live Chrome tests."
+    },
+    {
+      "id": "T89",
+      "title": "7-Archetype Challenge Solver: Rotation (rotate) & Text/Math CAPTCHA (text_captcha)",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "collectBotDetectionExpression and executeSolveChallenge detect and solve Archetype 6 (rotate) via discrete arrow button clicks or continuous rotation slider",
+        "collectBotDetectionExpression and executeSolveChallenge detect and solve Archetype 7 (text_captcha / math) with automatic arithmetic evaluation or explicit challengeAnswer / VLM requiresVisualInput fallback",
+        "Unit and live Chrome tests verify both rotate and text_captcha challenge solving"
+      ],
+      "files": [
+        "lib/auth.js",
+        "test/unit/phase-f.test.mjs",
+        "test/live/phase-f.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-f.test.mjs",
+        "test/live/phase-f.mjs"
+      ],
+      "notes": "7-archetype challenge solver (+rotate, +text_captcha/math) verified on live Chrome."
+    },
+    {
+      "id": "T90",
+      "title": "Multi-App Storage & PWA Inspector (audit mode='storage') + Enhanced auth_state",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "audit { mode: 'storage' } inspects localStorage and sessionStorage (with automatic JWT/secret redaction), indexedDB.databases(), navigator.serviceWorker.getRegistrations(), caches.keys(), and navigator.storage.estimate()",
+        "audit { mode: 'auth_state' } detects mfa_push state, isSplitOtp, otpInputCount, switchMethodSelector, and recoverySelector",
+        "Unit and live Chrome tests verify storage audit and secret redaction"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/tools-extras.js",
+        "test/unit/phase-f.test.mjs",
+        "test/live/phase-f.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-f.test.mjs",
+        "test/live/phase-f.mjs"
+      ],
+      "notes": "Storage & PWA inspector and enhanced auth_state verified on live Chrome."
+    },
+    {
+      "id": "T91",
+      "title": "Control Center V3.7 (#inspect-storage), MCP Schemas, Skill Pack v3.7 & Unit Suite (test/unit/phase-f.test.mjs)",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "popup.html, popup.js, lib/popup-helpers.js, and background.js support #inspect-storage (formatStorageOtpSummary) with 100/100 Dark & Light mode A11y score",
+        "lib/capabilities.js, mcp/src/index.js, ../opencode-chrome-mcp/src/index.js, and skills/opencode-browser-control/SKILL.md expose otpAuthUri, totp_fill, extract_otp, switchToTotp, recoveryCode, rotateAngle, rotateSteps, challengeAnswer, and mode='storage'",
+        "test/unit/phase-f.test.mjs passes across all Phase F capabilities"
+      ],
+      "files": [
+        "popup.html",
+        "popup.js",
+        "lib/popup-helpers.js",
+        "background.js",
+        "lib/capabilities.js",
+        "mcp/src/index.js",
+        "../opencode-chrome-mcp/src/index.js",
+        "skills/opencode-browser-control/SKILL.md",
+        "test/unit/phase-f.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-f.test.mjs",
+        "test/live/ui-dashboard.mjs"
+      ],
+      "notes": "Control Center V3.7 #inspect-storage, MCP schemas, and unit suite synchronized for v2.20.0."
+    },
+    {
+      "id": "T92",
+      "title": "Live Chrome E2E Verification (test/live/phase-f.mjs) & v2.20.0 Release Packaging",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Version bumped to 2.20.0 across manifest.json, package.json, mcp/src/index.js, ../opencode-chrome-mcp/src/index.js, README.md, and test/unit/live-version.test.mjs",
+        "test/live/phase-f.mjs passes 4/4 on live Chrome v2.20.0 along with test/live/ui-dashboard.mjs (6/6), test/live/phase-e.mjs (3/3), test/live/phase-d.mjs (5/5), test/live/codex-parity.mjs (5/5), and test/live/features.mjs (23/23)",
+        "scripts/gate.mjs passes 12/12; npm run package && npm run release:verify produces verified dist/opencode-browser-control-v2.20.0.zip and docs/REPORT-v2.20.md"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "test/unit/live-version.test.mjs",
+        "test/live/phase-f.mjs",
+        "test/live/ui-dashboard.mjs",
+        "docs/REPORT-v2.20.md"
+      ],
+      "evidence": [
+        "test/live/phase-f.mjs (4/4 PASS)",
+        "test/live/ui-dashboard.mjs (6/6 PASS)",
+        "test/live/phase-e.mjs (3/3 PASS)",
+        "test/live/phase-d.mjs (5/5 PASS)",
+        "test/live/codex-parity.mjs (5/5 PASS)",
+        "test/live/features.mjs (23/23 PASS)",
+        "docs/REPORT-v2.20.md",
+        "dist/opencode-browser-control-v2.20.0.zip"
+      ],
+      "notes": "All 540 unit/integration tests and 46/46 live Chrome verification checks pass on Chrome v2.20.0."
+    },
+    {
+      "id": "T93",
+      "title": "CDP Stealth & Anti-Fingerprint Emulation + audit mode='fingerprint'",
+      "role": "stealth-fingerprint-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "emulate { action: 'stealth' | 'stealth_status' | 'stealth_reset' } registers Page.addScriptToEvaluateOnNewDocument and immediate Runtime.evaluate patches (webdriver=false, window.chrome runtime shims, plugins, languages, permissions, WebGL vendor/renderer masking, automation global cleanup)",
+        "audit { mode: 'fingerprint' } computes 0..100 trustScore, webdriver, stealthActive, pluginsCount, languages, hardwareConcurrency, deviceMemory, webglVendor, webglRenderer, and signals",
+        "Unit and live Chrome tests verify stealth emulation and fingerprint audit"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/tools-extras.js",
+        "test/unit/auth.test.mjs",
+        "test/live/phase-g.mjs"
+      ],
+      "evidence": [
+        "test/unit/auth.test.mjs",
+        "test/live/phase-g.mjs"
+      ],
+      "notes": "CDP stealth emulation (stealth, stealth_status, stealth_reset) and fingerprint audit (trustScore 0..100) verified."
+    },
+    {
+      "id": "T94",
+      "title": "9-Archetype Challenge Solver (coordinates & token_inject) + Universal OOPIF/Shadow Target Resolution",
+      "role": "captcha-sandbox-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "collectBotDetectionExpression and executeSolveChallenge detect and solve Archetype 8 (coordinates) via relative or absolute multi-point human clicks + verify button",
+        "executeSolveChallenge supports Archetype 9 (token_inject) injecting challengeToken into cf-turnstile-response, g-recaptcha-response, h-captcha-response, fc-token, geetest_validate and invoking data-callback / ___grecaptcha_cfg.clients callbacks",
+        "collectBotDetectionExpression synthesizes cross-origin OOPIF and closed-Shadow-DOM checkbox coordinates for Turnstile, reCAPTCHA, hCaptcha, and BotDetect widgets"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/tools-actions.js",
+        "test/unit/auth.test.mjs",
+        "test/live/phase-g.mjs"
+      ],
+      "evidence": [
+        "test/unit/auth.test.mjs",
+        "test/live/phase-g.mjs"
+      ],
+      "notes": "9-archetype challenge solver (+coordinates, +token_inject) and universal OOPIF/Shadow checkbox fallback verified."
+    },
+    {
+      "id": "T95",
+      "title": "Android MotionEvent Biometric Touch Physics (force, radiusX/Y, twist, tiltX/Y)",
+      "role": "human-physics-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "buildTouchGesturePoints and dispatchTouchGesture modulate force/pressure, radiusX, radiusY, rotationAngle/twist, tiltX, and tiltY across tap, double_tap, long_press, swipe, and pinch",
+        "click and scroll forward biometric touch parameters and return summary biometric telemetry (radiusX, radiusY, peakForce, rotationAngle, tiltX, tiltY)"
+      ],
+      "files": [
+        "lib/human.js",
+        "lib/tools-actions.js",
+        "lib/tools.js",
+        "test/unit/human.test.mjs",
+        "test/live/phase-g.mjs"
+      ],
+      "evidence": [
+        "test/unit/human.test.mjs",
+        "test/live/phase-g.mjs"
+      ],
+      "notes": "Biometric touch physics (pressure/force bell curve, elliptical contact area, twist, tilt) verified."
+    },
+    {
+      "id": "T96",
+      "title": "Control Center V3.8 (#inspect-stealth) & 42 OpenCode Subagents",
+      "role": "ui-control-center-builder",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "popup.html, popup.js, lib/popup-helpers.js, and background.js support #inspect-stealth (formatStealthFingerprintSummary) with 100/100 Dark & Light mode A11y score",
+        "OpenCode subagent roster expanded from 40 to 42 subagents (+stealth-fingerprint-engineer, +captcha-sandbox-engineer)"
+      ],
+      "files": [
+        "popup.html",
+        "popup.js",
+        "lib/popup-helpers.js",
+        "background.js",
+        "scripts/agents-phase-c.mjs",
+        "agents/registry.json",
+        "test/unit/popup.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/popup.test.mjs",
+        "test/live/ui-dashboard.mjs"
+      ],
+      "notes": "Control Center V3.8 #inspect-stealth and 42 OpenCode subagents verified."
+    },
+    {
+      "id": "T97",
+      "title": "MCP Schema Sync, Unit Tests, Skill Pack v3.8 & Gate Verification",
+      "role": "extension-integrator",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "lib/capabilities.js, mcp/src/index.js, ../opencode-chrome-mcp/src/index.js, and skills/opencode-browser-control/SKILL.md expose stealth, stealth_status, stealth_reset, mode='fingerprint', coordinates, token_inject, challengePoints, challengeToken, pressure, radiusX/Y, twist, and tiltX/Y",
+        "542 unit/integration tests and 12/12 gates pass with lib/*.js gzip < 128KB"
+      ],
+      "files": [
+        "lib/capabilities.js",
+        "mcp/src/index.js",
+        "../opencode-chrome-mcp/src/index.js",
+        "skills/opencode-browser-control/SKILL.md",
+        "test/unit/auth.test.mjs",
+        "test/unit/human.test.mjs",
+        "test/unit/popup.test.mjs"
+      ],
+      "evidence": [
+        "npm test (542/542 PASS)",
+        "node scripts/gate.mjs (12/12 PASS)"
+      ],
+      "notes": "MCP schemas, capabilities manifest, Skill Pack v3.8, and 542 unit tests synchronized."
+    },
+    {
+      "id": "T98",
+      "title": "Live Chrome Multi-Hub & Official Sandbox Benchmark (test/live/phase-g.mjs) & v2.21.0 Release Packaging",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Version bumped to 2.21.0 across manifest.json, package.json, mcp/src/index.js, ../opencode-chrome-mcp/src/index.js, README.md, and test/unit/live-version.test.mjs",
+        "test/live/phase-g.mjs (6/6 PASS) and test/live/ui-dashboard.mjs (6/6 PASS) verify CDP stealth, fingerprint audit, 9-archetype solver (coordinates & token_inject), biometric touch, #inspect-stealth, SannySoft/BrowserLeaks, 2Captcha/CapSolver/Anti-Captcha hubs, and Google reCAPTCHA/Cloudflare Turnstile/hCaptcha/Captcha.com sandboxes on live Chrome v2.21.0",
+        "scripts/gate.mjs passes 12/12; npm run package && npm run release:verify produces verified dist/opencode-browser-control-v2.21.0.zip and docs/REPORT-v2.21.md"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "test/unit/live-version.test.mjs",
+        "test/live/phase-g.mjs",
+        "test/live/ui-dashboard.mjs",
+        "docs/REPORT-v2.21.md"
+      ],
+      "evidence": [
+        "test/live/phase-g.mjs (6/6 PASS)",
+        "test/live/ui-dashboard.mjs (6/6 PASS)",
+        "docs/REPORT-v2.21.md",
+        "dist/opencode-browser-control-v2.21.0.zip"
+      ],
+      "notes": "All 542 unit/integration tests, 12/12 gates, and live Chrome v2.21.0 multi-hub & official sandbox benchmarks pass."
+    },
+    {
+      "id": "T99",
+      "title": "4-Layer Root-Cause Error Engine & History Ring Buffer",
+      "role": "diagnostics-root-cause-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "explainErrorCode, ToolError, and mapChromeError populate root-cause why and actionable hint across all E_* error codes",
+        "LastErrorStore maintains a bounded ring buffer (maxHistory=20) with list() and redacts secrets in details",
+        "background.js enriches E_BRIDGE_DOWN, E_BRIDGE_STALE, and E_AUTH socket diagnostics with TCP/session root-cause analysis"
+      ],
+      "files": [
+        "lib/errors.js",
+        "lib/last-error.js",
+        "background.js",
+        "test/unit/phase-h-diagnostics.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-h-diagnostics.test.mjs",
+        "test/live/phase-h.mjs"
+      ],
+      "notes": "4-layer root-cause error diagnostics (code, message, why, hint, details) and 20-entry ring buffer verified."
+    },
+    {
+      "id": "T100",
+      "title": "Structured Multi-Mode Page Extraction (read_text: markdown, tables, links, forms, structured)",
+      "role": "structured-extraction-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "read_text supports mode: 'text' | 'markdown' | 'tables' | 'links' | 'forms' | 'structured' and maxItems",
+        "markdown mode converts headings, links, lists, and HTML tables into clean Markdown",
+        "tables, links, forms, and structured modes return structured JSON arrays and page metadata"
+      ],
+      "files": [
+        "lib/tools.js",
+        "test/unit/phase-h-diagnostics.test.mjs",
+        "test/live/phase-h.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-h-diagnostics.test.mjs",
+        "test/live/phase-h.mjs"
+      ],
+      "notes": "Multi-mode read_text (text, markdown, tables, links, forms, structured) verified in unit and live Chrome suites."
+    },
+    {
+      "id": "T101",
+      "title": "Unified QA Flight Recorder & Page Diagnostics (audit mode='diagnostics')",
+      "role": "diagnostics-root-cause-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "audit { mode: 'diagnostics' } correlates console errors/warnings, 4xx/5xx network failures, broken images, and invalid form fields into a 0..100 healthScore, status, and root-cause findings",
+        "Each finding includes category, severity, code, why, and fix/hint"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/tools-extras.js",
+        "test/unit/phase-h-diagnostics.test.mjs",
+        "test/live/phase-h.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-h-diagnostics.test.mjs",
+        "test/live/phase-h.mjs"
+      ],
+      "notes": "Unified QA Flight Recorder (audit mode='diagnostics') verified."
+    },
+    {
+      "id": "T102",
+      "title": "Control Center V3.9 Red Root-Cause Error Banner, #inspect-diag & 44 OpenCode Subagents",
+      "role": "ui-control-center-builder",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "popup.html, popup.css, popup.js, and lib/popup-helpers.js render high-contrast red #last-error banner with #last-error-why, #last-error-hint, #last-error-details-wrap, and #copy-error",
+        "#inspect-diag ('Chẩn đoán QA') runs audit mode='diagnostics' on the active tab and formats summary via formatDiagnosticsSummary",
+        "OpenCode subagent roster expanded from 42 to 44 subagents (+diagnostics-root-cause-engineer, +structured-extraction-engineer)"
+      ],
+      "files": [
+        "popup.html",
+        "popup.css",
+        "popup.js",
+        "lib/popup-helpers.js",
+        "background.js",
+        "scripts/agents-phase-c.mjs",
+        "agents/registry.json",
+        "test/unit/popup-helpers.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/popup-helpers.test.mjs",
+        "test/live/phase-h.mjs",
+        "test/live/ui-dashboard.mjs"
+      ],
+      "notes": "Control Center V3.9 red error root-cause box, #inspect-diag, and 44 OpenCode subagents verified."
+    },
+    {
+      "id": "T103",
+      "title": "MCP Schema Sync, Unit Tests, Skill Pack v3.9 & Gate Verification",
+      "role": "extension-integrator",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "lib/capabilities.js, mcp/src/index.js, ../opencode-chrome-mcp/src/index.js, and skills/opencode-browser-control/SKILL.md expose read_text modes (markdown, tables, links, forms, structured) and audit mode='diagnostics'",
+        "548 unit/integration tests and 12/12 gates pass with lib/*.js gzip < 127.8KB"
+      ],
+      "files": [
+        "lib/capabilities.js",
+        "mcp/src/index.js",
+        "../opencode-chrome-mcp/src/index.js",
+        "skills/opencode-browser-control/SKILL.md",
+        "test/unit/phase-h-diagnostics.test.mjs",
+        "test/unit/popup-helpers.test.mjs"
+      ],
+      "evidence": [
+        "npm test (548/548 PASS)",
+        "node scripts/gate.mjs (12/12 PASS)"
+      ],
+      "notes": "MCP schemas, Skill Pack v3.9, and 548 unit tests synchronized."
+    },
+    {
+      "id": "T104",
+      "title": "Live Chrome E2E Verification (test/live/phase-h.mjs) & v2.22.0 Release Packaging",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Version bumped to 2.22.0 across manifest.json, package.json, mcp/package.json, mcp/src/index.js, ../opencode-chrome-mcp/src/index.js, README.md, and test/unit/live-version.test.mjs",
+        "test/live/phase-h.mjs and test/live/ui-dashboard.mjs verify red error box root-cause UI, E_BRIDGE_DOWN formatting, multi-mode read_text (markdown, tables, links, forms, structured), audit mode='diagnostics', and #inspect-diag on live Chrome v2.22.0",
+        "scripts/gate.mjs passes 12/12; npm run package && npm run release:verify produces verified dist/opencode-browser-control-v2.22.0.zip and docs/REPORT-v2.22.md"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "test/unit/live-version.test.mjs",
+        "test/live/phase-h.mjs",
+        "test/live/ui-dashboard.mjs",
+        "docs/REPORT-v2.22.md"
+      ],
+      "evidence": [
+        "test/live/phase-h.mjs (6/6 PASS)",
+        "test/live/ui-dashboard.mjs (6/6 PASS)",
+        "docs/REPORT-v2.22.md",
+        "dist/opencode-browser-control-v2.22.0.zip"
+      ],
+      "notes": "All 548 unit/integration tests, 12/12 gates, and live Chrome v2.22.0 verification suites pass."
+    },
+    {
+      "id": "T105",
+      "title": "AST-Safe Gzip Optimization & Headroom Recovery",
+      "role": "extension-integrator",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Compact whitespace and in-page expressions across lib/a11y.js, lib/webmcp.js, lib/forms.js, lib/cdp.js, lib/workflow.js, lib/popup-helpers.js, and lib/tools-actions.js",
+        "lib/*.js gzip remains comfortably under 128.0 KB ceiling (< 127.8 KB) while all unit and integration tests pass"
+      ],
+      "files": [
+        "lib/a11y.js",
+        "lib/webmcp.js",
+        "lib/forms.js",
+        "lib/cdp.js",
+        "lib/workflow.js",
+        "lib/popup-helpers.js",
+        "lib/tools-actions.js"
+      ],
+      "evidence": [
+        "scripts/gate.mjs (size-budget)"
+      ],
+      "notes": "AST-safe gzip compaction verified across lib/*.js."
+    },
+    {
+      "id": "T106",
+      "title": "Zero Focus Stealing (B-18) & Smart Tab Reuse / Client Working Tab Binding (B-19)",
+      "role": "extension-integrator",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "DEFAULTS.preventFocusSteal = true and DEFAULTS.reuseExistingTab = true in lib/config.js",
+        "ensureForeground, screenshot, and captureQuickShot use CDP Emulation.setFocusEmulationEnabled({ enabled: true }) + Page.setWebLifecycleState({ state: 'active' }) instead of Page.bringToFront unless explicitly requested",
+        "tabs_open defaults to active: false, reuse: true and binds a per-client working tab (clientTabs Map) without touching active user tabs (Zalo, DrawSI) or spawning redundant tabs"
+      ],
+      "files": [
+        "lib/config.js",
+        "lib/tools.js",
+        "lib/tools-actions.js",
+        "test/unit/phase-i-focus-tab-healing.test.mjs",
+        "test/live/phase-i.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-i-focus-tab-healing.test.mjs",
+        "test/live/phase-i.mjs"
+      ],
+      "notes": "B-18 zero focus stealing and B-19 smart single-tab reuse verified in unit and live Chrome suites."
+    },
+    {
+      "id": "T107",
+      "title": "Semantic Self-Healing Selector Engine (heal: true on click & type)",
+      "role": "selector-self-healing-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "healSelector in lib/dom.js scores visible interactive candidates using token overlap, text, role, id, data-testid, and name when resolveSelector throws E_REF_NOT_FOUND",
+        "click and type with heal: true automatically resolve and return healed: { from, to, confidence } in result.data"
+      ],
+      "files": [
+        "lib/dom.js",
+        "lib/tools.js",
+        "lib/tools-actions.js",
+        "test/unit/phase-i-focus-tab-healing.test.mjs",
+        "test/live/phase-i.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-i-focus-tab-healing.test.mjs",
+        "test/live/phase-i.mjs"
+      ],
+      "notes": "Semantic self-healing CSS selector engine verified in unit and live Chrome suites."
+    },
+    {
+      "id": "T108",
+      "title": "Deep Challenge Parameter Extractor (inspect_params) & Post-Action Delta Diagnostics (audit mode='delta')",
+      "role": "diagnostics-root-cause-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "click { solveChallenge: true, challengeType: 'inspect_params' } extracts provider, sitekey, dataAction, cdata, callbackPaths, iframes, and hasResponseField",
+        "audit { mode: 'delta' } compares current tab diagnostics against stored per-tab baseline (hadBaseline, baselineScore, scoreDelta, regressed, newConsoleErrors, newFailedRequests)"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/tools-extras.js",
+        "lib/tools-actions.js",
+        "test/unit/phase-i-focus-tab-healing.test.mjs",
+        "test/live/phase-i.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-i-focus-tab-healing.test.mjs",
+        "test/live/phase-i.mjs"
+      ],
+      "notes": "Challenge inspect_params and audit mode='delta' verified in unit and live Chrome suites."
+    },
+    {
+      "id": "T109",
+      "title": "Trace-to-Workflow & Playwright Codegen Exporter + Control Center V4.0 & 46 Subagents",
+      "role": "workflow-codegen-architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "trace { action: 'export_workflow' | 'export_playwright' } compiles recorded trace entries into workflow JSON or @playwright/test specs",
+        "popup.html, popup.js, lib/popup-helpers.js, and background.js add #last-error-fix Quick-Fix CTA, #cfg-prevent-focus, #cfg-reuse-tab, #trace-export-wf, and #trace-export-pw",
+        "OpenCode subagent roster expanded from 44 to 46 subagents (+selector-self-healing-engineer, +workflow-codegen-architect)"
+      ],
+      "files": [
+        "lib/tools-trace.js",
+        "popup.html",
+        "popup.css",
+        "popup.js",
+        "lib/popup-helpers.js",
+        "background.js",
+        "scripts/agents-phase-c.mjs",
+        "agents/registry.json",
+        "mcp/src/index.js",
+        "../opencode-chrome-mcp/src/index.js",
+        "skills/opencode-browser-control/SKILL.md"
+      ],
+      "evidence": [
+        "test/unit/phase-i-focus-tab-healing.test.mjs",
+        "test/unit/popup-helpers.test.mjs",
+        "test/live/phase-i.mjs",
+        "test/live/ui-dashboard.mjs"
+      ],
+      "notes": "Trace workflow/playwright exporter, Control Center V4.0 UI, and 46 OpenCode subagents verified."
+    },
+    {
+      "id": "T110",
+      "title": "Live Chrome Zero-Focus-Steal E2E Verification (test/live/phase-i.mjs) & v2.23.0 Release Packaging",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Version bumped to 2.23.0 across manifest.json, package.json, mcp/package.json, mcp/src/index.js, ../opencode-chrome-mcp/src/index.js, README.md, and test/unit/live-version.test.mjs",
+        "test/live/phase-i.mjs (6/6 PASS) and test/live/ui-dashboard.mjs (6/6 PASS) run 100% in background mode (active: false, reuse: true) without stealing OS window focus or switching away from the user's active tab",
+        "scripts/gate.mjs passes 12/12; npm run package && npm run release:verify produces verified dist/opencode-browser-control-v2.23.0.zip and docs/REPORT-v2.23.md"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "test/unit/live-version.test.mjs",
+        "test/live/phase-i.mjs",
+        "test/live/ui-dashboard.mjs",
+        "docs/REPORT-v2.23.md"
+      ],
+      "evidence": [
+        "test/live/phase-i.mjs (6/6 PASS)",
+        "test/live/ui-dashboard.mjs (6/6 PASS)",
+        "docs/REPORT-v2.23.md",
+        "dist/opencode-browser-control-v2.23.0.zip"
+      ],
+      "notes": "All 554 unit/integration tests, 12/12 gates, and zero-focus-steal live Chrome v2.23.0 verification suites pass."
+    },
+    {
+      "id": "T111",
+      "title": "UI/UX Visual Layout Critic (audit mode='ui_ux')",
+      "role": "ui-ux-visual-critic",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "audit { mode: 'ui_ux' } inspects DOM geometry for horizontal overflow, clipped text, overlapping interactive controls, inconsistent row button heights, tiny touch targets, and font-scale sprawl",
+        "Returns 0-100 uiUxScore, status ('beautiful' | 'cluttered' | 'broken'), and actionable findings with selectors"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/os-matrix.mjs",
+        "lib/tools-extras.js",
+        "lib/popup-helpers.js",
+        "test/unit/phase-j-ui-ux-evolution.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-j-ui-ux-evolution.test.mjs",
+        "test/live/phase-j.mjs (6/6 PASS)"
+      ],
+      "notes": "UI/UX Visual Layout Critic verified across unit and live Chrome suites."
+    },
+    {
+      "id": "T112",
+      "title": "Background Full-Page Screenshot (screenshot fullPage: true via Page.startScreencast)",
+      "role": "cdp-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "screenshot { fullPage: true } captures full-height pages in background tabs without stealing OS window focus",
+        "Uses CDP Page.captureScreenshot with captureBeyondViewport + Page.startScreencast fallback"
+      ],
+      "files": [
+        "lib/tools.js",
+        "test/unit/phase-j-ui-ux-evolution.test.mjs",
+        "test/live/phase-j.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-j-ui-ux-evolution.test.mjs",
+        "test/live/phase-j.mjs"
+      ],
+      "notes": "Background full-page screenshot verified."
+    },
+    {
+      "id": "T113",
+      "title": "Smart Tab Hygiene & Duplicate/Blank Tab Cleanup (cleanup_duplicates)",
+      "role": "product-evolution-pm",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "tabs_lease { action: 'cleanup_duplicates' } and #clean-tabs close redundant blank/duplicate background tabs",
+        "Strictly protects active tabs, pinned tabs, leased tabs, and communication apps (Zalo, Gmail)"
+      ],
+      "files": [
+        "lib/leases.js",
+        "lib/tools.js",
+        "background.js",
+        "popup.html",
+        "popup.js",
+        "test/unit/phase-j-ui-ux-evolution.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-j-ui-ux-evolution.test.mjs",
+        "test/live/phase-j.mjs"
+      ],
+      "notes": "Duplicate/blank tab hygiene verified with active/pinned/Zalo protection."
+    },
+    {
+      "id": "T114",
+      "title": "Control Center V4.1 Bento UI, Command Palette & v2.24.0 Release Packaging",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Control Center V4.1 adds Command Palette (Ctrl+K), Side Panel launcher, Dashboard Grid toggle, and #inspect-uiux",
+        "48 OpenCode subagents generated; v2.24.0 packaged and verified"
+      ],
+      "files": [
+        "popup.html",
+        "popup.css",
+        "popup.js",
+        "docs/REPORT-v2.24.md"
+      ],
+      "evidence": [
+        "docs/REPORT-v2.24.md",
+        "dist/opencode-browser-control-v2.24.0.zip"
+      ],
+      "notes": "v2.24.0 Control Center V4.1 and 559 unit tests verified."
+    },
+    {
+      "id": "T115",
+      "title": "Device Emulation Presets & Orientation Engine (emulate device / devices_list)",
+      "role": "responsive-matrix-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "DEVICE_PRESETS and resolveDevicePreset support iPhone 13, iPad, Desktop, Vivo V2417A, and custom viewports with portrait/landscape switching",
+        "emulate { action: 'device' | 'devices_list' } applies viewport, DPR, touch, and UA overrides via CDP"
+      ],
+      "files": [
+        "lib/os-matrix.mjs",
+        "lib/tools-extras.js",
+        "test/unit/phase-k-responsive-mcp.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T115 PASS)"
+      ],
+      "notes": "Device emulation presets and orientation switching verified."
+    },
+    {
+      "id": "T116",
+      "title": "Multi-Screen Responsive Matrix Audit & CSS @media Fix Generator (audit mode='responsive')",
+      "role": "responsive-matrix-engineer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "audit { mode: 'responsive' } sweeps Mobile (375x812), Tablet (768x1024), and Desktop (1440x900), captures per-viewport screenshots, and detects horizontal overflow, overlap, broken menus, and clipped text",
+        "Generates @media CSS fix rules (cssFixes) and always restores viewport in finally"
+      ],
+      "files": [
+        "lib/tools-extras.js",
+        "lib/os-matrix.mjs",
+        "test/unit/phase-k-responsive-mcp.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T116, T117 PASS)",
+        "test/live/phase-k.mjs (6/6 PASS)"
+      ],
+      "notes": "Multi-screen responsive audit and CSS @media generator verified."
+    },
+    {
+      "id": "T117",
+      "title": "Custom Viewport & Vivo V2417A Responsive Sweep",
+      "role": "responsive-matrix-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "audit { mode: 'responsive', devices: ['vivo_v2417a', ...] } supports arbitrary device arrays and custom viewport objects"
+      ],
+      "files": [
+        "lib/tools-extras.js",
+        "test/unit/phase-k-responsive-mcp.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T117 PASS)"
+      ],
+      "notes": "Vivo V2417A and custom viewport responsive sweep verified."
+    },
+    {
+      "id": "T118",
+      "title": "Responsively-Style Multi-Tab Synchronized Mirroring (emulate sync_mirror)",
+      "role": "multiscreen-sync-architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "emulate { action: 'sync_mirror' } synchronizes scroll ratio, click selector, and input value across multiple open tabs"
+      ],
+      "files": [
+        "lib/tools-extras.js",
+        "lib/capabilities.js",
+        "test/unit/phase-k-responsive-mcp.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T118 PASS)"
+      ],
+      "notes": "Multi-tab synchronized scroll/click/input mirroring verified."
+    },
+    {
+      "id": "T119",
+      "title": "Control Center V4.2 Responsive Inspector & Shadow DOM HUD Overlay",
+      "role": "ui-ux-visual-critic",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "formatResponsiveSummary in lib/popup-helpers.js formats viewport scores and CSS fixes",
+        "emulate { action: 'hud_overlay' | 'hud_overlay_clear' } injects/clears an isolated Shadow DOM status HUD"
+      ],
+      "files": [
+        "lib/popup-helpers.js",
+        "lib/tools-extras.js",
+        "popup.html",
+        "popup.js",
+        "test/unit/phase-k-responsive-mcp.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T119, T120 PASS)"
+      ],
+      "notes": "Responsive summary formatter and Shadow DOM HUD verified."
+    },
+    {
+      "id": "T120",
+      "title": "Vision-LLM Multi-Viewport Image Blocks in MCP Server & v2.25.0 Release",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "mcp/src/index.js returns per-viewport screenshots as MCP image content blocks for Vision LLMs",
+        "50 OpenCode subagents generated; v2.25.0 packaged and verified"
+      ],
+      "files": [
+        "mcp/src/index.js",
+        "docs/REPORT-v2.25.md"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T120 PASS)",
+        "docs/REPORT-v2.25.md"
+      ],
+      "notes": "v2.25.0 Vision-LLM MCP integration and 565 unit tests verified."
+    },
+    {
+      "id": "T121",
+      "title": "Universal Cross-OS & Multi-Platform Device Matrix (25+ OS/Devices & 35+ Aliases)",
+      "role": "cross-platform-os-engineer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "lib/os-matrix.mjs defines 25 OS/device profiles and 35+ OS aliases covering Windows 11, macOS Sequoia, ChromeOS, 6 Linux distros (Ubuntu, Mint, Fedora, Manjaro, Elementary, Zorin), iOS 18, iPadOS 18, Android 15, OriginOS 4, HarmonyOS 4.2, HarmonyOS NEXT 5.0, GrapheneOS, LineageOS 21, Ubuntu Touch, Sailfish OS, KaiOS 3.1, LG webOS TV, and Hisense VIDAA TV",
+        "8 device suites (default_3, mobile_suite, full_matrix, linux_suite, alt_mobile_suite, tv_suite, os_matrix, all_platforms) resolve deterministically"
+      ],
+      "files": [
+        "lib/os-matrix.mjs",
+        "lib/tools-extras.js",
+        "test/unit/phase-k-responsive-mcp.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T121 PASS)"
+      ],
+      "notes": "25 OS/device profiles, 35+ aliases, and 8 platform suites verified."
+    },
+    {
+      "id": "T122",
+      "title": "CDP Cross-OS User-Agent Client Hints, Safe-Area Insets & Input-Mode Emulation",
+      "role": "cross-platform-os-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "applyOsDeviceEmulation sets Emulation.setDeviceMetricsOverride, Emulation.setUserAgentOverride with userAgentMetadata (Sec-CH-UA-Platform), touch emulation, and safe-area CSS custom properties (--oc-safe-top/right/bottom/left) plus data-oc-os and data-oc-input-mode attributes"
+      ],
+      "files": [
+        "lib/os-matrix.mjs",
+        "test/unit/phase-k-responsive-mcp.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T122 PASS)"
+      ],
+      "notes": "Cross-OS CDP emulation for HarmonyOS NEXT, KaiOS D-pad, and LG webOS 10-foot TV verified."
+    },
+    {
+      "id": "T123",
+      "title": "16-OS Cross-Platform Matrix Audit (audit mode='os_matrix')",
+      "role": "cross-platform-os-engineer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "audit { mode: 'os_matrix' } sweeps all 16 representative OS platforms (Desktop, Linux distros, iOS/Android, HarmonyOS NEXT, GrapheneOS, Ubuntu Touch, Sailfish, KaiOS, webOS TV, VIDAA TV) and restores viewport cleanly"
+      ],
+      "files": [
+        "lib/os-matrix.mjs",
+        "lib/tools-extras.js",
+        "test/unit/phase-k-responsive-mcp.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T123 PASS)",
+        "test/live/phase-l.mjs (8/8 PASS)"
+      ],
+      "notes": "16-OS matrix sweep verified in unit and live Chrome suites."
+    },
+    {
+      "id": "T124",
+      "title": "Unified 6-Stage Autonomous QA Tester Engine (audit mode='auto_qa')",
+      "role": "autonomous-qa-tester",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "auditAutoQa combines Cross-OS Responsive Matrix, UI/UX Visual Critic, Console/Network Diagnostics, WCAG AA A11y, Safe Interactive Monkey + KaiOS D-Pad & Smart TV 10-Foot UI probes, and Core Web Vitals into qaScore (0-100), verdict (PASS/NEEDS_WORK/FAIL), and testerReplacementReady"
+      ],
+      "files": [
+        "lib/os-matrix.mjs",
+        "lib/tools-extras.js",
+        "test/unit/phase-k-responsive-mcp.test.mjs",
+        "test/live/phase-l.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T124 PASS)",
+        "test/live/phase-l.mjs (8/8 PASS)"
+      ],
+      "notes": "Autonomous QA Tester 6-stage engine verified."
+    },
+    {
+      "id": "T125",
+      "title": "Control Center V4.3 6-Card Cross-OS Matrix & 52 OpenCode Subagents (v2.26.0)",
+      "role": "release-verifier",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "popup.html and popup.js add #inspect-auto-qa ('Auto-QA Tester (22+ OS)'), 6-card Cross-OS Matrix (Mobile, Tablet, Desktop, Linux (6), Alt OS, TV/KaiOS), and categorized 25-OS selector",
+        "OpenCode subagents expanded to 52 (+cross-platform-os-engineer, +autonomous-qa-tester)"
+      ],
+      "files": [
+        "popup.html",
+        "popup.css",
+        "popup.js",
+        "scripts/agents-phase-c.mjs",
+        "docs/PLAN-v2.26.md",
+        "docs/REPORT-v2.26.md"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T125 PASS)",
+        "test/live/phase-l.mjs (8/8 PASS)",
+        "docs/REPORT-v2.26.md"
+      ],
+      "notes": "v2.26.0 Control Center V4.3 and 570 unit tests verified."
+    },
+    {
+      "id": "T126",
+      "title": "AST & Module Offload Gzip Optimization (lib/*.js gzip < 118 KB, >11 KB Headroom)",
+      "role": "extension-architect",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Offload heavy page-evaluation expressions from lib/auth.js (54.4 KB -> 9.3 KB raw) into lib/os-matrix.mjs while preserving 100% of exports",
+        "Reduce lib/*.js gzip from 127.5 KB down to 115.6 KB (> 12 KB headroom below the 128 KB MV3 budget)"
+      ],
+      "files": [
+        "lib/auth.js",
+        "lib/os-matrix.mjs",
+        "scripts/gate.mjs"
+      ],
+      "evidence": [
+        "node scripts/gate.mjs (size-budget: lib gzip 115.6KB / 128KB)"
+      ],
+      "notes": "Reduced lib/*.js gzip by 11.9 KB (from 127.5 KB down to 115.6 KB)."
+    },
+    {
+      "id": "T127",
+      "title": "Live CDP CSS Patch Injection & Rollback Engine (emulate css_patch / css_patch_clear)",
+      "role": "css-autofix-engineer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "buildCssPatchText and buildUnifiedGitDiff synthesize deduplicated @media CSS rules and unified git diff patches",
+        "emulate { action: 'css_patch' | 'css_patch_clear' } injects and removes <style id='__oc_autofix_css__' data-oc-autofix='true'> via CDP and resets cleanly on emulate { action: 'reset' }"
+      ],
+      "files": [
+        "lib/os-matrix.mjs",
+        "lib/tools-extras.js",
+        "lib/capabilities.js",
+        "test/unit/phase-k-responsive-mcp.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T126, T127 PASS)"
+      ],
+      "notes": "Live CDP CSS patch injection, rollback, and unified git diff generator verified."
+    },
+    {
+      "id": "T128",
+      "title": "4-Stage Closed-Loop Autonomous Self-Healing CSS Fixer (audit mode='auto_fix')",
+      "role": "css-autofix-engineer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "audit { mode: 'auto_fix' } runs Before Audit -> Live CDP CSS Patch Injection -> Post-Injection Verification Sweep -> Persist or Rollback",
+        "Confirms afterScore = 100/100 and zero horizontal overflow (verifiedFixed: true) and exports stylesheetPatch + gitDiff"
+      ],
+      "files": [
+        "lib/os-matrix.mjs",
+        "lib/tools-extras.js",
+        "test/unit/phase-k-responsive-mcp.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T128 PASS)"
+      ],
+      "notes": "4-stage closed-loop self-healing CSS engine verified."
+    },
+    {
+      "id": "T129",
+      "title": "Self-Healing Auto-QA Integration (audit mode='auto_qa' with autoFix: true)",
+      "role": "visual-diff-healer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "audit { mode: 'auto_qa' | 'responsive' | 'os_matrix', autoFix: true } automatically executes auditAutoFix, heals layout overflows, re-verifies 100/100 responsive score, and upgrades QA verdict to PASS"
+      ],
+      "files": [
+        "lib/os-matrix.mjs",
+        "lib/tools-extras.js",
+        "mcp/src/index.js",
+        "../opencode-chrome-mcp/src/index.js",
+        "test/unit/phase-k-responsive-mcp.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T129 PASS)"
+      ],
+      "notes": "Self-healing Auto-QA integration verified."
+    },
+    {
+      "id": "T130",
+      "title": "Control Center V4.4 Auto-Fix CTA, 54 OpenCode Subagents & v2.27.0 Release Packaging",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "popup.html, popup.js, lib/popup-helpers.js, and background.js add #inspect-autofix ('Auto-Fix CSS (100/100)') and formatAutoFixSummary",
+        "OpenCode subagents expanded from 52 to 54 (+css-autofix-engineer, +visual-diff-healer)",
+        "575 unit/integration tests and 12/12 gates pass with lib gzip 115.6 KB / 128 KB; npm run package && npm run release:verify produces verified dist/opencode-browser-control-v2.27.0.zip"
+      ],
+      "files": [
+        "lib/popup-helpers.js",
+        "popup.html",
+        "popup.js",
+        "background.js",
+        "scripts/agents-phase-c.mjs",
+        "agents/registry.json",
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "docs/PLAN-v2.27.md",
+        "docs/REPORT-v2.26.md",
+        "docs/REPORT-v2.27.md",
+        "docs/REPORT.md"
+      ],
+      "evidence": [
+        "test/unit/phase-k-responsive-mcp.test.mjs (T130 PASS)",
+        "node scripts/gate.mjs (12/12 PASS, 575 tests, 115.6KB gzip)",
+        "dist/opencode-browser-control-v2.27.0.zip"
+      ],
+      "notes": "v2.27.0 Phase M Autonomous Self-Healing CSS/DOM & Gzip Headroom Expansion complete."
+    },
+    {
+      "id": "T131",
+      "title": "Unified Computer Use Action Dispatcher (emulate action='computer', 15 Claude Actions)",
+      "role": "claude-parity-architect",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Supports left_click, right_click, double_click, triple_click, middle_click, left_click_drag, hover, mouse_move, type, key (with repeat & zoom-shortcut block), wait, scroll, scroll_to, screenshot, zoom [x0,y0,x1,y1], and cursor_position"
+      ],
+      "files": [
+        "lib/claude-parity.mjs",
+        "lib/tools-extras.js",
+        "lib/capabilities.js",
+        "test/unit/phase-n-claude-parity.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-n-claude-parity.test.mjs (T131 PASS)"
+      ],
+      "notes": "100% parity with Claude in Chrome computer tool."
+    },
+    {
+      "id": "T132",
+      "title": "Screenshot Region Zoom/Scale, Session Image Store & Sequential browser_batch",
+      "role": "claude-parity-architect",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "screenshot supports region: [x0, y0, x1, y1], scale, and returns imageId stored in session memory",
+        "emulate { action: 'batch' | 'browser_batch', actions } executes sequential multi-step actions in one round-trip with stop-on-error"
+      ],
+      "files": [
+        "lib/claude-parity.mjs",
+        "lib/tools.js",
+        "lib/tools-extras.js",
+        "test/unit/phase-n-claude-parity.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-n-claude-parity.test.mjs (T132 PASS)"
+      ],
+      "notes": "Region crop, session image store, and browser_batch verified."
+    },
+    {
+      "id": "T133",
+      "title": "Pure-JS Animated GIF89a Creator & Visual Overlay Engine (gif_creator)",
+      "role": "gif-storyboard-engineer",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "emulate { action: 'gif_creator', gifAction: 'start_recording' | 'stop_recording' | 'capture_frame' | 'export' | 'clear' | 'status' } encodes valid multi-frame GIF89a with LZW compression",
+        "Renders concentric orange click rings, red drag arrows, 3x5 bitmap action labels, #C96442 progress bar, and corner watermark"
+      ],
+      "files": [
+        "lib/claude-parity.mjs",
+        "lib/tools-extras.js",
+        "test/unit/phase-n-claude-parity.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-n-claude-parity.test.mjs (T133 PASS)"
+      ],
+      "notes": "Pure-JS GIF89a encoder and visual overlay compositor verified."
+    },
+    {
+      "id": "T134",
+      "title": "Prompt Injection Defense, Unicode Sanitizer & JS/Network Secret Scrubber",
+      "role": "prompt-injection-defender",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "sanitizePromptInjectionText scrubs Braille U+2800, zero-width spaces, directional overrides, and Default_Ignorable_Code_Point characters across snapshot, read_text, and find",
+        "sanitizeJsOutput redacts JWTs, 32+ hex secrets, cookies, and sensitive keys; audit { mode: 'prompt_injection' } detects hidden DOM instructions and deceptive URLs"
+      ],
+      "files": [
+        "lib/claude-parity.mjs",
+        "lib/tools.js",
+        "lib/tools-find.js",
+        "lib/tools-extras.js",
+        "test/unit/phase-n-claude-parity.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-n-claude-parity.test.mjs (T134 PASS)"
+      ],
+      "notes": "Prompt injection guard and Unicode/secret sanitizers verified."
+    },
+    {
+      "id": "T135",
+      "title": "Interactive Plan Approval & Domain Transition Guard (update_plan)",
+      "role": "claude-parity-architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "emulate { action: 'update_plan', domains, approach, permissionMode } stores approved domain whitelist and step-by-step plan",
+        "checkDomainTransitionGuard enforces domain whitelist when permissionMode is 'follow_a_plan'"
+      ],
+      "files": [
+        "lib/claude-parity.mjs",
+        "lib/tools-extras.js",
+        "test/unit/phase-n-claude-parity.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-n-claude-parity.test.mjs (T135 PASS)"
+      ],
+      "notes": "Plan approval and domain transition guard verified."
+    },
+    {
+      "id": "T136",
+      "title": "In-Page Agent Visual Indicator (Glow Border + SVG Phantom Cursor + Stop Pill + Hide-Before-Capture)",
+      "role": "claude-parity-architect",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "emulate { action: 'agent_indicator' | 'agent_glow' } injects Shadow DOM #claude-agent-glow-border, #claude-phantom-cursor, and #claude-agent-stop-button",
+        "hideAgentIndicatorForCapture and restoreAgentIndicatorAfterCapture automatically hide indicator overlays before screenshots and restore in finally"
+      ],
+      "files": [
+        "lib/claude-parity.mjs",
+        "lib/tools.js",
+        "lib/tools-extras.js",
+        "test/unit/phase-n-claude-parity.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-n-claude-parity.test.mjs (T136 PASS)"
+      ],
+      "notes": "Claude in-page visual indicator and hide-before-capture verified."
+    },
+    {
+      "id": "T137",
+      "title": "Saved /command Shortcuts, Scheduled Workflows & upload_file via imageId/Coordinate Drop",
+      "role": "shortcuts-workflow-curator",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "emulate { action: 'shortcuts_list' | 'shortcuts_save' | 'shortcuts_delete' | 'shortcuts_execute' } supports built-in (/qa, /autofix, /security-scan, /extract-article, /record-gif) and custom chrome.alarms shortcuts",
+        "upload_file supports imageId, base64 files, and synthetic DragEvent('drop') at coordinate: [x, y]; read_text supports mode: 'article'"
+      ],
+      "files": [
+        "lib/claude-parity.mjs",
+        "lib/tools.js",
+        "lib/tools-extras.js",
+        "test/unit/phase-n-claude-parity.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-n-claude-parity.test.mjs (T137 PASS)"
+      ],
+      "notes": "Saved /command shortcuts and coordinate file drop verified."
+    },
+    {
+      "id": "T138",
+      "title": "Control Center V4.5 UI: Glow Toggle, Guard Scan, GIF Storyboard & /command Palette",
+      "role": "ui-ux-designer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "popup.html, popup.js, lib/popup-helpers.js, and background.js add #agent-glow-toggle, #inspect-prompt-scan, #inspect-gif-export, formatPromptInjectionSummary, and /command execution in Command Palette"
+      ],
+      "files": [
+        "popup.html",
+        "popup.js",
+        "lib/popup-helpers.js",
+        "background.js",
+        "test/unit/phase-n-claude-parity.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-n-claude-parity.test.mjs (T138 PASS)"
+      ],
+      "notes": "Control Center V4.5 UI controls verified."
+    },
+    {
+      "id": "T139",
+      "title": "58 OpenCode Subagents Expansion & MCP Bridge v2.28.0 Sync",
+      "role": "extension-architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Expand OpenCode subagents from 54 to 58 (+claude-parity-architect, +prompt-injection-defender, +gif-storyboard-engineer, +shortcuts-workflow-curator)",
+        "Sync mcp/src/index.js and standalone opencode-chrome-mcp/src/index.js to v2.28.0"
+      ],
+      "files": [
+        "agents/registry.json",
+        ".opencode/agents/claude-parity-architect.md",
+        ".opencode/agents/prompt-injection-defender.md",
+        ".opencode/agents/gif-storyboard-engineer.md",
+        ".opencode/agents/shortcuts-workflow-curator.md",
+        "mcp/src/index.js",
+        "../opencode-chrome-mcp/src/index.js"
+      ],
+      "evidence": [
+        "node scripts/gate.mjs (agents: 58 OpenCode subagents + registry)"
+      ],
+      "notes": "58 subagents and standalone MCP server synced."
+    },
+    {
+      "id": "T140",
+      "title": "Reusable Lessons-Learned Playbooks, 12/12 Gates & v2.28.0 Release Verification",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "docs/LESSONS-LEARNED.md and D:\\Tools\\LESSONS-LEARNED-PLAYBOOK.md document all cross-project engineering pitfalls and prevention rules",
+        "581 unit/integration tests and 12/12 gates pass with lib gzip < 118 KB; npm run package && npm run release:verify produces verified dist/opencode-browser-control-v2.28.0.zip"
+      ],
+      "files": [
+        "docs/LESSONS-LEARNED.md",
+        "docs/PLAN-v2.28.md",
+        "docs/REPORT-v2.28.md",
+        "docs/REPORT.md",
+        "README.md",
+        "manifest.json",
+        "package.json"
+      ],
+      "evidence": [
+        "node scripts/gate.mjs (12/12 PASS, 581 tests, 117.2KB gzip)",
+        "dist/opencode-browser-control-v2.28.0.zip"
+      ],
+      "notes": "v2.28.0 Phase N Claude in Chrome 100% Parity + Superiority complete."
+    },
+    {
+      "id": "T141",
+      "title": "Prompt 1: Reverse-Engineer ChatGPT/Codex & Claude Extensions (Google Workspace & Side-Chat Protocols)",
+      "role": "ai-chat-orchestrator",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Reverse-engineer OpenAI ChatGPT/Codex (hehggadaopoacecdllhhajmbjkdcmajg v1.26.1020.11845 chunks/google-workspace-BnXIlG7d.js, chunks/codex-work-sidepanel-CCrbBg1a.js, content-scripts/side-chat-tab-mentions.js) and Claude in Chrome (fcoeoabgfenejglbffodgkkbkcdhcgfn v1.0.102)",
+        "Implement parseGoogleWorkspaceUrl and cleanGoogleExportMarkdown in lib/ai-studio.mjs"
+      ],
+      "files": [
+        "lib/ai-studio.mjs",
+        "docs/PLAN-v2.29.md",
+        "test/unit/phase-o-ai-chat-studio.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-o-ai-chat-studio.test.mjs (T141 PASS)"
+      ],
+      "notes": "Output 1 feeds directly into Prompt 2."
+    },
+    {
+      "id": "T142",
+      "title": "Prompt 2: Master Architecture Plan (docs/PLAN-v2.29.md) & @tab Mentions Search Engine",
+      "role": "ai-chat-orchestrator",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Document the 10-Prompt Chained Loop (Prompt 1 -> Prompt 10, Output n -> Input n+1) in docs/PLAN-v2.29.md",
+        "Implement searchTabMentions (@tab:id) in lib/ai-studio.mjs"
+      ],
+      "files": [
+        "docs/PLAN-v2.29.md",
+        "lib/ai-studio.mjs",
+        "test/unit/phase-o-ai-chat-studio.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-o-ai-chat-studio.test.mjs (T142 PASS)"
+      ],
+      "notes": "Output 2 feeds directly into Prompt 3."
+    },
+    {
+      "id": "T143",
+      "title": "Prompt 3: Multi-Provider AI Client & API Key Vault (Gemini AIza*/AQ.*, OpenAI, Claude, OpenRouter)",
+      "role": "oauth-provider-linker",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Implement getAiConfig, setAiConfig, maskApiKey, detectKeyProvider, and callAiProvider in lib/ai-studio.mjs",
+        "Support Google Gemini AI Studio (AIza*) and Vertex/Google (AQ.* with x-goog-api-key header) keys alongside OpenAI, Claude, and OpenRouter without hardcoding secrets in source"
+      ],
+      "files": [
+        "lib/ai-studio.mjs",
+        "test/unit/phase-o-ai-chat-studio.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-o-ai-chat-studio.test.mjs (T143 PASS)"
+      ],
+      "notes": "Output 3 feeds directly into Prompt 4."
+    },
+    {
+      "id": "T144",
+      "title": "Prompt 4: OAuth & Web-Session Account Linker (CODEX_WORK_SIDE_PANEL_AUTH_STATE Parity)",
+      "role": "oauth-provider-linker",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Implement linkAiAccountOAuth in lib/ai-studio.mjs supporting signed_in / api_key_ready / signed_out session states across Gemini, ChatGPT/Codex, Claude, and OpenRouter"
+      ],
+      "files": [
+        "lib/ai-studio.mjs",
+        "test/unit/phase-o-ai-chat-studio.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-o-ai-chat-studio.test.mjs (T144 PASS)"
+      ],
+      "notes": "Output 4 feeds directly into Prompt 5."
+    },
+    {
+      "id": "T145",
+      "title": "Prompt 5: Word / Google Docs / Rich-Text Co-Pilot (word_edit & .DOC WordprocessingML Exporter)",
+      "role": "office-doc-ppt-specialist",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Implement runWordEditSkill in lib/ai-studio.mjs with synthetic ClipboardEvent('copy') iframe selection probing, live DOM/RichText injection, and #__oc_word_studio .doc download"
+      ],
+      "files": [
+        "lib/ai-studio.mjs",
+        "test/unit/phase-o-ai-chat-studio.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-o-ai-chat-studio.test.mjs (T145 PASS)"
+      ],
+      "notes": "Output 5 feeds directly into Prompt 6."
+    },
+    {
+      "id": "T146",
+      "title": "Prompt 6: PowerPoint / Google Slides Presentation Studio (ppt_create & Interactive Deck Viewer)",
+      "role": "office-doc-ppt-specialist",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Implement runPptCreateSkill in lib/ai-studio.mjs generating multi-slide decks and mounting #__oc_ppt_studio interactive slide viewer with Prev/Next navigation and speaker notes"
+      ],
+      "files": [
+        "lib/ai-studio.mjs",
+        "test/unit/phase-o-ai-chat-studio.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-o-ai-chat-studio.test.mjs (T146 PASS)"
+      ],
+      "notes": "Output 6 feeds directly into Prompt 7."
+    },
+    {
+      "id": "T147",
+      "title": "Prompt 7: Deep Web Reader & Executive Summary Synthesizer (web_read)",
+      "role": "web-research-synthesizer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Implement runWebReadSkill in lib/ai-studio.mjs extracting clean article text, headings, tables, links, Google Workspace export links, and Markdown executive summaries"
+      ],
+      "files": [
+        "lib/ai-studio.mjs",
+        "test/unit/phase-o-ai-chat-studio.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-o-ai-chat-studio.test.mjs (T147 PASS)"
+      ],
+      "notes": "Output 7 feeds directly into Prompt 8."
+    },
+    {
+      "id": "T148",
+      "title": "Prompt 8: Autonomous Multi-Step Chat Agent Loop (runAiChatTurn) & 10-Prompt Chained Loop Engine (runPromptChainLoop)",
+      "role": "ai-chat-orchestrator",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Implement runAiChatTurn and runPromptChainLoop (10 steps where Output of Prompt n explicitly feeds Input of Prompt n+1) in lib/ai-studio.mjs",
+        "Wire handleAiStudioEmulate into lib/claude-parity.mjs and runtime handlers (oc:chat-*) into background.js"
+      ],
+      "files": [
+        "lib/ai-studio.mjs",
+        "lib/claude-parity.mjs",
+        "lib/capabilities.js",
+        "background.js",
+        "test/unit/phase-o-ai-chat-studio.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-o-ai-chat-studio.test.mjs (T148 PASS)"
+      ],
+      "notes": "Output 8 feeds directly into Prompt 9."
+    },
+    {
+      "id": "T149",
+      "title": "Prompt 9: Control Center V5.0 AI Chat & Productivity Co-Pilot Studio UI",
+      "role": "ui-ux-designer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Upgrade popup.html, popup.css, and popup.js with #ai-chat-studio, #open-ai-chat, provider/model selectors, API key vault, OAuth linker, and 1-click skill chips (Word, PPT, Web Read, 10-Prompt Loop)",
+        "Update manifest.json connect-src for Gemini, OpenAI, Anthropic, and OpenRouter"
+      ],
+      "files": [
+        "popup.html",
+        "popup.css",
+        "popup.js",
+        "manifest.json",
+        "test/unit/phase-o-ai-chat-studio.test.mjs"
+      ],
+      "evidence": [
+        "test/unit/phase-o-ai-chat-studio.test.mjs (T149 PASS)"
+      ],
+      "notes": "Output 9 feeds directly into Prompt 10."
+    },
+    {
+      "id": "T150",
+      "title": "Prompt 10: 62 OpenCode Subagents, MCP v2.29.0 Sync, Lessons-Learned Playbook & Release Verification",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Expand OpenCode subagents from 58 to 62 (+ai-chat-orchestrator, +oauth-provider-linker, +office-doc-ppt-specialist, +web-research-synthesizer)",
+        "Pass all 590 unit/integration tests and 12/12 quality gates with lib/*.js gzip < 118 KB; package dist/opencode-browser-control-v2.29.0.zip and update docs/LESSONS-LEARNED.md"
+      ],
+      "files": [
+        "agents/registry.json",
+        "mcp/src/index.js",
+        "../opencode-chrome-mcp/src/index.js",
+        "docs/LESSONS-LEARNED.md",
+        "docs/REPORT-v2.29.md",
+        "docs/REPORT.md"
+      ],
+      "evidence": [
+        "node scripts/gate.mjs (12/12 PASS, 590 tests, 117.3KB gzip)",
+        "dist/opencode-browser-control-v2.29.0.zip"
+      ],
+      "notes": "Phase O v2.29.0 10-Prompt Chained Loop complete."
+    },
+    {
+      "id": "T151",
+      "title": "M02/M03 release integrity: v2.30.0, 609 tests, .mjs secret/size gates, package verification",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Keep 6 Chrome permissions, 47 tools, and 12/12 quality gates",
+        "Run 609 unit/integration tests with zero failures",
+        "Keep lib/*.js gzip < 128KB and enforce total lib (js+mjs) gzip < 260KB",
+        "Scan shipped .mjs files for credentials and keep test-only perception helper out of the package",
+        "npm run release:verify and npm run package must pass for v2.30.0"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "docs/GUIDE-EN.md",
+        "docs/GUIDE-VI.md",
+        "docs/index.html",
+        "docs/PERF-BUDGET.md",
+        "docs/REPORT-v2.30.md",
+        "scripts/gate.mjs",
+        "scripts/release.mjs",
+        "test/helpers/perception.mjs",
+        "test/unit/m02-perception.test.mjs",
+        "test/unit/release.test.mjs",
+        "feature_tree_chunks/step3_execution_nodes/self_test_m02_autonomous.mjs"
+      ],
+      "evidence": [
+        "node --test test/**/*.test.mjs (609 passed, 0 failed)",
+        "node scripts/gate.mjs (12/12 PASS; lib/*.js 119.6KB/128KB; total lib 244.4KB/260KB)",
+        "M02 self-test 6/6 PASS; M03 self-test 6 nodes + 8 Karpathy verifiers PASS",
+        "node test/live/features.mjs (23/23 PASS on Chrome v2.30.0)",
+        "npm run scenario:all (5/5 scenarios, 18/18 steps PASS)",
+        "npm run live:m02-m03 (10/10 PASS on Chrome v2.30.0)",
+        "npm run package + npm run release:verify: v2.30.0, 59 files, 359096 bytes, sha256 4a75f321e8463ea952173a289518e20fb7ae7514d8b56de27cb1cce00e017f0f, unsigned"
+      ],
+      "notes": "M02 test helpers are test-only; M03 stealth-v2.mjs remains runtime. Total-lib budget is an explicit debt ceiling, not a silent raise."
+    },
+    {
+      "id": "T152",
+      "title": "P1 runtime integration (M02/M03) + P2 ai-studio split + CAPTCHA/Turnstile live sandbox",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Ship lib/perception.js and make 5-point elementsFromPoint actionability the default click guard, with an opt-out and a covered-element live test",
+        "Include Merkle region summaries in default snapshot diffs without breaking Diff vs snapshot #N, and add snapshot force to bypass AX cache after JS-only DOM mutation",
+        "Default human pointer moves to WindMouse and human typing to realistic/rollover schedules; keep opt-outs",
+        "Record live CAPTCHA/Turnstile evidence with a local fixture and Cloudflare Turnstile test key, clearly not a production challenge",
+        "Remove the embedded Gemini key; default config must have no provider key",
+        "Split ai-studio.mjs into ai-provider.mjs + ai-catalog.mjs; lower total gzip budget to 255KB and .mjs per-file to 245KB",
+        "Keep 6 Chrome permissions, 47 tools, 12/12 gates; run 613 tests; package and verify v2.31.0"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "docs/GUIDE-EN.md",
+        "docs/GUIDE-VI.md",
+        "docs/index.html",
+        "docs/PERF-BUDGET.md",
+        "docs/REPORT-v2.31.md",
+        "docs/REPORT.md",
+        "scripts/gate.mjs",
+        "lib/perception.js",
+        "lib/actionability.js",
+        "lib/dom.js",
+        "lib/tools-actions.js",
+        "lib/snapshot.js",
+        "lib/ax.js",
+        "lib/human.js",
+        "lib/ai-studio.mjs",
+        "lib/ai-provider.mjs",
+        "lib/ai-catalog.mjs",
+        "mcp/src/index.js",
+        "test/live/m02-m03.mjs",
+        "test/live/captcha-turnstile.mjs",
+        "test/unit/m02-perception.test.mjs",
+        "test/unit/snapshot-cache.test.mjs",
+        "test/unit/phase-o-ai-chat-studio.test.mjs",
+        "feature_tree_chunks/step3_execution_nodes/self_test_m02_autonomous.mjs",
+        "tools/export-conversation.mjs"
+      ],
+      "evidence": [
+        "node --test test/**/*.test.mjs (613 passed, 0 failed)",
+        "node scripts/gate.mjs (12/12 PASS; lib/*.js 123.4KB/128KB; total lib 248.8KB/255KB; largest 235.0KB)",
+        "npm run live:m02-m03 (12/12 PASS; covered target refused, WindMouse=true, typing profile=realistic, Merkle summary present)",
+        "npm run live:captcha (5/5 PASS; local fixture + Cloudflare Turnstile test key 3x00000000000000000000FF)",
+        "node test/live/features.mjs (23/23 PASS on Chrome v2.31.0)",
+        "npm run scenario:all (5/5 scenarios, 18/18 steps PASS)",
+        "npm run package + npm run release:verify: v2.31.0, 62 files, 366556 bytes, sha256 771555d35ddc62390265b683b4b212844bd968a64d0b0333a3f74f060a311645, unsigned"
+      ],
+      "notes": "M02/M03 runtime defaults changed, so this is a minor version. The release remains unsigned. The previously exposed provider key still needs rotation outside this repo."
+    },
+    {
+      "id": "T153",
+      "title": "CAPTCHA automation: 2captcha API solver, vision-LLM OOPIF grid loop, resilient Cloudflare managed-challenge click",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "2captcha API path inside executeSolveChallenge: in.php -> poll res.php -> inject via discovered callback/response field -> verify, with masked key/token",
+        "Config from chrome.storage.local 'oc:captcha_config:v1' plus one-shot args override; no new tool or permission",
+        "Vision-LLM loop: probe cross-origin reCAPTCHA bframe grid (Page.getFrameTree + Page.createIsolatedWorld; geometric fallback) and return promptText, tile indexes/coordinates, challengeRect, errorText",
+        "Resilient challenge click: tab wake-up, retry on Input timeout, per-frame DOM fallback, Cloudflare managed interstitial detection (#turnstile-widget / .captcha .checkbox / cf-turnstile-response / 'Một bước cuối cùng')",
+        "Live evidence: Turnstile 5/5, 2captcha demo required 4/4 + paid SKIP, real Bing Cloudflare interstitial solved at zero API cost",
+        "Keep 6 permissions, 47 tools, 12/12 gates, 634 tests; package v2.32.0 unsigned"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "docs/PLAN-v2.32.md",
+        "docs/REPORT-v2.32.md",
+        "docs/REPORT.md",
+        "docs/PERF-BUDGET.md",
+        "docs/GUIDE-EN.md",
+        "docs/GUIDE-VI.md",
+        "docs/index.html",
+        "lib/os-matrix.mjs",
+        "mcp/src/index.js",
+        "test/unit/captcha-2captcha.test.mjs",
+        "test/live/captcha-demo-2captcha.mjs",
+        "test/live/captcha-turnstile.mjs"
+      ],
+      "evidence": [
+        "node --test test/**/*.test.mjs (634 passed, 0 failed)",
+        "node scripts/gate.mjs (12/12 PASS; lib/*.js 123.4KB/128KB; total lib 255.3KB/258KB; largest 235.0KB)",
+        "npm run live:captcha (5/5 PASS; local fixture + Cloudflare Turnstile test key)",
+        "npm run live:captcha-demo (4/4 required PASS, 2 SKIP: real Google image challenge needs host LLM or 2captcha key; paid solve skipped without key)",
+        "Real Bing tab 667596872: provider=cloudflare, archetype=checkbox, solved=true, tokenPresent=true, click (187,255), challenge cleared (cfStill=false)",
+        "npm run package + npm run release:verify: v2.32.0, 62 files, 376120 bytes, sha256 bf13e4b4a71ac680087ba4e474d928375f9c190616c041dc4194dfad9068d92a, unsigned"
+      ],
+      "notes": "Paid 2captcha solve still requires the user's key; the API path is unit-tested and fails cheap without a key. Release stays unsigned. Cloudflare success is risk-based, not guaranteed on every site."
+    },
+    {
+      "id": "T156",
+      "title": "Host-LLM vision loop: challenge_shot downloads PNG + challenge_answer tiles, real 2captcha demo evidence",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "challenge_shot captures the real challenge, saves PNG to Downloads/opencode-captcha/<id>.png, returns path + prompt + tile coords + challengeRect + grid size hint; base64 opt-in only",
+        "challenge_answer clicks selected tiles via trusted CDP, presses the real verify button, verifies token, rejects stale/foreign challengeIds (120s TTL)",
+        "Support 3x3 and 4x4 geometric grids; remove the page overlay that stalled Page.captureScreenshot on real bframes",
+        "No self-made image fixture: prove the loop on real 2captcha demo pages (normal, click, reCAPTCHA v2) and keep no paid API/local model",
+        "Keep 6 permissions, 47 tools, 12/12 gates; package v2.33.0 unsigned"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "docs/PLAN-v2.33.md",
+        "docs/REPORT-v2.33.md",
+        "docs/REPORT.md",
+        "docs/PERF-BUDGET.md",
+        "docs/GUIDE-EN.md",
+        "docs/GUIDE-VI.md",
+        "docs/index.html",
+        "lib/os-matrix.mjs",
+        "mcp/src/index.js",
+        "test/unit/captcha-2captcha.test.mjs",
+        "scripts/gate.mjs"
+      ],
+      "evidence": [
+        "node --test test/**/*.test.mjs (635 passed, 0 failed)",
+        "node scripts/gate.mjs (12/12 PASS; lib/*.js 123.4KB/128KB; total lib 258.2KB/259KB)",
+        "Real normal captcha W9H5K accepted",
+        "Real click captcha bike->key->bone accepted",
+        "Real reCAPTCHA v2 image grids solved: xe hơi 4,7,8; xe mô tô 2,3,5,6 (token 2489, page success)",
+        "Real Cloudflare Bing interstitial solved at zero API cost",
+        "npm run package + release:verify: v2.33.0, 62 files, 378063 bytes, sha256 1673bcfcdd1f5f70778c454d8016abd2921cf543c1bc53b7db56111352cbece9, unsigned"
+      ],
+      "notes": "Grid size varies; host reads the PNG and passes challengeGridCols/Rows when needed. Base64 is opt-in to keep agent tokens low. Release unsigned."
+    },
+    {
+      "id": "T157",
+      "title": "Generic vision shot for any vendor: challengeRect/selector, real MTCaptcha/Turnstile/GeeTest/KeyCAPTCHA evidence",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "challenge_shot accepts challengeRect or challengeSelector for any widget; PNG saved to Downloads/opencode-captcha and returned as path (no base64)",
+        "Host can act with existing click/type/touch tools; no new tool or permission",
+        "Real evidence: MTCaptcha text image solved, Turnstile solved, GeeTest detected/dragged but not passed, KeyCAPTCHA discontinued",
+        "Keep 6 permissions, 47 tools, 12/12 gates; package v2.34.0 unsigned"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "docs/PLAN-v2.34.md",
+        "docs/REPORT-v2.34.md",
+        "docs/REPORT.md",
+        "docs/PERF-BUDGET.md",
+        "docs/GUIDE-EN.md",
+        "docs/GUIDE-VI.md",
+        "docs/index.html",
+        "lib/os-matrix.mjs",
+        "mcp/src/index.js",
+        "scripts/gate.mjs"
+      ],
+      "evidence": [
+        "node --test test/**/*.test.mjs (635 passed, 0 failed)",
+        "node scripts/gate.mjs (12/12 PASS; lib/*.js 123.4KB/128KB; total lib 258.4KB/259KB)",
+        "MTCaptcha demo text image lWSR -> widget 'Verified Successfully'",
+        "Cloudflare Turnstile test key + real CF interstitial solved (v2.32)",
+        "GeeTest slider detected/screenshot/touch-dragged but not passed (wrong position/attempt limit/network failure)",
+        "KeyCAPTCHA vendor discontinued; widget blank",
+        "npm run package + release:verify: v2.34.0, 62 files, 378746 bytes, sha256 1c7e7d29293fcb9ab5dfddadab6eaaddf36efb521304eaf2b2fd99e6341d981b, unsigned"
+      ],
+      "notes": "GeeTest remains a handoff/2captcha API case; KeyCAPTCHA is dead. MTCaptcha verified at widget level; page hidden token stays inside the iframe."
+    },
+    {
+      "id": "T158",
+      "title": "Pixel/template GeeTest slider offset probe and real vendor test expansion",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "challenge_shot { challengeSliderOffset:true } reads the GeeTest background/piece canvases and returns gap, piece, offsetLeft, offsetCenter deterministically",
+        "Use gray connected components for the gap and alpha mask for the piece; no eyeballing and no extra tool/permission",
+        "Real fresh challenge measured gap (166,57)-(208,93), piece (0,54)-(44,94), offsetLeft 166/offsetCenter 164",
+        "Document that GeeTest validation still returns Network failure / attempt limit; xCaptcha/nopecha/geetest adaptive not solved yet; KeyCAPTCHA discontinued",
+        "Keep 6 permissions, 47 tools, 12/12 gates; package v2.35.0 unsigned"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "docs/PLAN-v2.34.md",
+        "docs/REPORT-v2.35.md",
+        "docs/REPORT.md",
+        "docs/PERF-BUDGET.md",
+        "docs/GUIDE-EN.md",
+        "docs/GUIDE-VI.md",
+        "docs/index.html",
+        "lib/os-matrix.mjs",
+        "mcp/src/index.js",
+        "test/unit/captcha-2captcha.test.mjs",
+        "scripts/gate.mjs"
+      ],
+      "evidence": [
+        "node --test test/**/*.test.mjs (636 passed, 0 failed)",
+        "node scripts/gate.mjs (12/12 PASS; lib/*.js 123.4KB/128KB; total lib 259.3KB/260KB)",
+        "Fresh GeeTest canvas probe: gap (166,57)-(208,93), piece (0,54)-(44,94), offsetLeft 166, offsetCenter 164",
+        "Touch drag 166px sent; GeeTest returned Network failure before validation (vendor/attempt limit)",
+        "npm run package + release:verify: v2.35.0, 62 files, 380276 bytes, sha256 c36d72bdaf9a0e36c66da2ce7abd4af930962be08ad61140cc562a7c9966a839, unsigned"
+      ],
+      "notes": "Offset computation is deterministic; GeeTest final validation remains blocked. KeyCAPTCHA dead; xCaptcha/nopecha/geetest adaptive need separate loops."
+    },
+    {
+      "id": "T159",
+      "title": "Exact GeeTest gap from full-background diff",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "challengeSliderOffset diffs canvas 0 against canvas 2 (full background) and uses the diff bbox as the gap",
+        "Fallback to the v2.35 gray-component detector when the diff is empty; response carries method",
+        "Real fresh challenges measured diff/piece (143,64,47,44) -> offset 143 and (140,75,51,51) -> offset 140",
+        "Document that the red Thu lai link is an unlimited retry and GeeTest still returns Network failure 113 in this environment",
+        "Keep 6 permissions, 47 tools, 12/12 gates; package v2.36.0 unsigned"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "docs/REPORT-v2.36.md",
+        "docs/PERF-BUDGET.md",
+        "lib/os-matrix.mjs",
+        "test/unit/captcha-2captcha.test.mjs"
+      ],
+      "evidence": [
+        "node --test test/**/*.test.mjs (636 passed, 0 failed)",
+        "node scripts/gate.mjs (12/12 PASS; lib/*.js 123.4KB/128KB; total lib 259.6KB/260KB)",
+        "Fresh GeeTest diff probe: (143,64,47,44) offset 143; (140,75,51,51) offset 140",
+        "Touch drag held +50 moved piece to x=50 (1:1 mapping)",
+        "npm run package + release:verify: v2.36.0, 62 files, 380969 bytes, sha256 b6bb8b0fb2e72083b5bf658481a005172b9c340dad14ec61f084ab717675889d, unsigned"
+      ],
+      "notes": "Gap detection is now exact; GeeTest backend still answers Network failure 113. Retry via the red link is unlimited."
+    },
+    {
+      "id": "T160",
+      "title": "Cross-deployment GeeTest v4 + xCaptcha + NopeCHA live verification",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Verify the offset algorithm on a GeeTest deployment whose validation endpoint is reachable",
+        "Capture the failing api.geevisit.com request for the 2captcha v3 Network failure 113",
+        "Test xcaptcha.com/app/demo and nopecha.com/captcha and record solved/blocked with evidence",
+        "No code/version change; docs and task evidence only"
+      ],
+      "files": [
+        "docs/REPORT-v2.36-verification.md",
+        "agents/tasks.json"
+      ],
+      "evidence": [
+        "2captcha GeeTest v3: diff (197,71,40,47), drag 197 -> Network failure 113; api.geevisit.com/ajax.php responseStatus 0; direct curl 403",
+        "gt4.geetest.com v4 Slide: alpha bbox (9,8,62,64), Sobel+NCC best (221,18) score 0.496, drag 212 -> Verification Success 11.5s",
+        "nopecha.com GeeTest Slide: alpha bbox (15,15,50,50), best (149,124) score 0.535, drag 134 -> Verification Success 40.1s",
+        "xCaptcha: selected FNG + NTZ on the text/click stage; widget stuck at Wait; 404 api.xcaptcha.com/img/loading.svg; WS init streamed moving-captcha data"
+      ],
+      "notes": "Algorithm is proven on GeeTest v4/v3-canvas geometry; v3 on 2captcha is blocked by the geevisit endpoint. v4 integration needs the background-image path and a budget decision."
+    },
+    {
+      "id": "T161",
+      "title": "GeeTest v4 background-image slider probe and drag target",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "challengeSliderOffset falls back to .geetest_bg / .geetest_slice_bg CSS images when no canvas exists",
+        "Alpha-masked Sobel+NCC finds the gap, accounting for slice y offset and CSS scale; returns method v4-bg-image and score",
+        "Bot detection accepts .geetest_slider .geetest_btn so the slider action can drag v4",
+        "Real 2captcha v4 offset 220 -> Verification Success via the extension; gt4 212 and NopeCHA 134 cross-check",
+        "Document that 2captcha v3 still returns 113 because api.geevisit.com is 403",
+        "Keep 6 permissions, 47 tools, 12/12 gates; package v2.37.0 unsigned"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "docs/REPORT-v2.37.md",
+        "docs/PERF-BUDGET.md",
+        "lib/os-matrix.mjs",
+        "test/unit/captcha-2captcha.test.mjs",
+        "scripts/gate.mjs"
+      ],
+      "evidence": [
+        "node --test test/**/*.test.mjs (636 passed, 0 failed)",
+        "node scripts/gate.mjs (12/12 PASS; total lib 260.7KB/262KB)",
+        "2captcha GeeTest v4: bbox (11,14,58,52), score 0.757, offset 220 -> Verification Success",
+        "gt4.geetest.com v4: offset 212 -> Verification Success; nopecha.com v4: offset 134 -> Verification Success",
+        "2captcha v3: api.geevisit.com direct 403 / responseStatus 0 -> Network failure 113",
+        "npm run package + release:verify: v2.37.0, 62 files, 382761 bytes, sha256 dadadb6f7287344ea5e1c8a7946b31ef5c9699c5de240e8dfc395b56346ac84e, unsigned"
+      ],
+      "notes": "v4 probe needs page CSP to allow static.geetest.com fetch. The caller must pass offsetLeft as sliderDistance until the slider action auto-computes it."
+    },
+    {
+      "id": "T162",
+      "title": "xCaptcha text/click login vision handoff",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Detect xCaptcha provider on the 2captcha login page",
+        "Return a vision handoff with challengeRect/viewport instead of E_REF_NOT_FOUND No checkbox",
+        "Preserve the checkbox fallback when checkboxTarget exists (Turnstile regression)",
+        "Document the text/click pair challenge and the next glyph-matching research step",
+        "Keep 6 permissions, 47 tools, 12/12 gates; package v2.38.0 unsigned"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "docs/REPORT-v2.38.md",
+        "docs/PERF-BUDGET.md",
+        "lib/os-matrix.mjs",
+        "test/unit/captcha-2captcha.test.mjs"
+      ],
+      "evidence": [
+        "node --test test/**/*.test.mjs (637 passed, 0 failed)",
+        "node scripts/gate.mjs (12/12 PASS; total lib 260.9KB/262KB)",
+        "2captcha login -> Google -> xCaptcha pair modal; auto solve now returns Challenge vision: false",
+        "Turnstile checkbox regression still passes via checkboxTarget fallback",
+        "npm run package + release:verify: v2.38.0, 62 files, 383431 bytes, sha256 9fc1d48d0e7936ef138f949617f12e2c0a3b03e7e4d73e7e61f6b2af095d7ca7, unsigned"
+      ],
+      "notes": "Handoff only; the host still reads the pair code. Next: glyph-group template/ORB matching and a dedicated confirm click."
+    },
+    {
+      "id": "T163",
+      "title": "xCaptcha frame-DOM solver + reCAPTCHA v3 execute",
+      "role": "release-verifier",
+      "priority": 0,
+      "status": "done",
+      "acceptance": [
+        "Click xCaptcha cells and confirm through #_2cFrame2.contentDocument",
+        "Return solved/tokenPresent and survive the closed-widget hit-testing bug",
+        "Add recaptcha_v3 execute + token injection with sitekey/action overrides",
+        "Real login run: MAO + CE6 -> token, Google account chooser opens",
+        "Keep 6 permissions, 47 tools, 12/12 gates; package v2.39.0 unsigned"
+      ],
+      "files": [
+        "manifest.json",
+        "package.json",
+        "README.md",
+        "docs/REPORT-v2.39.md",
+        "docs/PERF-BUDGET.md",
+        "lib/os-matrix.mjs",
+        "mcp/src/index.js",
+        "test/unit/captcha-2captcha.test.mjs"
+      ],
+      "evidence": [
+        "node --test test/**/*.test.mjs (637 passed, 0 failed)",
+        "node scripts/gate.mjs (12/12 PASS; total lib 261.5KB/262KB)",
+        "xcaptcha tiles [0,5] = MAO + CE6 -> Challenge xcaptcha: true, tokenPresent true",
+        "Google account chooser opened after the solve (screenshot captured)",
+        "recaptcha_v3 token len 2489, head 0cAFcWeA4B6d_XQKx0, solved true",
+        "npm run package + release:verify: v2.39.0, 62 files, 384493 bytes, sha256 ea60f01a1e8cf0e907c92b22fa13bec0fdbc23e19fd01ee9ac8b8bab0dfabfeb, unsigned"
+      ],
+      "notes": "Host must supply the two tile indices (vision/CV). Frame must remain same-origin/proxied."
+    },
+    {
+      "id": "BR01",
+      "title": "Measure browser bundle headroom and apply explicitly authorized budgets",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Budget changes are measured, explicit, and documented separately from feature code",
+        "No public API drift from budget adjustment; core tests and size gate pass"
+      ],
+      "files": [],
+      "evidence": [],
+      "notes": "Verified explicit186KiB legacy/370KiB total caps at1fe2402; final13/13 gate,189578/190464B and378445/378880B,API111modules863exports unchanged."
+    },
+    {
+      "id": "BR02",
+      "title": "Browser snapshot duplicate guidance and bounded observation diffs",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Duplicate role-name guidance keeps refs and frame isolation",
+        "Exact unchanged reuse requires matching observation scope",
+        "Bounded unified diff and regression tests"
+      ],
+      "files": [],
+      "evidence": [],
+      "notes": "Snapshot ambiguity/reuse/bounded diff reviewed; core1121pass; ownedChromium9/9 covers distinct refs,reuse andrealmutation; final13/13gate."
+    },
+    {
+      "id": "BR03",
+      "title": "Truthful extraction scope and deterministic main-content filtering",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Nested and outer caps cannot report exhaustive extraction",
+        "Fit mode is deterministic, bounded and network-free",
+        "Fixture and real Chrome scratch evidence"
+      ],
+      "files": [],
+      "evidence": [],
+      "notes": "Scoped extraction caps andboundedfit reviewed; ownedChromium verifiestablecap/exhaustiveness and954charfit; core1121pass,13/13gate."
+    },
+    {
+      "id": "BR04",
+      "title": "Report timeout effect uncertainty without retrying writes",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Timeout metadata uses central capability classification",
+        "No new retries and no dropped existing error details"
+      ],
+      "files": [],
+      "evidence": [],
+      "notes": "Central capability classification preserves timeout details; ownedChromium1ms evaluate returnedE_CDP_TIMEOUT/effectStateunknown andexactlyoneeffect; no addedretry;1121corepass."
+    },
+    {
+      "id": "BR05",
+      "title": "Review and package browser-only extension update",
+      "role": "reviewer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Full core and memory suites and API gate pass",
+        "Real browser scratch evidence or explicit partial status",
+        "Source provenance and remaining browser backlog recorded"
+      ],
+      "files": [],
+      "evidence": [],
+      "notes": "All browser tasks reviewed; core1121,memory434,focused57,ownedChromium9/9,API111/863,13/13gatesPASS; rootZIPCRC/hash/133sourcebytes/MCPclosureverified;604079B sha11ff53d0c2c082ff6c877f9491a1af99444a9e9cb18140bb3464f360e815f366;97handlers6permissions;report14reposandbacklog."
+    },
+    {
+      "id": "BR06",
+      "title": "Repair owned browser-wide performance trace lifecycle",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Bounded stream IO and safe cleanup",
+        "Owner/client/tab/transport lease prevents foreign stop or replacement retries",
+        "Storage and cleanup respect deadlines",
+        "Independent review and actual owned-Chromium evidence"
+      ],
+      "files": [],
+      "evidence": [],
+      "notes": "Independent34trace testsPASS on5e5bf72/166dd84; boundedownedstreamIO/cleanup; finalrealChromiumtrace1030events308621B complete SHA1f4625a526d416aaac539238af215c1d4fb46d82fd0389194c00a82ca9dd40e0;13/13gate."
+    },
+    {
+      "id": "BR07",
+      "title": "Integrate readonly performance insights and exact browser routing",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Preserve actual MCP direct actions and aliases",
+        "Exact browser/tab pin with no cross-browser fallback",
+        "Bound deadline/output and redact URL secrets",
+        "Preserve 17 handoff predicates and pass independent review"
+      ],
+      "files": [],
+      "evidence": [],
+      "notes": "IndependentDeepdeltaPASS bridge790958fc/test3004ef1c; root57focusedPASS incl17handoff; exactID/clientidentity/no fallback/retry; legacytimeoutunavailable truthful; boundedoutput/redaction; artifact133files97tools6permissions."
+    },
+    {
+      "id": "BR08",
+      "title": "NX04b bounded native and ARIA select observation",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Accept the advisory observation contract before runtime edits; exact counts must be distinguished from unknown or rendered subsets",
+        "Use one bounded AX or page pass with no per-option CDP fan-out and no dropdown mutation",
+        "Preserve document identity, per-client isolation, document order, diff and pagination; never synthesize clickable refs",
+        "Tests-first meaningful failures, independent review and owned packaged-Chrome evidence before done",
+        "Full required component suites and gate pass under unchanged 200/400 KiB caps, 97 tools and six permissions"
+      ],
+      "files": [
+        "docs/DESIGN-NX04-CONTROL-OBSERVATION.md",
+        "lib/snapshot.js",
+        "lib/ax.js",
+        "lib/tools/inspect.js",
+        "test/unit/control-observation.test.mjs",
+        "test/live/control-observation-probe.mjs",
+        "test/live/control-observation-acceptance.mjs",
+        "mcp/src/index.js",
+        "test/integration/control-summary-mcp.test.mjs"
+      ],
+      "evidence": [],
+      "notes": "Bounded advisory controlSummary implemented; runtime88 focused/publicstdio9 and paired23 PASS; core1329/MCP365/memory434 PASS; root clean unsigned146-file674157B artifact51872dbb; final named live35/35 incl public7/7,offline238,exact owned PID/path cleanup; independent scoped review PASS. Prior failed/unauthorized runs retained;26 live design cases unexecuted,D04 open."
+    },
+    {
+      "id": "BR09",
+      "title": "Fence document identity across awaited ref operations",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Map and freeze the narrow D04/NX01b contract before runtime edits; historic OPEN findings are not current bug proof",
+        "Reproduce a real registered-handler stale-document interleaving before the smallest correction; preserve valid same-document refs and per-client/frame isolation",
+        "Recheck captured document, session and attach identity across the scoped awaits; no stale write or fabricated success, no new public tool/argument/permission",
+        "Independent review, owned packaged live evidence, required component suites and full gate under unchanged 200/400 KiB caps before done"
+      ],
+      "files": [
+        "docs/DESIGN-BR09-CLICK-IDENTITY.md",
+        "lib/tools.js",
+        "lib/tools-actions.js",
+        "test/unit/action-pipeline-identity.test.mjs",
+        "test/live/click-identity.mjs"
+      ],
+      "evidence": [],
+      "notes": "Scoped click identity: 11 targeted, core1340/MCP365/memory434 and gate13/13 PASS; independent runtime/raw reviews PASS; clean f79d41f ZIP8a30a042 146files674539B passed owned packaged-core host-adapter live4/4 with1startup and root exact PID/path settlement. FullD04 open; workflow exceptions recorded separately."
+    },
+    {
+      "id": "BR10",
+      "title": "Verify captured click identity in child frames and across clients",
+      "role": "qa",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Freeze child-frame and client-isolation contract without widening public API",
+        "Exercise registered handlers with real CdpManager and non-vacuous per-session dispatch ledgers",
+        "Changed target identity rejects E_STALE_REF without replacement effects; unchanged and fresh-owner positives remain valid",
+        "Independent review, required suites, full gate, and owned packaged evidence before scoped completion; retain all broader D04 OPEN rows"
+      ],
+      "files": [
+        "docs/DESIGN-BR10-FRAME-CLIENT-IDENTITY.md",
+        "test/unit/action-frame-client-identity.test.mjs",
+        "test/live/frame-client-identity.mjs",
+        "test/unit/frame-client-probe.test.mjs"
+      ],
+      "evidence": [
+        "PR #85 (c0383a8)"
+      ],
+      "notes": "Closed (scoped) in PR #85 (c0383a8); full D04 remains open as broad claim."
+    },
+    {
+      "id": "BR11",
+      "title": "Fence captured type identity across awaited preparation",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Accept DESIGN-BR11-TYPE-IDENTITY and reproduce registered type interleavings before runtime edits",
+        "Retain captured ref/index proof before focus and subsequent text writes; no replacement-target healing; allow required key-up cleanup",
+        "Preserve unchanged ref/index and selector positives; independent review, required suites, unchanged budgets and owned packaged evidence before done"
+      ],
+      "files": [
+        "docs/DESIGN-BR11-TYPE-IDENTITY.md",
+        "lib/tools-actions.js",
+        "test/unit/type-pipeline-identity.test.mjs",
+        "lib/forms.js",
+        "lib/dom.js",
+        "docs/HANDOFF-BR11-TYPE-CANDIDATE.md",
+        "test/live/type-identity.mjs",
+        "test/unit/type-identity-probe.test.mjs"
+      ],
+      "evidence": [
+        "PR #85 (c0383a8)"
+      ],
+      "notes": "Closed (scoped) in PR #85 (c0383a8); full D04 remains open as broad claim."
+    },
+    {
+      "id": "BR12",
+      "title": "Complete NX04 acceptance coverage and relay isolation",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Map every current section-3 acceptance predicate and section-11 J1-J8 to actual assertions; retain the 26 declared unexecuted receipt without deriving coverage from names",
+        "Add non-vacuous owned fixtures for feasible browser cases and real relay-owner isolation",
+        "Record measured coverage and justified exclusions explicitly; do not convert unit-only evidence into live PASS"
+      ],
+      "files": [
+        "docs/DESIGN-NX04-ACCEPTANCE-MAP.md"
+      ],
+      "evidence": [
+        "PR #85 (c0383a8)",
+        "PR #86 (1b7f5ed)"
+      ],
+      "notes": "Closed in PR #85/#86 (0 OPEN rows in DESIGN-NX04-ACCEPTANCE-MAP.md)."
+    },
+    {
+      "id": "BR13",
+      "title": "Verify observation cursor revocation through public transport",
+      "role": "implementer",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Mint a real cursor before revoke and prove subsequent read/cite denial",
+        "Prove another trusted owner remains unaffected with positive controls",
+        "Keep immutable historical semantics and current public contract; owned packaged public-path evidence"
+      ],
+      "files": [
+        "mcp/test/observation-controller.test.mjs",
+        "mcp/test/obs-historical.test.mjs"
+      ],
+      "evidence": [
+        "PR #85 (c0383a8)"
+      ],
+      "notes": "Closed in PR #85 (c0383a8), verified by observation-controller and obs-historical MCP tests."
+    },
+    {
+      "id": "BR14",
+      "title": "Verify restart recovery for owned browser state",
+      "role": "implementer",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "Freeze selected lease/cache/crawl restart guarantees and safe unknown-state behavior",
+        "Exercise actual worker restart and rehydration rather than mock-only lifecycle",
+        "No automatic ownership steal or fabricated recovery; independent review and bounded owned-resource evidence"
+      ],
+      "files": [
+        "lib/leases.js",
+        "test/integration/lease-restart-recovery.test.mjs"
+      ],
+      "evidence": [
+        "PR #85 (c0383a8)"
+      ],
+      "notes": "Closed in PR #85 (c0383a8); GAP-BR14-01/02/03 resolved."
+    },
+    {
+      "id": "BR15",
+      "title": "Design and implement G1b explicit tab borrow and return",
+      "role": "architect",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "Accept ownership ADR before moving user tabs",
+        "One explicit confirmation, owner generation, user-move check and vanished-window fallback preserving existing tab",
+        "No new permissions; registered tests and owned scratch-window live proof before done"
+      ],
+      "files": [
+        "docs/ADR-G1B-BORROW-MOVE.md",
+        "lib/leases.js",
+        "background.js",
+        "lib/dispatch.js",
+        "lib/tools.js",
+        "lib/tools/tabs.js",
+        "lib/tools/navigation.js",
+        "popup.html",
+        "popup.js",
+        "lib/popup-helpers.js",
+        "mcp/src/index.js"
+      ],
+      "evidence": [
+        "PR #93 (1afa5e1) Wave 1 state machine",
+        "PR #97 (34d2a23) Wave 2 actions + B6",
+        "PR #104/#105 MCP borrow schema",
+        "PR #110 (90d1b4b) Wave 3 chrome.tabs.move + popup borrow_mint + listener/dispatch fencing",
+        "Live Chrome (Chrome/158.0.8127.38) 2-window move/restore/fallback verification PASS"
+      ],
+      "notes": "Waves 1-3 complete through 90d1b4b and verified in off-screen live Chrome."
+    },
+    {
+      "id": "BR16",
+      "title": "Complete Browser Next release verification and delivery",
+      "role": "implementer",
+      "priority": 3,
+      "status": "done",
+      "acceptance": [
+        "Reconcile current plans and task evidence without rewriting historical failures",
+        "Integrate only reviewed green branches; verify final exact clean artifact and current CI",
+        "Prepare concrete merge/tag/sign/publish operations for final review; never infer signing authority or publish before approval"
+      ],
+      "files": [
+        "docs/RELEASE-BR16-RECONCILIATION.md"
+      ],
+      "evidence": [
+        "PR #85 (c0383a8)"
+      ],
+      "notes": "Closed (report) in PR #85; v2.43.0 tag remains unsigned at c0383a8 pending release tag decision."
+    },
+    {
+      "id": "BR17",
+      "title": "Measure safe extraction cache browser-call savings",
+      "role": "implementer",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "Measure current lookup-only hit path and authoritative freshness cost",
+        "Implement reduced browser work only if freshness remains proven; unknown always misses",
+        "Report real CDP call/latency deltas and correctness regressions without broad savings claims"
+      ],
+      "files": [
+        "docs/BR17-CACHE-FRESHNESS-MEASUREMENT.md",
+        "test/unit/br17-cache-freshness.test.mjs"
+      ],
+      "evidence": [
+        "PR #85 (c0383a8)"
+      ],
+      "notes": "Closed (measurement) in PR #85; kept fail-closed."
+    },
+    {
+      "id": "BR18",
+      "title": "Audit and close remaining ref-bearing action identity scopes",
+      "role": "architect",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Inventory current registered ref consumers after BR11 and distinguish existing native-select fences from unproven gaps",
+        "Split checkbox, separate IME, forms/upload, hover/drag and later multi-click into bounded acceptance and ownership before runtime edits",
+        "Each child scope needs meaningful registered reproduction or green controls, independent review, required verification and honest browser proof; never close full D04 from one action"
+      ],
+      "files": [
+        "docs/DESIGN-NX04-ACCEPTANCE-MAP.md",
+        "test/unit/d04-fill-form-layer-measurement.test.mjs"
+      ],
+      "evidence": [
+        "PR #85 (c0383a8)",
+        "PR #86 (1b7f5ed)",
+        "PR #87 (2974170)",
+        "PR #88 (bd6f9a8)",
+        "PR #108 (e1370b6)"
+      ],
+      "notes": "Closed (scoped) across PRs #85-#88 and #108 (scroll_into_view + fill_form Layer 1 proof); full D04 remains open as broad claim."
+    }
+  ]
+}

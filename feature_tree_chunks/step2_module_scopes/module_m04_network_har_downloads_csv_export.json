@@ -1,0 +1,45 @@
+{
+  "step": 2,
+  "module_id": "M04",
+  "slug": "m04_network_har_downloads_csv_export",
+  "name": "Bắt Gói Tin Mạng XHR/Fetch (F17), HAR Replay, Quản Lý Tải Xuống (F26), Xuất Bảng CSV (F15) & Kho Phiên",
+  "layer_or_port": "CDP Network + Downloads",
+  "contextcraft_tier": "SKEL (u=0.82) — Scoped Module Signatures & Sub-Features",
+  "scope_constraint_for_ai": "CHỈ tập trung phân tích, sửa đổi và kiểm thử trong phạm vi nhánh M04 (Bắt Gói Tin Mạng XHR/Fetch (F17), HAR Replay, Quản Lý Tải Xuống (F26), Xuất Bảng CSV (F15) & Kho Phiên). KHÔNG giải thích hoặc kiểm thử các module ngoài danh sách files của M04.",
+  "scoped_files": [
+    "lib/network-events.js",
+    "lib/downloads.js",
+    "lib/session.js",
+    "lib/tools.js",
+    "lib/ai-studio.mjs"
+  ],
+  "sub_features": [
+    {
+      "code": "F04.1",
+      "title": "Zero-Token XHR/Fetch JSON API Interceptor & HAR 1.2 Export/Replay (AGI F17)",
+      "desc": "Bắt trực tiếp các điểm cuối Fetch/XHR từ performance.getEntriesByType('resource') vàCDP Network, xuất/phát lại file HAR 1.2."
+    },
+    {
+      "code": "F04.2",
+      "title": "1-Click HTML Table to UTF-8 BOM .CSV Exporter (AGI F15)",
+      "desc": "Quét mọi bảng <table> và danh sách cấu trúc trên trang web, chuyển đổi sang định dạng .CSV có BOM UTF-8 (mở trực tiếp bằng Excel không lỗi font tiếng Việt)."
+    },
+    {
+      "code": "F04.3",
+      "title": "Batch PDF, Office Document & Image Asset Downloader (AGI F26)",
+      "desc": "Thu thập toàn bộ liên kết PDF, DOCX, XLSX, PPTX và hình ảnh độ phân giải cao trên trang kèm manifest JSON tải về 1 chạm."
+    },
+    {
+      "code": "F04.4",
+      "title": "Encrypted Cookie & Storage Session Portability",
+      "desc": "Xuất và nhập toàn bộ trạng thái đăng nhập (cookies, localStorage, sessionStorage) có kiểm tra chính sách Origin."
+    }
+  ],
+  "execution_node_ids": [
+    "NODE-M04-01",
+    "NODE-M04-02",
+    "NODE-M04-03"
+  ],
+  "next_step_file": "step3_execution_nodes/scenarios_m04_network_har_downloads_csv_export.json",
+  "next_step_prompt": "step3_execution_nodes/PROMPT_STEP3_M04.md"
+}

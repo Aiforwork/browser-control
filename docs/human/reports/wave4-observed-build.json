@@ -1,0 +1,643 @@
+{
+  "source": "scripts/wave4-chrome.mjs",
+  "generatedAt": "2026-10-31T12:57:21.878Z",
+  "environment": {
+    "browserId": "oc50d665386416",
+    "browserLabel": "wave4-build",
+    "extensionId": "lgbkkhmipibkoaochohppcdokangllaa",
+    "build": "D:\\wt\\occ\\integration-wave4",
+    "loadedVia": "CDP Extensions.loadUnpacked (off-screen throwaway Chrome, --enable-unsafe-extension-debugging)",
+    "chrome": "156.0.8078.74",
+    "bridge": "ws://127.0.0.1:18760",
+    "page": "http://127.0.0.1:51099/",
+    "focusGuard": {
+      "offscreenFlag": "--window-position=-32000,-32000",
+      "foregroundBefore": null,
+      "foregroundAfter": null,
+      "focusStolen": false
+    }
+  },
+  "summary": {
+    "total": 22,
+    "pass": 20,
+    "blocked": 2,
+    "fail": 0,
+    "focusStolen": false,
+    "humanEval": {
+      "ok": true,
+      "exitCode": 0,
+      "browserId": "oc50d665386416",
+      "headline": "OK human-eval: 8/8 groups, 44 steps (bench/human-eval.json)"
+    }
+  },
+  "rows": [
+    {
+      "id": "pen.hover",
+      "status": "PASS",
+      "observed": {
+        "signal": "trusted page pointer events",
+        "value": {
+          "source": "page",
+          "total": 5,
+          "byType": {
+            "pointermove": 2,
+            "pointerout": 1,
+            "pointerover": 2
+          },
+          "byPointerType": {
+            "pen": 5
+          },
+          "byButton": {},
+          "trusted": 5,
+          "pressure": {
+            "max": 0,
+            "min": 0
+          },
+          "last": {
+            "button": -1,
+            "buttons": 0,
+            "isTrusted": true,
+            "pointerType": "pen",
+            "pressure": 0,
+            "tiltX": 0,
+            "tiltY": 0,
+            "twist": 0,
+            "type": "pointermove"
+          }
+        }
+      }
+    },
+    {
+      "id": "pen.tap",
+      "status": "PASS",
+      "observed": {
+        "signal": "pointerdown and pointerup read back from the page",
+        "value": {
+          "source": "page",
+          "total": 5,
+          "byType": {
+            "pointerdown": 1,
+            "pointermove": 1,
+            "pointerout": 1,
+            "pointerover": 1,
+            "pointerup": 1
+          },
+          "byPointerType": {
+            "pen": 5
+          },
+          "byButton": {
+            "0": 2
+          },
+          "trusted": 5,
+          "pressure": {
+            "max": 0.550000011920929,
+            "min": 0
+          },
+          "last": {
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": true,
+            "pointerType": "pen",
+            "pressure": 0,
+            "tiltX": 0,
+            "tiltY": 0,
+            "twist": 0,
+            "type": "pointerup"
+          }
+        }
+      }
+    },
+    {
+      "id": "pen.barrel",
+      "status": "PASS",
+      "observed": {
+        "signal": "page saw pen button=2",
+        "value": {
+          "source": "page",
+          "total": 7,
+          "byType": {
+            "pointerdown": 1,
+            "pointermove": 2,
+            "pointerout": 1,
+            "pointerover": 2,
+            "pointerup": 1
+          },
+          "byPointerType": {
+            "mouse": 1,
+            "pen": 6
+          },
+          "byButton": {
+            "2": 2
+          },
+          "trusted": 7,
+          "pressure": {
+            "max": 0.550000011920929,
+            "min": 0
+          },
+          "last": {
+            "button": 2,
+            "buttons": 0,
+            "isTrusted": true,
+            "pointerType": "pen",
+            "pressure": 0,
+            "tiltX": 0,
+            "tiltY": 0,
+            "twist": 0,
+            "type": "pointerup"
+          }
+        }
+      }
+    },
+    {
+      "id": "pen.stroke",
+      "status": "PASS",
+      "observed": {
+        "signal": "trusted pen pointerdown/move/up sequence",
+        "value": {
+          "source": "page",
+          "total": 15,
+          "byType": {
+            "pointerdown": 1,
+            "pointermove": 9,
+            "pointerout": 2,
+            "pointerover": 2,
+            "pointerup": 1
+          },
+          "byPointerType": {
+            "pen": 15
+          },
+          "byButton": {
+            "0": 2
+          },
+          "trusted": 15,
+          "pressure": {
+            "max": 0.550000011920929,
+            "min": 0
+          },
+          "last": {
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": true,
+            "pointerType": "pen",
+            "pressure": 0,
+            "tiltX": 0,
+            "tiltY": 0,
+            "twist": 0,
+            "type": "pointerup"
+          }
+        }
+      }
+    },
+    {
+      "id": "gesture.edge_swipe_left",
+      "status": "PASS",
+      "observed": {
+        "signal": "trusted page touch events within the deadline",
+        "value": {
+          "source": "page",
+          "events": {
+            "touchcancel": 0,
+            "touchend": 1,
+            "touchmove": 10,
+            "touchstart": 1
+          },
+          "maxTouches": 1,
+          "changedTouches": 1,
+          "last": {
+            "changedTouches": 1,
+            "isTrusted": true,
+            "touches": 0,
+            "type": "touchend"
+          }
+        }
+      }
+    },
+    {
+      "id": "gesture.two_finger_tap",
+      "status": "PASS",
+      "observed": {
+        "signal": "two simultaneous touch points observed by page",
+        "value": {
+          "source": "page",
+          "events": {
+            "touchcancel": 0,
+            "touchend": 2,
+            "touchmove": 0,
+            "touchstart": 2
+          },
+          "maxTouches": 2,
+          "changedTouches": 1,
+          "last": {
+            "changedTouches": 1,
+            "isTrusted": true,
+            "touches": 0,
+            "type": "touchend"
+          }
+        }
+      }
+    },
+    {
+      "id": "gesture.three_finger_swipe",
+      "status": "PASS",
+      "observed": {
+        "signal": "three simultaneous touch points observed by page",
+        "value": {
+          "source": "page",
+          "events": {
+            "touchcancel": 0,
+            "touchend": 3,
+            "touchmove": 11,
+            "touchstart": 3
+          },
+          "maxTouches": 3,
+          "changedTouches": 3,
+          "last": {
+            "changedTouches": 1,
+            "isTrusted": true,
+            "touches": 0,
+            "type": "touchend"
+          }
+        }
+      }
+    },
+    {
+      "id": "gesture.pinch4",
+      "status": "PASS",
+      "observed": {
+        "signal": "four simultaneous touch points observed by page",
+        "value": {
+          "source": "page",
+          "events": {
+            "touchcancel": 0,
+            "touchend": 4,
+            "touchmove": 25,
+            "touchstart": 4
+          },
+          "maxTouches": 4,
+          "changedTouches": 4,
+          "last": {
+            "changedTouches": 1,
+            "isTrusted": true,
+            "touches": 0,
+            "type": "touchend"
+          }
+        }
+      }
+    },
+    {
+      "id": "gesture.pinch5",
+      "status": "PASS",
+      "observed": {
+        "signal": "five simultaneous touch points observed by page",
+        "value": {
+          "source": "page",
+          "events": {
+            "touchcancel": 0,
+            "touchend": 5,
+            "touchmove": 17,
+            "touchstart": 5
+          },
+          "maxTouches": 5,
+          "changedTouches": 5,
+          "last": {
+            "changedTouches": 1,
+            "isTrusted": true,
+            "touches": 0,
+            "type": "touchend"
+          }
+        }
+      }
+    },
+    {
+      "id": "mouse.hover_preview",
+      "status": "PASS",
+      "observed": {
+        "signal": "page pointerover/pointermove with no button press",
+        "value": {
+          "source": "page",
+          "events": {
+            "mousemove": 4,
+            "pointermove": 4,
+            "pointerout": 2,
+            "pointerover": 2
+          },
+          "wheel": {
+            "count": 0,
+            "dx": 0,
+            "dy": 0
+          },
+          "buttons": [],
+          "maxButtons": 0,
+          "pointerLock": null,
+          "lockChanges": 0,
+          "last": {
+            "button": 0,
+            "buttons": 0,
+            "deltaX": 0,
+            "deltaY": 0,
+            "isTrusted": true,
+            "pointerType": "mouse",
+            "type": "mousemove"
+          }
+        }
+      }
+    },
+    {
+      "id": "mouse.hover_preview_parked_repeat",
+      "status": "PASS",
+      "observed": {
+        "signal": "page pointerover fired on second consecutive hover at the same (200,200) coordinate",
+        "value": {
+          "source": "page",
+          "events": {
+            "mousemove": 4,
+            "pointermove": 4,
+            "pointerout": 2,
+            "pointerover": 2
+          },
+          "wheel": {
+            "count": 0,
+            "dx": 0,
+            "dy": 0
+          },
+          "buttons": [],
+          "maxButtons": 0,
+          "pointerLock": null,
+          "lockChanges": 0,
+          "last": {
+            "button": 0,
+            "buttons": 0,
+            "deltaX": 0,
+            "deltaY": 0,
+            "isTrusted": true,
+            "pointerType": "mouse",
+            "type": "mousemove"
+          }
+        }
+      },
+      "note": "proves pre-entry move fixes parked-cursor pointerover edge case (D47 / E-28)"
+    },
+    {
+      "id": "mouse.wheel_tilt",
+      "status": "PASS",
+      "observed": {
+        "signal": "page wheel event with non-zero deltaX",
+        "value": {
+          "source": "page",
+          "events": {
+            "mousemove": 1,
+            "pointermove": 1,
+            "wheel": 1
+          },
+          "wheel": {
+            "count": 1,
+            "dx": 90,
+            "dy": 0
+          },
+          "buttons": [],
+          "maxButtons": 0,
+          "pointerLock": null,
+          "lockChanges": 0,
+          "last": {
+            "button": 0,
+            "buttons": 0,
+            "deltaX": 90,
+            "deltaY": 0,
+            "isTrusted": true,
+            "pointerType": "mouse",
+            "type": "wheel"
+          }
+        }
+      }
+    },
+    {
+      "id": "mouse.right_drag",
+      "status": "PASS",
+      "observed": {
+        "signal": "page pointerdown/move with right button=2",
+        "value": {
+          "source": "page",
+          "events": {
+            "auxclick": 1,
+            "contextmenu": 1,
+            "mousedown": 1,
+            "mousemove": 7,
+            "mouseup": 1,
+            "pointerdown": 1,
+            "pointermove": 7,
+            "pointerup": 1
+          },
+          "wheel": {
+            "count": 0,
+            "dx": 0,
+            "dy": 0
+          },
+          "buttons": [
+            2
+          ],
+          "maxButtons": 2,
+          "pointerLock": null,
+          "lockChanges": 0,
+          "last": {
+            "button": 2,
+            "buttons": 0,
+            "deltaX": 0,
+            "deltaY": 0,
+            "isTrusted": true,
+            "pointerType": "mouse",
+            "type": "contextmenu"
+          }
+        }
+      }
+    },
+    {
+      "id": "mouse.drag_threshold",
+      "status": "PASS",
+      "observed": {
+        "signal": "page pointermove sequence across thresholdPx",
+        "value": {
+          "source": "page",
+          "events": {
+            "mousedown": 1,
+            "mousemove": 7,
+            "mouseup": 1,
+            "pointerdown": 1,
+            "pointermove": 7,
+            "pointerup": 1
+          },
+          "wheel": {
+            "count": 0,
+            "dx": 0,
+            "dy": 0
+          },
+          "buttons": [
+            0
+          ],
+          "maxButtons": 1,
+          "pointerLock": null,
+          "lockChanges": 0,
+          "last": {
+            "button": 0,
+            "buttons": 0,
+            "deltaX": 0,
+            "deltaY": 0,
+            "isTrusted": true,
+            "pointerType": "mouse",
+            "type": "mouseup"
+          }
+        }
+      }
+    },
+    {
+      "id": "mouse.middle_click",
+      "status": "PASS",
+      "observed": {
+        "signal": "page auxclick/mousedown with middle button=1",
+        "value": {
+          "source": "page",
+          "events": {
+            "auxclick": 1,
+            "mousedown": 1,
+            "mousemove": 1,
+            "mouseup": 1,
+            "pointerdown": 1,
+            "pointermove": 1,
+            "pointerup": 1
+          },
+          "wheel": {
+            "count": 0,
+            "dx": 0,
+            "dy": 0
+          },
+          "buttons": [
+            1
+          ],
+          "maxButtons": 4,
+          "pointerLock": null,
+          "lockChanges": 0,
+          "last": {
+            "button": 1,
+            "buttons": 0,
+            "deltaX": 0,
+            "deltaY": 0,
+            "isTrusted": true,
+            "pointerType": "mouse",
+            "type": "auxclick"
+          }
+        }
+      }
+    },
+    {
+      "id": "sensor.gps",
+      "status": "PASS",
+      "observed": {
+        "signal": "page navigator.geolocation read back and override cleared",
+        "value": {
+          "source": "page",
+          "latitude": 21.0285,
+          "longitude": 105.8542,
+          "accuracy": 15
+        }
+      }
+    },
+    {
+      "id": "sensor.magnetometer",
+      "status": "PASS",
+      "observed": {
+        "signal": "page Magnetometer reading matched and override disabled",
+        "value": {
+          "source": "page",
+          "readings": 1,
+          "last": {
+            "x": 18,
+            "y": -9,
+            "z": 40
+          },
+          "error": null,
+          "tolerance": 0.5
+        }
+      }
+    },
+    {
+      "id": "sensor.ambient_light",
+      "status": "PASS",
+      "observed": {
+        "signal": "page AmbientLightSensor reading matched and override disabled",
+        "value": {
+          "source": "page",
+          "readings": 1,
+          "last": {
+            "illuminance": 350
+          },
+          "error": null,
+          "tolerance": 1
+        }
+      }
+    },
+    {
+      "id": "sensor.shake",
+      "status": "PASS",
+      "observed": {
+        "signal": "page devicemotion events from xyz accelerometer/gyroscope readings",
+        "value": {
+          "last": {
+            "at": 1793451419032,
+            "interval": 16,
+            "isTrusted": true,
+            "x": 14,
+            "y": 8,
+            "z": 9.8
+          },
+          "events": 4
+        }
+      }
+    },
+    {
+      "id": "sensor.tilt_browser_cdp",
+      "status": "PASS",
+      "observed": {
+        "signal": "page deviceorientation event (beta=28, gamma=6) via browser-level CDP fallback",
+        "value": {
+          "last": {
+            "absolute": false,
+            "alpha": 0,
+            "at": 1793451419089,
+            "beta": 28,
+            "gamma": 6,
+            "isTrusted": true
+          },
+          "events": 1,
+          "raw": {
+            "absolute": false,
+            "alpha": 0,
+            "at": 1793451419089,
+            "beta": 28,
+            "gamma": 6,
+            "isTrusted": true
+          }
+        }
+      },
+      "note": "browser-level CDP fallback (P3): attaches to page target via browserWsUrl when chrome.debugger returns -32601"
+    },
+    {
+      "id": "sensor.tilt",
+      "status": "BLOCKED",
+      "missing": [
+        "cdp_orientation_override_unavailable"
+      ],
+      "detail": "E_UNSUPPORTED: Page.setDeviceOrientationOverride khong kha dung tren chrome.debugger: {\"code\":-32601,\"message\":\"'DeviceOrientation.setDeviceOrientationOverride' wasn't found\"}",
+      "observed": null,
+      "note": "transport gap (E-23): chrome.debugger rejects Page.setDeviceOrientationOverride with -32601; fails closed without sensor fallback"
+    },
+    {
+      "id": "battery",
+      "status": "BLOCKED",
+      "missing": [
+        "Emulation.setBatteryState"
+      ],
+      "detail": "E_UNSUPPORTED: Emulation.setBatteryState loi: {\"code\":-32601,\"message\":\"'Emulation.setBatteryState' wasn't found\"}",
+      "observed": null,
+      "note": "host gap on Chrome 156 (E-09): Emulation.setBatteryState returns -32601"
+    }
+  ]
+}

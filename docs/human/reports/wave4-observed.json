@@ -1,0 +1,63 @@
+{
+  "source": "docs/human/reports/wave4-browser-verify.md",
+  "environment": {
+    "bridge": "ws://127.0.0.1:18760",
+    "browserId": "oc97a9bc753f31",
+    "chrome": "156",
+    "extension": "2.41.0 (base build loaded from another checkout)"
+  },
+  "rows": [
+    {
+      "id": "pen.hover",
+      "status": "PASS",
+      "observed": {
+        "signal": "page pointer events",
+        "value": {
+          "total": 3,
+          "byType": { "pointerover": 1, "pointermove": 2 },
+          "byPointerType": { "pen": 3 },
+          "trusted": 3
+        }
+      },
+      "durationMs": 10080
+    },
+    {
+      "id": "pen.tap",
+      "status": "FAIL",
+      "assertion": "E_ASSERTION_FAILED: Page khong nhan pointerdown tu pen",
+      "observed": null,
+      "note": "waitPen returns at total>=1, before pointerdown lands; see E-08"
+    },
+    {
+      "id": "battery",
+      "status": "BLOCKED",
+      "missing": ["Emulation.setBatteryState (host method not found on Chrome 156)"],
+      "observed": null,
+      "note": "tool failed closed with E_UNSUPPORTED; see E-09"
+    },
+    {
+      "id": "mouse",
+      "status": "BLOCKED",
+      "missing": ["deployed extension exposes no device mouse action (v2.41.0 base build)"],
+      "observed": null
+    },
+    {
+      "id": "sensor",
+      "status": "BLOCKED",
+      "missing": ["deployed extension exposes no device sensor action (v2.41.0 base build)"],
+      "observed": null
+    },
+    {
+      "id": "gesture",
+      "status": "BLOCKED",
+      "missing": ["tool.call exceeded the 20s probe window"],
+      "observed": null
+    },
+    {
+      "id": "window",
+      "status": "BLOCKED",
+      "missing": ["not reached after gesture probe timeout"],
+      "observed": null
+    }
+  ]
+}

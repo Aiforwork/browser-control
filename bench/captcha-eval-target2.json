@@ -1,0 +1,129 @@
+{
+  "schema": "captcha-eval/1",
+  "generatedAt": "2026-10-30T13:12:17.306Z",
+  "mode": "live",
+  "strict": true,
+  "browser": "oc0d0c50c63d2d",
+  "targets": [
+    {
+      "target": "xcaptcha-demo",
+      "url": "https://xcaptcha.com/app/demo",
+      "status": "pass",
+      "error": null,
+      "steps": [
+        {
+          "target": "xcaptcha-demo",
+          "step": "open",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:12:17.307Z",
+          "durationMs": 16526,
+          "evidence": {
+            "tabId": 1725245148,
+            "url": "https://xcaptcha.com/app/demo"
+          },
+          "error": null
+        },
+        {
+          "target": "xcaptcha-demo",
+          "step": "settle",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:12:33.833Z",
+          "durationMs": 1195,
+          "evidence": {
+            "hydrated": true
+          },
+          "error": null
+        },
+        {
+          "target": "xcaptcha-demo",
+          "step": "select-v2",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:12:35.028Z",
+          "durationMs": 458,
+          "evidence": {
+            "selected": "v2",
+            "selector": "[data-captcha-eval=\"1\"]"
+          },
+          "error": null
+        },
+        {
+          "target": "xcaptcha-demo",
+          "step": "open-widget",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:12:35.486Z",
+          "durationMs": 12738,
+          "evidence": {
+            "opened": true,
+            "cells": 8,
+            "challengeRect": [
+              780,
+              207,
+              1080,
+              662
+            ]
+          },
+          "error": null
+        },
+        {
+          "target": "xcaptcha-demo",
+          "step": "probe",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:12:48.224Z",
+          "durationMs": 139,
+          "evidence": {
+            "challengeType": "xcaptcha",
+            "crossOrigin": true,
+            "challengeRect": null
+          },
+          "error": null
+        },
+        {
+          "target": "xcaptcha-demo",
+          "step": "solve",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:12:48.363Z",
+          "durationMs": 18859,
+          "evidence": {
+            "solved": true,
+            "tiles": [
+              1,
+              5
+            ],
+            "distance": 3,
+            "clicked": [
+              1,
+              5
+            ],
+            "frameOrigin": "https://api.xcaptcha.com",
+            "sameOrigin": false,
+            "tokenMask": "res_****2eb4",
+            "tokenLength": 69
+          },
+          "error": null
+        },
+        {
+          "target": "xcaptcha-demo",
+          "step": "verify",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:13:07.222Z",
+          "durationMs": 5,
+          "evidence": {
+            "tokenPresent": true,
+            "tokenLength": 69,
+            "tokenMask": "res_****2eb4",
+            "frameClosed": false
+          },
+          "error": null
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-10-30T13:13:07.300Z",
+  "durationMs": 49994,
+  "summary": {
+    "targets": 1,
+    "passed": 1,
+    "failed": 0,
+    "pass": true
+  }
+}

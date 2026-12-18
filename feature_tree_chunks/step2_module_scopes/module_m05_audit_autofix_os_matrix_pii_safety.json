@@ -1,0 +1,46 @@
+{
+  "step": 2,
+  "module_id": "M05",
+  "slug": "m05_audit_autofix_os_matrix_pii_safety",
+  "name": "Kiểm Toán Giao Diện, Tự Chữa Lành CSS, Ma Trận Đa Hệ Điều Hành, Bác Sĩ Console (F24) & Lá Chắn PII/HITL (F27/F29)",
+  "layer_or_port": "Audit & Security Shield",
+  "contextcraft_tier": "SKEL (u=0.82) — Scoped Module Signatures & Sub-Features",
+  "scope_constraint_for_ai": "CHỈ tập trung phân tích, sửa đổi và kiểm thử trong phạm vi nhánh M05 (Kiểm Toán Giao Diện, Tự Chữa Lành CSS, Ma Trận Đa Hệ Điều Hành, Bác Sĩ Console (F24) & Lá Chắn PII/HITL (F27/F29)). KHÔNG giải thích hoặc kiểm thử các module ngoài danh sách files của M05.",
+  "scoped_files": [
+    "lib/tools-extras.js",
+    "lib/os-matrix.mjs",
+    "lib/tools-visual.js",
+    "lib/png.js",
+    "lib/mask.js",
+    "lib/ai-studio.mjs"
+  ],
+  "sub_features": [
+    {
+      "code": "F05.1",
+      "title": "Live Console Error, Broken Asset & WCAG Accessibility Doctor (AGI F24)",
+      "desc": "Chẩn đoán lỗi JavaScript Console, ảnh bị hỏng (naturalWidth === 0), thẻ <img> thiếu alt, ô <input> thiếu nhãn và chấm điểm sức khỏe trang /100."
+    },
+    {
+      "code": "F05.2",
+      "title": "Closed-Loop CSS Auto-Fix & Multi-Viewport OS Matrix (AGI F28)",
+      "desc": "Phát hiện tràn ngang (horizontal overflow), điểm chạm quá nhỏ trên Mobile (<44px), tự động tiêm bản vá CSS và giả lập cử chỉ chạm vuốt #__oc_touch_ripple."
+    },
+    {
+      "code": "F05.3",
+      "title": "Client-Side PII/Secret Redaction & Prompt Injection Scanner (AGI F27)",
+      "desc": "Quét và che giấu Email, SĐT, CCCD, thẻ ngân hàng, API Key (AIza*, sk-*, JWT) trước khi gửi lên AI; phát hiện văn bản ẩn chứa lệnh Prompt Injection."
+    },
+    {
+      "code": "F05.4",
+      "title": "Auto Cookie Consent Shield (AGI F11) & Human-in-the-Loop Gate (AGI F29)",
+      "desc": "Tự động đóng các hộp thoại Cookie/GDPR gây vướng màn hình và gắn khóa xác nhận người dùng (data-oc-hitl-guarded) lên các nút Thanh toán / Xoá dữ liệu."
+    }
+  ],
+  "execution_node_ids": [
+    "NODE-M05-01",
+    "NODE-M05-02",
+    "NODE-M05-03"
+  ],
+  "next_step_file": "step3_execution_nodes/scenarios_m05_audit_autofix_os_matrix_pii_safety.json",
+  "next_step_prompt": "step3_execution_nodes/PROMPT_STEP3_M05.md"
+}

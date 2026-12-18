@@ -1,0 +1,71 @@
+{
+  "step": 3,
+  "module_id": "M07",
+  "slug": "m07_office_word_ppt_canva_email_upload",
+  "name": "Đồng Hành Văn Phòng Đa Nguồn (Word Online, PowerPoint, Canva, Google Workspace), Tự Động Gửi Email (F02) & Upload File (F01)",
+  "contextcraft_tier": "FULL (u=1.00) — Execution Nodes with Preconditions, Action, Expected & Verifier",
+  "execution_nodes": [
+    {
+      "node_id": "NODE-M07-01",
+      "sub_feature": "F07.1",
+      "title": "Soạn thảo tài liệu Word và tạo gói tải về .DOC chuẩn WordprocessingML ngay trong khung Chat (AGI F10)",
+      "preconditions": [
+        "Hàm runWordEditSkill trong lib/ai-studio.mjs sẵn sàng."
+      ],
+      "action_stimulus": "Gọi runWordEditSkill({ operation: 'create', title: 'Báo cáo CNTT', content: 'Nội dung kiểm thử', tabId: 5, sendCdp }).",
+      "expected_behavior": {
+        "ok": true,
+        "skill": "word_edit",
+        "has_wordDocHtml": true,
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs"
+      },
+      "ears_specification": "WHILE (Hàm runWordEditSkill trong lib/ai-studio.mjs sẵn sàng.), WHEN (Gọi runWordEditSkill({ operation: 'create', title: 'Báo cáo CNTT', content: 'Nội dung kiểm thử', tabId: 5, sendCdp }).), THE M07 SHALL đảm bảo ({\"ok\":true,\"skill\":\"word_edit\",\"has_wordDocHtml\":true,\"verification_command\":\"node --test test/unit/phase-o-ai-chat-studio.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs",
+        "pass_criteria": "Exit code 0; tạo tài liệu Word thành công và không chèn hộp nổi che khuất trang web (LL-UI-06)."
+      }
+    },
+    {
+      "node_id": "NODE-M07-02",
+      "sub_feature": "F07.3",
+      "title": "Tự động trích xuất địa chỉ người nhận, tiêu đề, nội dung từ câu lệnh và gửi Email bằng chuột Bezier (AGI F02)",
+      "preconditions": [
+        "Tab trình duyệt đang mở giao diện soạn thư hoặc trang web bất kỳ."
+      ],
+      "action_stimulus": "Gọi runEmailComposeSkill({ prompt: 'soạn email tới partner@opencode.ai với tiêu đề Hợp tác AI 2026 và gửi tự động', tabId: 5, sendCdp }).",
+      "expected_behavior": {
+        "ok": true,
+        "skill": "email_compose",
+        "recipient": "partner@opencode.ai",
+        "autoSent": true,
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs"
+      },
+      "ears_specification": "WHILE (Tab trình duyệt đang mở giao diện soạn thư hoặc trang web bất kỳ.), WHEN (Gọi runEmailComposeSkill({ prompt: 'soạn email tới partner@opencode.ai với tiêu đề Hợp tác AI 2026 và gửi tự động', tabId: 5, sendCdp }).), THE M07 SHALL đảm bảo ({\"ok\":true,\"skill\":\"email_compose\",\"recipient\":\"partner@opencode.ai\",\"autoSent\":true,\"verification_command\":\"node --test test/unit/phase-o-ai-chat-studio.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs",
+        "pass_criteria": "Exit code 0; điền đầy đủ To/Subject/Body và phát sự kiện chuột CDP Bezier bấm nút Send."
+      }
+    },
+    {
+      "node_id": "NODE-M07-03",
+      "sub_feature": "F07.4",
+      "title": "Bơm trực tiếp file đã chọn vào ô <input type='file'> trên trang web qua DataTransfer (AGI F01)",
+      "preconditions": [
+        "Trang web có phần tử <input type='file' id='resume-upload'>."
+      ],
+      "action_stimulus": "Gọi runFileUploadSkill({ fileName: 'bao-cao-agi-2026.txt', textContent: 'Nội dung báo cáo', tabId: 5, sendCdp }).",
+      "expected_behavior": {
+        "ok": true,
+        "skill": "file_upload",
+        "injectedToPage": true,
+        "matchedInputCount": 1,
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs"
+      },
+      "ears_specification": "WHILE (Trang web có phần tử <input type='file' id='resume-upload'>.), WHEN (Gọi runFileUploadSkill({ fileName: 'bao-cao-agi-2026.txt', textContent: 'Nội dung báo cáo', tabId: 5, sendCdp }).), THE M07 SHALL đảm bảo ({\"ok\":true,\"skill\":\"file_upload\",\"injectedToPage\":true,\"matchedInputCount\":1,\"verification_command\":\"node --test test/unit/phase-o-ai-chat-studio.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs",
+        "pass_criteria": "Exit code 0; file được bơm vào input.files và lưu vào bộ nhớ ngữ cảnh AI."
+      }
+    }
+  ]
+}

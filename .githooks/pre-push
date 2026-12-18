@@ -1,0 +1,73 @@
+#!/bin/sh
+# .githooks/pre-push — block main, force pushes, and a broken guard/doctor.
+#
+# Workers push feat/* branches and open a PR. A release that really needs main:
+#   ALLOW_MAIN_PUSH=1 git push origin main
+#
+# The guard and the doctor offline check run before anything leaves the
+# machine: a broken enforcement layer or a missing wave-3 lane blocks the push.
+
+set -u
+
+zero="0000000000000000000000000000000000000000"
+status=0
+
+branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo unknown)"
+wave4=0
+case "$branch" in
+  integration/wave-4|feat/wave4-*|feature/wave4-*) wave4=1 ;;
+esac
+case "${AGENT_LANE:-}" in
+  wave4-*) wave4=1 ;;
+esac
+if [ "$wave4" = 1 ]; then
+  if ! node scripts/wave4-doctor.mjs --offline >/dev/null 2>&1; then
+    echo "BLOCKED: wave4-doctor offline check failed; fix the wave-4 contract before pushing." >&2
+    status=1
+  fi
+  if ! node scripts/wave4-eval.mjs --offline >/dev/null 2>&1; then
+    echo "BLOCKED: wave4-eval offline check failed (a required step is FAIL)." >&2
+    status=1
+  fi
+fi
+
+if ! node scripts/program-guard.mjs --self-test >/dev/null 2>&1; then
+  echo "BLOCKED: program-guard self-test failed; fix the guard before pushing." >&2
+  status=1
+fi
+if [ -f scripts/human-doctor.mjs ]; then
+  if ! node scripts/human-doctor.mjs --offline >/dev/null 2>&1; then
+    echo "BLOCKED: human-doctor offline check failed (lanes/config)." >&2
+    status=1
+  fi
+fi
+
+while read local_ref local_sha remote_ref remote_sha; do
+  [ -z "${local_ref:-}" ] && continue
+  local_sha="$(printf '%s' "${local_sha:-}" | tr -d '\r')"
+  remote_sha="$(printf '%s' "${remote_sha:-}" | tr -d '\r')"
+
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/master)
+      if [ "${ALLOW_MAIN_PUSH:-0}" != "1" ]; then
+        echo "" >&2
+        echo "BLOCKED: khong push truc tiep len $remote_ref." >&2
+        echo "  - Tao branch feat/<task>, commit, push branch, mo PR." >&2
+        echo "  - Hoac: ALLOW_MAIN_PUSH=1 git push origin main" >&2
+        echo "" >&2
+        status=1
+      fi
+      ;;
+  esac
+
+  # Force / non-fast-forward: the remote tip must be an ancestor of what we send.
+  if [ "$remote_sha" != "$zero" ] && [ "$local_sha" != "$zero" ]; then
+    if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+      echo "BLOCKED: non-fast-forward (force) push to $remote_ref." >&2
+      echo "  push a new branch and open a PR; never force-push." >&2
+      status=1
+    fi
+  fi
+done
+
+exit $status

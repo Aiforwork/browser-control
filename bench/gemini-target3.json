@@ -1,0 +1,72 @@
+{
+  "schema": "captcha-eval/1",
+  "generatedAt": "2026-10-30T15:18:02.466Z",
+  "mode": "live",
+  "strict": true,
+  "browser": "oc10f7a8bbd2b8",
+  "targets": [
+    {
+      "target": "login-google-xcaptcha",
+      "url": "https://2captcha.com/vi/auth/login",
+      "status": "fail",
+      "error": "E_UNSOLVED: xcaptcha not solved by vision: {\"tabId\":667597809,\"via\":\"challenge\",\"archetype\":\"xcaptcha\",\"solved\":false,\"provider\":\"xcaptcha\",\"errorCode\":\"xcaptcha_panel_closed\",\"requiresVisualSelection\":true,\"tiles\":[],\"cell",
+      "steps": [
+        {
+          "target": "login-google-xcaptcha",
+          "step": "open",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:18:02.466Z",
+          "durationMs": 2534,
+          "evidence": {
+            "tabId": 667597809,
+            "url": "https://2captcha.com/vi/auth/login"
+          },
+          "error": null
+        },
+        {
+          "target": "login-google-xcaptcha",
+          "step": "gate",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:18:05.000Z",
+          "durationMs": 2866,
+          "evidence": {
+            "xcaptchaFrame": true,
+            "recaptchaAnchor": true
+          },
+          "error": null
+        },
+        {
+          "target": "login-google-xcaptcha",
+          "step": "click-google-open",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:18:07.866Z",
+          "durationMs": 2468,
+          "evidence": {
+            "reach": "ok",
+            "opened": true
+          },
+          "error": null
+        },
+        {
+          "target": "login-google-xcaptcha",
+          "step": "solve-gate",
+          "status": "fail",
+          "startedAt": "2026-10-30T15:18:10.334Z",
+          "durationMs": 153850,
+          "evidence": {
+            "code": "E_UNSOLVED"
+          },
+          "error": "xcaptcha not solved by vision: {\"tabId\":667597809,\"via\":\"challenge\",\"archetype\":\"xcaptcha\",\"solved\":false,\"provider\":\"xcaptcha\",\"errorCode\":\"xcaptcha_panel_closed\",\"requiresVisualSelection\":true,\"tiles\":[],\"cell"
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-10-30T15:20:44.583Z",
+  "durationMs": 162117,
+  "summary": {
+    "targets": 1,
+    "passed": 0,
+    "failed": 1,
+    "pass": false
+  }
+}

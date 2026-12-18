@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "program": "focus-guard",
+  "runId": "2026-10-31T12-43-35-350Z",
+  "startedAt": "2026-10-31T12:43:35.351Z",
+  "finishedAt": "2026-10-31T12:43:51.448Z",
+  "browser": {
+    "id": "oc0d0c50c63d2d",
+    "version": "v2.41.0"
+  },
+  "totals": {
+    "pass": 8,
+    "fail": 0,
+    "blocked": 0,
+    "na": 1
+  },
+  "steps": [
+    {
+      "step": "bridge-extension-ready",
+      "status": "PASS",
+      "durationMs": 1544,
+      "attempt": 1,
+      "evidence": {
+        "bridge": "ws://127.0.0.1:18760",
+        "browser": "oc0d0c50c63d2d",
+        "version": "v2.41.0"
+      },
+      "error": null
+    },
+    {
+      "step": "scratch-window-baseline",
+      "status": "PASS",
+      "durationMs": 6516,
+      "attempt": 1,
+      "evidence": {
+        "baselineOsHwnd": 17369326,
+        "afterOsHwnd": 17369326,
+        "baselineActiveTabId": 1725246180,
+        "scratchTabA": 1725246289,
+        "scratchTabB": 1725246292
+      },
+      "error": null
+    },
+    {
+      "step": "tabs-activate-no-focus-window",
+      "status": "PASS",
+      "durationMs": 856,
+      "attempt": 1,
+      "evidence": {
+        "tabId": 1725246289,
+        "tabActive": true,
+        "hwndBefore": 17369326,
+        "hwndAfter": 17369326
+      },
+      "error": null
+    },
+    {
+      "step": "press-key-background-emulation",
+      "status": "PASS",
+      "durationMs": 1303,
+      "attempt": 1,
+      "evidence": {
+        "tabId": 1725246292,
+        "tabRemainedBackground": true,
+        "keyObserved": {
+          "hasFocus": true,
+          "key": "a",
+          "trusted": true,
+          "vis": "visible"
+        },
+        "hasFocusEmulated": true,
+        "hwndBefore": 17369326,
+        "hwndAfter": 17369326
+      },
+      "error": null
+    },
+    {
+      "step": "screenshot-no-bring-to-front",
+      "status": "PASS",
+      "durationMs": 983,
+      "attempt": 1,
+      "evidence": {
+        "tabId": 1725246292,
+        "bytes": 7704,
+        "cdpFirewallIntercepted": true,
+        "tabRemainedBackground": true,
+        "hwndBefore": 17369326,
+        "hwndAfter": 17369326
+      },
+      "error": null
+    },
+    {
+      "step": "tabs-open-background",
+      "status": "PASS",
+      "durationMs": 2598,
+      "attempt": 1,
+      "evidence": {
+        "openedTabId": 1725246295,
+        "active": false,
+        "hwndBefore": 17369326,
+        "hwndAfter": 17369326
+      },
+      "error": null
+    },
+    {
+      "step": "explicit-activate-window",
+      "status": "PASS",
+      "durationMs": 1514,
+      "attempt": 1,
+      "evidence": {
+        "tabId": 1725246292,
+        "applied": {
+          "focused": true
+        },
+        "observed": {
+          "focused": true
+        },
+        "restoredBaselineTabId": 1725246180,
+        "restoredOsForeground": true
+      },
+      "error": null
+    },
+    {
+      "step": "captcha-ensure-tab-awake",
+      "status": "N/A",
+      "durationMs": 0,
+      "attempt": 1,
+      "evidence": {
+        "reason": "unit-tested only in test/unit/captcha-2captcha.test.mjs and test/unit/focus-guard.test.mjs; never counted as live PASS"
+      },
+      "error": null
+    },
+    {
+      "step": "cleanup-and-report",
+      "status": "PASS",
+      "durationMs": 764,
+      "attempt": 1,
+      "evidence": {
+        "scratchTabsClosed": 3,
+        "closedTabIds": [
+          1725246289,
+          1725246292,
+          1725246295
+        ]
+      },
+      "error": null
+    }
+  ]
+}

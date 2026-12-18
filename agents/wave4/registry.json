@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "generatedBy": "orchestrator (manual, reviewed)",
+  "source": "docs/human/WAVE-4-ORCHESTRATION.md",
+  "enforcement": "program/lanes.json + scripts/program-guard.mjs + .githooks/pre-commit",
+  "model": {
+    "provider": "qoder",
+    "model": "dfmodel",
+    "label": "DeepSeek-Flash (Qoder)",
+    "thinking": "max",
+    "note": "Qoder exposes DeepSeek-Flash as a reasoning model with a single thinking depth; the host reports no selectable levels, so 'max' is the only honest setting and is recorded here instead of a fake knob."
+  },
+  "agents": [
+    {
+      "id": "wave4-research",
+      "name": "Wave4 Research",
+      "lane": "wave4-research",
+      "mode": "subagent",
+      "spawn": "on-demand",
+      "prompt": "agents/wave4/prompts/wave4-research.md",
+      "description": "Read-only multi-source research (X, GitHub, MDN/CDP, StackOverflow) and a written plan before any wave-4 code."
+    },
+    {
+      "id": "wave4-tooling",
+      "name": "Wave4 Tooling",
+      "lane": "wave4-tooling",
+      "mode": "subagent",
+      "spawn": "active",
+      "prompt": "agents/wave4/prompts/wave4-tooling.md",
+      "description": "Builds the backend enforcement, diagnostic reducer, multi-step eval and hooks; never touches product code."
+    },
+    {
+      "id": "wave4-device",
+      "name": "Wave4 Device",
+      "lane": "wave4-device",
+      "mode": "subagent",
+      "spawn": "on-demand",
+      "prompt": "agents/wave4/prompts/wave4-device.md",
+      "description": "Implements remaining device phases with page-observed evidence; OS surfaces stay E_UNSUPPORTED."
+    },
+    {
+      "id": "wave4-mcp",
+      "name": "Wave4 MCP",
+      "lane": "wave4-mcp",
+      "mode": "subagent",
+      "spawn": "on-demand",
+      "prompt": "agents/wave4/prompts/wave4-mcp.md",
+      "description": "Keeps MCP schema, protocol and capabilities 1:1 with the runtime device surface."
+    },
+    {
+      "id": "wave4-verify",
+      "name": "Wave4 Verify",
+      "lane": "wave4-verify",
+      "mode": "subagent",
+      "spawn": "on-demand",
+      "prompt": "agents/wave4/prompts/wave4-verify.md",
+      "description": "Independent verifier: re-runs checks and drives a real Chrome tab through the extension; writes evidence only."
+    }
+  ]
+}

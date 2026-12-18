@@ -1,0 +1,66 @@
+name: gate
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  merge_group:
+
+concurrency:
+  group: gate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    # GitHub-hosted minutes are exhausted; use the dedicated chrome-windows runner.
+    # Do not run fork PR code on this machine.
+    if: >
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, Windows, X64, chrome]
+    timeout-minutes: 20
+    env:
+      OPENCODE_CHROME_MCP_DIR: mcp
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          # No actions/cache on the self-hosted runner: npm cache persists locally
+          # and setup-node's cache post-step can take minutes on a large cache.
+      - name: Install MCP bridge dependencies
+        working-directory: mcp
+        run: npm ci
+      - name: Install memory companion dependencies
+        working-directory: memory
+        run: npm ci
+      - name: Unit + integration tests
+        run: npm test
+      - name: MCP tests (including observation, citation and cache)
+        run: npm run test:mcp
+      - name: Memory companion tests
+        run: npm run test:memory
+      - name: Repeatable native form and iframe tasks (isolated Chromium)
+        run: node test/live/native-select.mjs > native-select-evidence.json
+      - name: Gate (manifest, contract, docs, secrets, bridge security)
+        run: node scripts/gate.mjs
+      - name: Package
+        run: node scripts/package.mjs
+      - name: Verify release manifest + zip
+        run: node scripts/release-verify.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension-zip
+          path: |
+            dist/*.zip
+            dist/release-manifest.json
+            native-select-evidence.json
+      - name: Cleanup runner artifacts
+        if: always()
+        shell: powershell
+        run: |
+          Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force "$env:USERPROFILE\Downloads\opencode-captcha" -ErrorAction SilentlyContinue

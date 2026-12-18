@@ -1,0 +1,1239 @@
+{
+  "version": 1,
+  "program": "human-captcha",
+  "description": "Backend lane guard for the human-like interaction + captcha demo program. scripts/program-guard.mjs enforces this file on staged changes and on commands.",
+  "limits": {
+    "maxFilesPerCommit": 3,
+    "maxLinesPerCommit": 300
+  },
+  "global_deny": [
+    "package.json",
+    "package-lock.json",
+    "manifest.json",
+    "README.md",
+    "docs/public-api.json",
+    "docs/PERF-BUDGET.md",
+    "scripts/gate.mjs",
+    "scripts/package.mjs",
+    "scripts/release.mjs",
+    "scripts/release-guard.mjs",
+    "agents/lanes.json",
+    "agents/registry.json",
+    "agents/tasks.json",
+    "lib/captcha/**",
+    ".github/**",
+    "dist/**",
+    "node_modules/**",
+    ".env",
+    ".env.*",
+    "**/.env",
+    "secrets/**",
+    "**/secrets/**",
+    "**/*.pem",
+    "**/*.key",
+    "**/*.pfx",
+    "**/id_rsa*"
+  ],
+  "branch_hints": {
+    "feat/human-v2": "human-guard",
+    "feat/wave4-research": "wave4-research",
+    "feat/wave4-tooling": "wave4-tooling",
+    "feat/wave4-device": "wave4-device",
+    "feat/wave4-mcp": "wave4-mcp",
+    "feat/wave4-verify": "wave4-verify",
+    "feat/wave4-captcha-solver": "wave4-captcha-solver",
+    "integration/wave-4": "wave4-tooling",
+    "feat/background-control-20261201": "background-control"
+  },
+  "test_ownership": {
+    "test/unit/ai-authorization.test.mjs": "background-control",
+    "test/unit/ai-browser-postconditions.test.mjs": "background-control",
+    "test/unit/ai-chat-cancel-status.test.mjs": "background-control",
+    "test/unit/ai-console-command-gate.test.mjs": "background-control",
+    "test/unit/ai-dom-redaction.test.mjs": "background-control",
+    "test/unit/ai-effect-stop.test.mjs": "background-control",
+    "test/unit/ai-emulate-authorization.test.mjs": "background-control",
+    "test/unit/ai-office-postconditions.test.mjs": "background-control",
+    "test/unit/ai-prompt-chain-preflight.test.mjs": "background-control",
+    "test/unit/phase-o-ai-chat-studio.test.mjs": "background-control",
+    "test/unit/chat-tab-group-fence.test.mjs": "background-control",
+    "test/unit/background-control-lane.test.mjs": ["background-control", "integrator"],
+    "test/unit/captcha-vlm.test.mjs": [
+      "wave4-captcha-solver"
+    ],
+    "test/unit/human-core.test.mjs": [
+      "human-slices",
+      "human-runtime"
+    ],
+    "test/unit/human-pointer.test.mjs": [
+      "human-pointer",
+      "human-runtime"
+    ],
+    "test/unit/human-scroll.test.mjs": [
+      "human-scroll",
+      "human-runtime"
+    ],
+    "test/unit/human-keyboard.test.mjs": [
+      "human-keyboard",
+      "human-runtime"
+    ],
+    "test/unit/human-forms.test.mjs": [
+      "human-forms",
+      "human-runtime"
+    ],
+    "test/unit/human-touch.test.mjs": [
+      "human-touch",
+      "human-runtime"
+    ],
+    "test/unit/human-device.test.mjs": [
+      "human-device",
+      "human-runtime",
+      "wave4-device"
+    ],
+    "test/unit/mcp-human-tools.test.mjs": "human-mcp",
+    "test/unit/program-guard.test.mjs": [
+      "human-guard",
+      "human-eval"
+    ],
+    "test/unit/fail-lines.test.mjs": [
+      "human-guard",
+      "human-eval"
+    ],
+    "test/unit/human-eval-contract.test.mjs": "human-eval-contract",
+    "test/live/human-interaction.mjs": [
+      "human-guard",
+      "human-eval",
+      "human-eval-contract",
+      "human-stability",
+      "human-live-fix"
+    ],
+    "test/unit/human-doctor.test.mjs": [
+      "human-stability",
+      "human-live-fix"
+    ],
+    "test/unit/human-matrix.test.mjs": "human-matrix",
+    "test/unit/human-signals.test.mjs": "human-signals",
+    "test/live/signals.mjs": "human-signals",
+    "test/unit/cdp-surface.test.mjs": "human-cdp",
+    "test/unit/cdp.test.mjs": "human-cdp",
+    "test/unit/diag.test.mjs": "wave4-tooling",
+    "test/unit/wave4-eval.test.mjs": "wave4-tooling",
+    "test/unit/wave4-doctor.test.mjs": "wave4-tooling",
+    "test/unit/wave4-chrome.test.mjs": "wave4-tooling",
+    "test/unit/host-bridge.test.mjs": "wave4-tooling",
+    "test/unit/phase-k-responsive-mcp.test.mjs": "wave4-tooling",
+    "test/unit/focus-guard.test.mjs": "focus-guard",
+    "test/live/focus-guard.mjs": "focus-guard",
+    "test/unit/auth.test.mjs": "2fa-guard",
+    "test/live/2fa-eval.mjs": "2fa-guard"
+  },
+  "lanes": [
+    {
+      "id": "human-research",
+      "batch": 0,
+      "purpose": "read-only web/X/GitHub research and plan before any code",
+      "allowed": [
+        "docs/human/RESEARCH.md",
+        "docs/human/SOURCES.md",
+        "docs/human/PLAN-NOTES.md",
+        "docs/human/reports/human-research.md"
+      ],
+      "forbidden": [
+        "lib/**",
+        "scripts/**",
+        "test/**",
+        "mcp/**",
+        "agents/**",
+        ".githooks/**",
+        "skills/**",
+        "lib/tools.js"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "human-slices",
+      "batch": 1,
+      "purpose": "move-only extraction: hover/scroll/type/press_key/forms out of lib/tools.js, human.js into lib/human/* facade",
+      "allowed": [
+        "lib/tools.js",
+        "lib/tools/pointer.js",
+        "lib/tools/scroll.js",
+        "lib/tools/keyboard.js",
+        "lib/tools/forms.js",
+        "lib/tools-core.js",
+        "lib/human.js",
+        "lib/human/index.mjs",
+        "lib/human/pointer.mjs",
+        "lib/human/typing.mjs",
+        "lib/human/touch.mjs",
+        "lib/human/scroll.mjs",
+        "test/unit/human-core.test.mjs",
+        "docs/human/reports/human-slices.md"
+      ],
+      "forbidden": [
+        "lib/captcha/**",
+        "mcp/**",
+        "lib/ai/**"
+      ],
+      "test_owner": true,
+      "serial": true
+    },
+    {
+      "id": "human-pointer",
+      "batch": 2,
+      "purpose": "move/hover/click variants/drag/drag-and-drop/select-text/mouse-out on the real CDP pointer path",
+      "allowed": [
+        "lib/human/pointer.mjs",
+        "lib/tools/pointer.js",
+        "lib/dom.js",
+        "lib/perception.js",
+        "test/unit/human-pointer.test.mjs",
+        "docs/human/reports/human-pointer.md"
+      ],
+      "forbidden": [
+        "lib/tools.js",
+        "lib/captcha/**",
+        "mcp/**",
+        "lib/human/typing.mjs"
+      ],
+      "test_owner": true
+    },
+    {
+      "id": "human-scroll",
+      "batch": 2,
+      "purpose": "wheel/smooth/inertia/backtrack/scroll-into-view/page-up-down/horizontal/overscroll",
+      "allowed": [
+        "lib/human/scroll.mjs",
+        "lib/tools/scroll.js",
+        "test/unit/human-scroll.test.mjs",
+        "docs/human/reports/human-scroll.md"
+      ],
+      "forbidden": [
+        "lib/tools.js",
+        "lib/captcha/**",
+        "mcp/**"
+      ],
+      "test_owner": true
+    },
+    {
+      "id": "human-keyboard",
+      "batch": 2,
+      "purpose": "typing v2, hotkeys, key down/up, copy/cut/paste, undo/redo, select-all, autocomplete accept",
+      "allowed": [
+        "lib/human/typing.mjs",
+        "lib/tools/keyboard.js",
+        "lib/keyboard.js",
+        "test/unit/human-keyboard.test.mjs",
+        "docs/human/reports/human-keyboard.md"
+      ],
+      "forbidden": [
+        "lib/tools.js",
+        "lib/captcha/**",
+        "mcp/**",
+        "lib/human/pointer.mjs"
+      ],
+      "test_owner": true
+    },
+    {
+      "id": "human-forms",
+      "batch": 2,
+      "purpose": "focus/blur/validate/toggle/date/slider/file/submit/reset on top of existing form helpers",
+      "allowed": [
+        "lib/forms.js",
+        "lib/tools/forms.js",
+        "test/unit/human-forms.test.mjs",
+        "docs/human/reports/human-forms.md"
+      ],
+      "forbidden": [
+        "lib/tools.js",
+        "lib/captcha/**",
+        "mcp/**"
+      ],
+      "test_owner": true
+    },
+    {
+      "id": "human-touch",
+      "batch": 2,
+      "purpose": "tap/double-tap/long-press/swipe/pinch/rotate/touch-drag/fling/overscroll",
+      "allowed": [
+        "lib/human/touch.mjs",
+        "lib/tools/pointer.js",
+        "test/unit/human-touch.test.mjs",
+        "docs/human/reports/human-touch.md"
+      ],
+      "forbidden": [
+        "lib/tools.js",
+        "lib/captcha/**",
+        "mcp/**"
+      ],
+      "test_owner": true,
+      "serial_after": "human-pointer"
+    },
+    {
+      "id": "human-mcp",
+      "batch": 3,
+      "purpose": "expose every human action through MCP with action-level risk annotations and one schema mirror",
+      "allowed": [
+        "mcp/src/index.js",
+        "lib/protocol.js",
+        "lib/capabilities.js",
+        "docs/MCP-HUMAN-TOOLS.md",
+        "test/unit/mcp-human-tools.test.mjs",
+        "docs/human/reports/human-mcp.md"
+      ],
+      "forbidden": [
+        "lib/tools.js",
+        "lib/human/**",
+        "lib/tools/**",
+        "lib/captcha/**",
+        "lib/ai/**",
+        "package.json",
+        "manifest.json",
+        "README.md",
+        "scripts/**"
+      ],
+      "test_owner": true,
+      "serial": true,
+      "limits": {
+        "maxFilesPerCommit": 3,
+        "maxLinesPerCommit": 300
+      }
+    },
+    {
+      "id": "human-eval",
+      "batch": 1,
+      "purpose": "strict multi-step live eval, evidence schema, failure-only diagnostics, skills and hooks",
+      "allowed": [
+        "test/live/human-interaction.mjs",
+        "scripts/human-eval.mjs",
+        "scripts/fail-lines.mjs",
+        "scripts/program-guard.mjs",
+        "scripts/setup-human-hooks.mjs",
+        "bench/human-eval.json",
+        "docs/human/EVAL.md",
+        "skills/human-interaction-e2e/SKILL.md",
+        "test/unit/fail-lines.test.mjs",
+        "test/unit/program-guard.test.mjs",
+        ".githooks/pre-commit",
+        "docs/human/reports/human-eval.md"
+      ],
+      "forbidden": [
+        "lib/**",
+        "mcp/**",
+        "package.json",
+        "manifest.json",
+        "README.md",
+        "lib/tools.js"
+      ],
+      "test_owner": true
+    },
+    {
+      "id": "human-eval-contract",
+      "batch": 1,
+      "purpose": "keep the live runner tool names and evidence transports aligned with protocol/capabilities; no runtime edits",
+      "allowed": [
+        "test/live/human-interaction.mjs",
+        "test/unit/human-eval-contract.test.mjs",
+        "docs/human/EVAL.md",
+        "scripts/human-eval.mjs"
+      ],
+      "forbidden": [
+        "lib/**",
+        "mcp/**",
+        "package.json",
+        "manifest.json",
+        "README.md",
+        "lib/captcha/**",
+        "lib/ai/**",
+        "scripts/program-guard.mjs",
+        "scripts/fail-lines.mjs"
+      ],
+      "test_owner": true,
+      "limits": {
+        "maxFilesPerCommit": 3,
+        "maxLinesPerCommit": 300
+      }
+    },
+    {
+      "id": "human-guard",
+      "batch": 1,
+      "purpose": "backend guard, eval validation, failure digest, skills and hooks; no runtime or MCP code",
+      "allowed": [
+        "program/lanes.json",
+        "scripts/program-guard.mjs",
+        "scripts/fail-lines.mjs",
+        "scripts/human-eval.mjs",
+        "scripts/setup-human-hooks.mjs",
+        ".githooks/**",
+        "skills/human-interaction-e2e/**",
+        "skills/human-site-audit/**",
+        "skills/human-diagnostic-triage/**",
+        "skills/extension-reload-check/**",
+        "skills/mcp-schema-check/**",
+        "docs/human/**",
+        "test/unit/program-guard.test.mjs",
+        "test/unit/fail-lines.test.mjs",
+        "test/live/human-interaction.mjs",
+        "bench/human-eval.json"
+      ],
+      "forbidden": [
+        "lib/**",
+        "mcp/**",
+        "docs/public-api.json",
+        "scripts/gate.mjs",
+        "scripts/package.mjs",
+        "agents/**"
+      ],
+      "test_owner": true,
+      "limits": {
+        "maxFilesPerCommit": 3,
+        "maxLinesPerCommit": 300
+      }
+    },
+    {
+      "id": "human-runtime",
+      "batch": 2,
+      "purpose": "complete pointer/scroll/keyboard/forms/touch/media/realism with trusted CDP input and measured pacing",
+      "allowed": [
+        "lib/human/**",
+        "lib/tools/pointer.js",
+        "lib/tools/scroll.js",
+        "lib/tools/keyboard.js",
+        "lib/tools/forms.js",
+        "lib/tools-actions.js",
+        "lib/dom.js",
+        "lib/perception.js",
+        "lib/keyboard.js",
+        "test/unit/human-*.test.mjs",
+        "docs/human/reports/human-runtime.md"
+      ],
+      "forbidden": [
+        "lib/tools.js",
+        "lib/captcha/**",
+        "lib/ai/**",
+        "mcp/**",
+        "package.json",
+        "manifest.json",
+        "README.md",
+        "scripts/**"
+      ],
+      "test_owner": true,
+      "limits": {
+        "maxFilesPerCommit": 3,
+        "maxLinesPerCommit": 300
+      }
+    },
+    {
+      "id": "human-live",
+      "batch": 4,
+      "purpose": "run the A-H groups and the 13-site matrix on real Chrome, record honest evidence, no code edits",
+      "allowed": [
+        "bench/human-eval.json",
+        "docs/human/reports/**",
+        "docs/human/AGENT-ERRORS.md"
+      ],
+      "forbidden": [
+        "lib/**",
+        "mcp/**",
+        "scripts/**",
+        "skills/**",
+        "test/**",
+        "program/**",
+        ".githooks/**",
+        "package.json",
+        "manifest.json",
+        "README.md"
+      ],
+      "test_owner": false,
+      "limits": {
+        "maxFilesPerCommit": 5,
+        "maxLinesPerCommit": 800
+      }
+    },
+    {
+      "id": "human-device",
+      "batch": 4,
+      "purpose": "WAVE-4 page/browser device surface: window, page gestures, pen, battery; OS-only actions explicit E_UNSUPPORTED",
+      "allowed": [
+        "lib/tools/device.js",
+        "test/unit/human-device.test.mjs",
+        "docs/human/reports/human-device.md"
+      ],
+      "forbidden": [
+        "lib/cdp.js",
+        "lib/tools.js",
+        "lib/captcha/**",
+        "mcp/**",
+        "package.json",
+        "manifest.json",
+        "README.md"
+      ],
+      "test_owner": true,
+      "limits": { "maxFilesPerCommit": 3, "maxLinesPerCommit": 300 }
+    },
+    {
+      "id": "human-stability",
+      "batch": 2,
+      "purpose": "bridge/extension preflight (human-doctor), eval preflight codes, warm-up proof; no runtime or MCP edits",
+      "allowed": [
+        "scripts/human-doctor.mjs",
+        "scripts/human-eval.mjs",
+        "test/unit/human-doctor.test.mjs",
+        "skills/human-bridge-doctor/**",
+        "docs/human/reports/human-stability.md",
+        "docs/human/AGENT-ERRORS.md"
+      ],
+      "forbidden": [
+        "lib/**",
+        "mcp/**",
+        "scripts/program-guard.mjs",
+        "scripts/fail-lines.mjs",
+        "scripts/human-matrix.mjs",
+        "scripts/human-signals.mjs",
+        "package.json",
+        "manifest.json",
+        "README.md"
+      ],
+      "test_owner": true,
+      "limits": { "maxFilesPerCommit": 3, "maxLinesPerCommit": 300 }
+    },
+    {
+      "id": "human-live-fix",
+      "batch": 2,
+      "purpose": "live A1/A2/F3 stability: doctor + eval preflight + live runner retries; worker alias of human-stability",
+      "allowed": [
+        "scripts/human-doctor.mjs",
+        "scripts/human-eval.mjs",
+        "test/live/human-interaction.mjs",
+        "test/unit/human-doctor.test.mjs",
+        "skills/human-bridge-doctor/**",
+        "docs/human/reports/human-live-fix.md",
+        "docs/human/AGENT-ERRORS.md"
+      ],
+      "forbidden": [
+        "lib/**",
+        "mcp/**",
+        "scripts/program-guard.mjs",
+        "scripts/fail-lines.mjs",
+        "scripts/human-matrix.mjs",
+        "scripts/human-signals.mjs",
+        "package.json",
+        "manifest.json",
+        "README.md"
+      ],
+      "test_owner": true,
+      "limits": { "maxFilesPerCommit": 3, "maxLinesPerCommit": 300 }
+    },
+    {
+      "id": "human-matrix",
+      "batch": 3,
+      "purpose": "13-site audit runner: PASS/FAIL/N/A/BLOCKED evidence, sanitized JSON + markdown, failure-only summary",
+      "allowed": [
+        "scripts/human-matrix.mjs",
+        "test/unit/human-matrix.test.mjs",
+        "bench/human-matrix.json",
+        "docs/human/LIVE-MATRIX.md",
+        "docs/human/reports/human-matrix.md",
+        "skills/human-site-matrix/**"
+      ],
+      "forbidden": [
+        "lib/**",
+        "mcp/**",
+        "scripts/program-guard.mjs",
+        "scripts/human-eval.mjs",
+        "scripts/fail-lines.mjs",
+        "scripts/human-signals.mjs",
+        "package.json",
+        "manifest.json",
+        "README.md"
+      ],
+      "test_owner": true,
+      "limits": { "maxFilesPerCommit": 3, "maxLinesPerCommit": 300 }
+    },
+    {
+      "id": "human-signals",
+      "batch": 3,
+      "purpose": "redacted event/fingerprint signal audit; webdriver/CDP surface; non-fixable scorecard; no page patching",
+      "allowed": [
+        "scripts/human-signals.mjs",
+        "test/unit/human-signals.test.mjs",
+        "test/live/signals.mjs",
+        "docs/human/SIGNALS.md",
+        "docs/human/reports/human-signals.md",
+        "skills/human-signal-audit/**"
+      ],
+      "forbidden": [
+        "lib/**",
+        "mcp/**",
+        "scripts/program-guard.mjs",
+        "scripts/human-eval.mjs",
+        "scripts/human-matrix.mjs",
+        "package.json",
+        "manifest.json",
+        "README.md"
+      ],
+      "test_owner": true,
+      "limits": { "maxFilesPerCommit": 3, "maxLinesPerCommit": 300 }
+    },
+    {
+      "id": "wave4-research",
+      "batch": 4,
+      "purpose": "read-only wave-4 research and written plan; never writes code",
+      "allowed": [
+        "docs/human/RESEARCH*.md",
+        "docs/human/SOURCES.md",
+        "docs/human/reports/wave4-research.md"
+      ],
+      "forbidden": [
+        "lib/**",
+        "mcp/**",
+        "scripts/**",
+        "test/**",
+        "agents/**",
+        ".githooks/**",
+        "skills/**",
+        "program/**",
+        "package.json",
+        "manifest.json",
+        "README.md"
+      ],
+      "test_owner": false,
+      "limits": { "maxFilesPerCommit": 3, "maxLinesPerCommit": 300 }
+    },
+    {
+      "id": "wave4-tooling",
+      "batch": 4,
+      "purpose": "backend enforcement for wave-4: lanes, diag, doctor, eval, hooks, agent cards; commits on integration/wave-4 must still pass --lane wave4-tooling, the branch name alone is not consent",
+      "allowed": [
+        "scripts/wave4-*.mjs",
+        "scripts/diag.mjs",
+        "scripts/fail-lines.mjs",
+        "scripts/gen-agents.mjs",
+        "test/unit/wave4-*.test.mjs",
+        "test/unit/diag.test.mjs",
+        "test/unit/phase-k-responsive-mcp.test.mjs",
+        ".githooks/**",
+        "program/lanes.json",
+        "agents/wave4/**",
+        ".opencode/agents/wave4-*.md",
+        "skills/wave4-orchestration/**"
+      ],
+      "forbidden": [
+        "lib/**",
+        "mcp/**",
+        "lib/captcha/**",
+        "package.json",
+        "manifest.json",
+        "README.md",
+        "scripts/gate.mjs",
+        "docs/public-api.json",
+        "agents/registry.json"
+      ],
+      "test_owner": true,
+      "limits": { "maxFilesPerCommit": 3, "maxLinesPerCommit": 300 }
+    },
+    {
+      "id": "wave4-device",
+      "batch": 4,
+      "purpose": "page/browser device phases with page-observed evidence; OS surfaces stay E_UNSUPPORTED",
+      "allowed": [
+        "lib/tools/device.js",
+        "lib/tools-actions.js",
+        "lib/device-registry.mjs",
+        "lib/human/*.mjs",
+        "test/unit/human-device.test.mjs",
+        "docs/human/reports/wave4-device.md"
+      ],
+      "forbidden": [
+        "lib/tools.js",
+        "mcp/**",
+        "lib/captcha/**",
+        "package.json",
+        "manifest.json",
+        "README.md",
+        "scripts/**",
+        ".githooks/**"
+      ],
+      "test_owner": true,
+      "limits": { "maxFilesPerCommit": 3, "maxLinesPerCommit": 300 }
+    },
+    {
+      "id": "wave4-mcp",
+      "batch": 4,
+      "purpose": "keep MCP schema, protocol and capabilities 1:1 with the runtime device surface",
+      "allowed": [
+        "mcp/src/index.js",
+        "lib/protocol.js",
+        "lib/capabilities.js",
+        "test/unit/mcp-human-tools.test.mjs",
+        "docs/MCP-*.md"
+      ],
+      "forbidden": [
+        "lib/tools/**",
+        "lib/captcha/**",
+        "package.json",
+        "manifest.json",
+        "README.md",
+        "scripts/**",
+        ".githooks/**"
+      ],
+      "test_owner": true,
+      "limits": { "maxFilesPerCommit": 3, "maxLinesPerCommit": 300 }
+    },
+    {
+      "id": "wave4-verify",
+      "batch": 4,
+      "purpose": "independent verifier: re-run checks, drive a real Chrome tab, write evidence only",
+      "allowed": [
+        "docs/human/reports/wave4-browser-verify.md",
+        "docs/human/WAVE-4-EVAL.json"
+      ],
+      "forbidden": [
+        "lib/**",
+        "mcp/**",
+        "scripts/**",
+        "test/**",
+        "program/**",
+        ".githooks/**",
+        "agents/**",
+        "skills/**",
+        "package.json",
+        "manifest.json",
+        "README.md"
+      ],
+      "test_owner": false,
+      "limits": { "maxFilesPerCommit": 3, "maxLinesPerCommit": 300 }
+    },
+    {
+      "id": "wave4-captcha-solver",
+      "batch": 4,
+      "purpose": "host-side local-first VLM tile solver; no lib/captcha edits, no keys in repo, fail closed on low confidence",
+      "allowed": [
+        "scripts/captcha-vlm.mjs",
+        "test/unit/captcha-vlm.test.mjs",
+        "docs/human/reports/wave4-captcha-solver.md"
+      ],
+      "forbidden": [
+        "lib/**",
+        "mcp/**",
+        "lib/captcha/**",
+        "scripts/gate.mjs",
+        "package.json",
+        "manifest.json",
+        "README.md",
+        "agents/registry.json",
+        ".githooks/**"
+      ],
+      "test_owner": true,
+      "limits": { "maxFilesPerCommit": 3, "maxLinesPerCommit": 300 }
+    },
+    {
+      "id": "integrator",
+      "batch": 9,
+      "purpose": "merge, full gate, package, version, public API snapshot; requires AGENT_LANE=integrator",
+      "allowed": [
+        "**"
+      ],
+      "forbidden": [
+        "lib/captcha/solve/**",
+        "lib/captcha/probe/**",
+        "lib/captcha/answer/**",
+        "lib/ai/**",
+        "../**"
+      ],
+      "test_owner": true
+    },
+    {
+      "id": "background-control",
+      "batch": 10,
+      "purpose": "authorization and effect-safety fixes for the background-control candidate",
+      "allowed": [
+        "lib/ai-catalog.mjs",
+        "lib/ai/agi.mjs",
+        "lib/ai/authorization.mjs",
+        "lib/ai/automation-skills.mjs",
+        "lib/ai/browser-actions.mjs",
+        "lib/ai/chat-history.mjs",
+        "lib/ai/chat-state.mjs",
+        "lib/ai/chat-turn.mjs",
+        "lib/ai/console-command-gate.mjs",
+        "lib/ai/dom-actions.mjs",
+        "lib/ai/emulate.mjs",
+        "lib/ai/office.mjs",
+        "lib/ai/ui-showcase.mjs",
+        "lib/ai/ui-sidepanel.mjs",
+        "test/unit/ai-authorization.test.mjs",
+        "test/unit/ai-browser-postconditions.test.mjs",
+        "test/unit/ai-chat-cancel-status.test.mjs",
+        "test/unit/ai-console-command-gate.test.mjs",
+        "test/unit/ai-dom-redaction.test.mjs",
+        "test/unit/ai-effect-stop.test.mjs",
+        "test/unit/ai-emulate-authorization.test.mjs",
+        "test/unit/ai-office-postconditions.test.mjs",
+        "test/unit/ai-prompt-chain-preflight.test.mjs",
+        "test/unit/phase-o-ai-chat-studio.test.mjs",
+        "test/unit/chat-tab-group-fence.test.mjs",
+        "test/unit/background-control-lane.test.mjs"
+      ],
+      "forbidden": [
+        "lib/captcha/**",
+        "mcp/**",
+        "manifest.json",
+        "package.json",
+        "dist/**",
+        "secrets/**",
+        "**/secrets/**"
+      ],
+      "test_owner": true,
+      "limits": { "maxFilesPerCommit": 30, "maxLinesPerCommit": 10000 }
+    },
+    {
+      "id": "human-cdp",
+      "batch": 2,
+      "purpose": "lazy CDP domains (Page/DOM only by default), opt-in focus/lifecycle, stealth off unless explicitly requested, redacted CDP surface diagnostics",
+      "allowed": [
+        "lib/cdp.js",
+        "lib/stealth-v2.mjs",
+        "lib/tools-extras.js",
+        "test/unit/cdp-surface.test.mjs",
+        "test/unit/cdp.test.mjs",
+        "docs/human/SIGNALS.md",
+        "program/lanes.json"
+      ],
+      "forbidden": [
+        "lib/human/**",
+        "lib/tools/pointer.js",
+        "lib/tools/scroll.js",
+        "lib/tools/keyboard.js",
+        "lib/tools/forms.js",
+        "lib/tools-actions.js",
+        "lib/tools.js",
+        "mcp/**",
+        "package.json",
+        "manifest.json",
+        "README.md",
+        "lib/captcha/**",
+        "lib/ai/**"
+      ],
+      "test_owner": true,
+      "limits": {
+        "maxFilesPerCommit": 3,
+        "maxLinesPerCommit": 300
+      }
+    },
+    {
+      "id": "focus-guard",
+      "batch": 1,
+      "purpose": "preventFocusSteal backend policy: audit every implicit tab/window focus call, require explicit opt-in, add regression tests, a static guard tool, a pre-commit hook, a repeatable skill and a multi-step live eval",
+      "allowed": [
+        "docs/human/focus/ORCHESTRATION.md",
+        "docs/human/reports/focus-research.md",
+        "docs/human/reports/focus-audit.md",
+        "docs/human/reports/focus-plan.md",
+        "docs/human/reports/focus-agent-errors.md",
+        "docs/human/reports/focus-verify.md",
+        "lib/config.js",
+        "lib/tools.js",
+        "lib/tools/navigation.js",
+        "lib/tools/tabs.js",
+        "lib/tools-actions.js",
+        "lib/tools/device.js",
+        "lib/captcha/challenge.mjs",
+        "background.js",
+        "popup.js",
+        "scripts/focus-guard.mjs",
+        "test/unit/focus-guard.test.mjs",
+        "test/live/focus-guard.mjs",
+        "bench/focus-eval.json",
+        "skills/focus-steal-audit/SKILL.md",
+        ".githooks/pre-commit"
+      ],
+      "forbidden": [
+        "package.json",
+        "manifest.json",
+        "README.md",
+        "docs/public-api.json",
+        "docs/PERF-BUDGET.md",
+        "scripts/gate.mjs",
+        "scripts/program-guard.mjs",
+        "program/lanes.json",
+        "agents/**",
+        "mcp/**",
+        "lib/human/**",
+        "lib/captcha/solve/**",
+        "lib/captcha/probe/**",
+        "lib/captcha/answer/**",
+        "bench/gemini-*.json",
+        "bench/captcha-*.json",
+        ".env",
+        ".env.*"
+      ],
+      "test_owner": true,
+      "limits": {
+        "maxFilesPerCommit": 20,
+        "maxLinesPerCommit": 4000
+      }
+    },
+    {
+      "id": "2fa-guard",
+      "batch": 2,
+      "purpose": "2FA/MFA/TOTP/WebAuthn hardening: trusted CDP key dispatch, async method switch polling, safe boundary rollover, Shadow DOM OTP discovery, mfa_push number challenge & wait_for mfaResolved handoff, WebAuthn credential seeding, and 5-step live browser eval without focus steal",
+      "allowed": [
+        "docs/human/2fa/PLAN.md",
+        "docs/human/2fa/REPORT.md",
+        "lib/auth.js",
+        "lib/os-matrix/audits.mjs",
+        "lib/tools.js",
+        "lib/tools/navigation.js",
+        "test/unit/auth.test.mjs",
+        "test/live/2fa-eval.mjs",
+        "bench/2fa-eval.json"
+      ],
+      "forbidden": [
+        "package.json",
+        "manifest.json",
+        "README.md",
+        "docs/public-api.json",
+        "docs/PERF-BUDGET.md",
+        "scripts/gate.mjs",
+        "scripts/program-guard.mjs",
+        "program/lanes.json",
+        "agents/**",
+        "mcp/**",
+        "lib/captcha/**",
+        ".env",
+        ".env.*"
+      ],
+      "test_owner": true
+    }
+  ],
+  "commands": {
+    "global_deny": [
+      "^\\s*npm\\s+(test|run\\s+gate)\\b",
+      "\\bgit\\s+push\\b[^|;&]*(\\bmain\\b|--force|--force-with-lease|-f\\b|\\+refs/)",
+      "\\bgit\\s+reset\\s+--hard\\b",
+      "\\bgit\\s+clean\\s+-[a-z]*f",
+      "\\bgit\\s+(merge|rebase)\\b",
+      "\\bgit\\s+checkout\\s+(\\.|--\\s)",
+      "\\bgit\\s+branch\\s+-D\\b",
+      "\\bnpm\\s+(publish|version|unpublish)\\b",
+      "\\bnpx\\s+",
+      "--no-verify\\b",
+      "\\b(?:export|set|\\$env:)\\s*\\w*(?:KEY|TOKEN|SECRET|PASSWORD)\\w*\\s*=",
+      "\\b(?:cat|type|Get-Content)\\s+[^|;&]*(\\.env|credentials|id_rsa)",
+      "opencode-chrome-extension",
+      "\\bwt[\\\\/]occ[\\\\/](?!human-v2|wave3-guard)",
+      "\\bgit\\s+worktree\\s+(add|remove|prune)\\b",
+      "\\brm\\s+-rf?\\s+/",
+      "\\bgit\\s+(switch|checkout)\\s+main\\b",
+      "\\bgh\\s+pr\\s+merge\\b",
+      "\\bgit\\s+push\\b[^|;&]*\\bmain\\b",
+      "\\brm\\s+(-[a-z]*\\s+)*lib/captcha",
+      "\\b(?:mv|cp)\\s+[^|;&]*lib/captcha",
+      "\\b(?:rm|mv|cp)\\s+[^|;&]*lib[\\\\/]captcha",
+      "D:\\\\Tools"
+    ],
+    "default_allow": [
+      "^node\\s+-v$",
+      "^node\\s+--check\\s+.*$",
+      "^npm\\s+(?:--prefix\\s+\\S+\\s+)?(?:install|ci|i)\\b(?!.*\\s(?:-g|--global)\\b)"
+    ],
+    "lane_deny": {
+      "human-research": [
+        "\\bnode\\s+--test\\b",
+        "\\bnode\\s+scripts/human-eval\\.mjs\\b"
+      ],
+      "human-eval": [
+        "\\bnode\\s+scripts/human-eval\\.mjs\\s+--live\\b"
+      ],
+      "human-pointer": [
+        "\\bnode\\s+scripts/human-eval\\.mjs\\b"
+      ],
+      "human-scroll": [
+        "\\bnode\\s+scripts/human-eval\\.mjs\\b"
+      ],
+      "human-keyboard": [
+        "\\bnode\\s+scripts/human-eval\\.mjs\\b"
+      ],
+      "human-forms": [
+        "\\bnode\\s+scripts/human-eval\\.mjs\\b"
+      ],
+      "human-touch": [
+        "\\bnode\\s+scripts/human-eval\\.mjs\\b"
+      ],
+      "human-guard": [
+        "\\bnode\\s+scripts/human-eval\\.mjs\\s+(?:--target|--results|--log)\\b",
+        "\\bnode\\s+test/live/human-interaction\\.mjs\\b",
+        "\\bnode\\s+scripts/(?:gate|package|release)\\b"
+      ],
+      "human-runtime": [
+        "\\bnode\\s+scripts/human-eval\\.mjs\\b",
+        "\\bnode\\s+scripts/(?:program-guard|fail-lines)\\.mjs\\s+--staged\\b"
+      ],
+      "human-mcp": [
+        "\\bnode\\s+scripts/human-eval\\.mjs\\b",
+        "\\bnode\\s+--test\\s+test/unit/human-[\\w.-]+\\.test\\.mjs$"
+      ],
+      "human-live": [
+        "\\bnode\\s+--test\\b",
+        "\\bnode\\s+scripts/(?:gate|package|release)\\b"
+      ],
+      "human-eval-contract": [
+        "\\bnode\\s+test/live/human-interaction\\.mjs\\b",
+        "\\bnode\\s+scripts/human-eval\\.mjs\\s+--target\\b",
+        "\\bnode\\s+scripts/(?:gate|package|release)\\b"
+      ],
+      "human-stability": [
+        "\\bnode\\s+scripts/(?:human-matrix|human-signals)\\.mjs\\b",
+        "\\bnode\\s+--test\\s+test/unit/human-(?:matrix|signals)[\\w.-]*\\.test\\.mjs$"
+      ],
+      "human-live-fix": [
+        "\\bnode\\s+scripts/(?:human-matrix|human-signals)\\.mjs\\b",
+        "\\bnode\\s+--test\\s+test/unit/human-(?:matrix|signals)[\\w.-]*\\.test\\.mjs$"
+      ],
+      "human-matrix": [
+        "\\bnode\\s+scripts/(?:human-eval|human-signals)\\.mjs\\b",
+        "\\bnode\\s+test/live/human-interaction\\.mjs\\b"
+      ],
+      "human-signals": [
+        "\\bnode\\s+scripts/(?:human-eval|human-matrix)\\.mjs\\b"
+      ],
+      "wave4-research": [
+        "\\bnode\\s+--test\\b",
+        "wave4-eval\\.mjs\\s+--out"
+      ],
+      "wave4-tooling": [
+        "\\bnode\\s+--test\\s+[\"']?test/\\*\\*",
+        "\\bnode\\s+--test\\s+test/unit/(?:human-device|mcp-human-tools)\\.test\\.mjs",
+        "\\bnode\\s+scripts/gate\\.mjs\\b"
+      ],
+      "wave4-device": [
+        "\\bnode\\s+--test\\s+[\"']?test/\\*\\*",
+        "\\bnode\\s+--test\\s+test/unit/(?:diag|wave4-|phase-k-responsive-mcp)",
+        "\\bnode\\s+scripts/(?:gate|package|release)\\.mjs\\b"
+      ],
+      "wave4-mcp": [
+        "\\bnode\\s+--test\\s+[\"']?test/\\*\\*",
+        "\\bnode\\s+--test\\s+test/unit/(?:diag|wave4-|phase-k-responsive-mcp)",
+        "\\bnode\\s+scripts/(?:gate|package|release)\\.mjs\\b"
+      ],
+      "wave4-verify": [
+        "\\bnode\\s+--test\\b",
+        "\\bnode\\s+scripts/(?:gate|package|release)\\.mjs\\b"
+      ]
+    },
+    "lane_allow": {
+      "human-research": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^git\\s+(status|diff|log|show)\\b",
+        "^(dir|ls|rg|findstr|Get-ChildItem|Select-String)\\b"
+      ],
+      "human-slices": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/human-[\\w.-]+\\.test\\.mjs$",
+        "^node\\s+scripts/(program-guard|check-lanes|audit-modules)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-pointer": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/human-[\\w.-]+\\.test\\.mjs$",
+        "^node\\s+scripts/(program-guard|audit-modules)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-scroll": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/human-[\\w.-]+\\.test\\.mjs$",
+        "^node\\s+scripts/(program-guard|audit-modules)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-keyboard": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/human-[\\w.-]+\\.test\\.mjs$",
+        "^node\\s+scripts/(program-guard|audit-modules)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-forms": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/human-[\\w.-]+\\.test\\.mjs$",
+        "^node\\s+scripts/(program-guard|audit-modules)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-touch": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/human-[\\w.-]+\\.test\\.mjs$",
+        "^node\\s+scripts/(program-guard|audit-modules)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-mcp": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/(?:mcp-|capabilities|human-core)[\\w.-]+\\.test\\.mjs$",
+        "^node\\s+scripts/program-guard\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-eval": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/(fail-lines|program-guard)\\.test\\.mjs$",
+        "^node\\s+scripts/(human-eval|fail-lines|program-guard|setup-human-hooks)\\.mjs\\b",
+        "^node\\s+test/live/human-interaction\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-guard": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/(?:program-guard|fail-lines)\\.test\\.mjs(?:\\s+test/unit/(?:program-guard|fail-lines)\\.test\\.mjs)?$",
+        "^node\\s+scripts/(?:program-guard|fail-lines|human-eval|setup-human-hooks)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-runtime": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/(?:human-|fail-lines)[\\w.-]+\\.test\\.mjs$",
+        "^node\\s+scripts/program-guard\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-live": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+scripts/(?:human-eval|fail-lines)\\.mjs\\b",
+        "^node\\s+test/live/human-interaction\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit)\\b"
+      ],
+      "human-eval-contract": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/human-eval-contract\\.test\\.mjs$",
+        "^node\\s+scripts/(?:human-eval|program-guard)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-stability": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/human-doctor\\.test\\.mjs$",
+        "^node\\s+scripts/(?:human-doctor|human-eval|program-guard|fail-lines)\\.mjs\\b",
+        "^node\\s+test/live/human-interaction\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-live-fix": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/human-doctor\\.test\\.mjs$",
+        "^node\\s+scripts/(?:human-doctor|human-eval|program-guard|fail-lines)\\.mjs\\b",
+        "^node\\s+test/live/human-interaction\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-matrix": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/human-matrix\\.test\\.mjs$",
+        "^node\\s+scripts/(?:human-matrix|program-guard|fail-lines)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-signals": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/human-signals\\.test\\.mjs$",
+        "^node\\s+scripts/(?:human-signals|program-guard|fail-lines)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "human-device": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/human-device\\.test\\.mjs$",
+        "^node\\s+scripts/(?:program-guard|fail-lines)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "background-control": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/(?:ai-[\\w.-]+|phase-o-ai-chat-studio|background-control-lane|chat-tab-group-fence)\\.test\\.mjs(?:\\s+test/unit/(?:ai-[\\w.-]+|phase-o-ai-chat-studio|background-control-lane|chat-tab-group-fence)\\.test\\.mjs)*$",
+        "^node\\s+scripts/program-guard\\.mjs(?:\\s+--self-test|\\s+--staged)?$",
+        "^git\\s+(status|diff|log|add|commit|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "integrator": [
+        "^.*$"
+      ],
+      "human-cdp": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/(?:cdp|cdp-surface)[\\w.-]*\\.test\\.mjs$",
+        "^node\\s+scripts/program-guard\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "wave4-research": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+scripts/(?:wave4-doctor|wave4-eval|diag|program-guard|fail-lines)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch\\s+-c|fetch|pull\\s+--ff-only)\\b",
+        "^(?:ls|dir|rg|findstr|Get-ChildItem|Select-String)\\b"
+      ],
+      "wave4-tooling": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+[\"']?test/unit/(?:diag|wave4-eval|wave4-doctor|wave4-chrome|phase-k-responsive-mcp)\\.test\\.mjs[\"']?(?:\\s+[\"']?test/unit/(?:diag|wave4-eval|wave4-doctor|wave4-chrome|phase-k-responsive-mcp)\\.test\\.mjs[\"']?)*$",
+        "^node\\s+scripts/(?:wave4-doctor|wave4-eval|wave4-chrome|diag|program-guard|fail-lines)\\.mjs\\b",
+        "^node\\s+scripts/gen-agents\\.mjs$",
+        "^git\\s+(status|diff|log|add|commit|switch\\s+-c|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "wave4-device": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+[\"']?test/unit/human-device\\.test\\.mjs[\"']?$",
+        "^node\\s+scripts/(?:wave4-doctor|wave4-eval|diag|program-guard|fail-lines)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch\\s+-c|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "wave4-mcp": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+[\"']?test/unit/mcp-human-tools\\.test\\.mjs[\"']?$",
+        "^node\\s+scripts/(?:wave4-doctor|wave4-eval|diag|program-guard|fail-lines)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch\\s+-c|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "wave4-captcha-solver": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+[\"']?test/unit/captcha-vlm\\.test\\.mjs[\"']?$",
+        "^node\\s+scripts/(?:captcha-vlm|wave4-doctor|wave4-eval|diag|program-guard|fail-lines)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch\\s+-c|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "wave4-verify": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+scripts/(?:wave4-doctor|wave4-eval|diag|program-guard|fail-lines)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch\\s+-c|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "focus-guard": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/focus-guard\\.test\\.mjs$",
+        "^node\\s+scripts/focus-guard\\.mjs\\b",
+        "^node\\s+test/live/focus-guard\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b)\\b",
+        "^(Get-ChildItem|Select-String|rg|findstr)\\b"
+      ],
+      "2fa-guard": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/auth\\.test\\.mjs$",
+        "^node\\s+scripts/(program-guard|audit-modules|check-public-api)\\.mjs\\b",
+        "^node\\s+test/live/2fa-eval\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b)\\b",
+        "^(Get-ChildItem|Select-String|rg|findstr)\\b"
+      ]
+    }
+  },
+  "limits_by_lane": {
+    "integrator": {
+      "maxFilesPerCommit": 60,
+      "maxLinesPerCommit": 20000
+    }
+  }
+}

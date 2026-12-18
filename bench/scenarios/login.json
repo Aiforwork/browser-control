@@ -1,0 +1,22 @@
+{
+  "name": "login-form",
+  "url": "{{base}}/login",
+  "steps": [
+    {
+      "tool": "set_value",
+      "args": { "selector": "#email", "value": "agent@test.dev" }
+    },
+    {
+      "tool": "set_value",
+      "args": { "selector": "#password", "value": "secret" }
+    },
+    {
+      "tool": "click",
+      "args": { "selector": "#login", "waitActionable": true, "actionabilityPolicy": "fast" }
+    },
+    {
+      "tool": "assert",
+      "args": { "selector": "#status", "assertState": "text", "text": "welcome" }
+    }
+  ]
+}

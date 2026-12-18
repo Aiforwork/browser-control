@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 1,
+  "runId": "2026-10-31T12-56-59-533Z",
+  "startedAt": "2026-10-31T12:56:59.533Z",
+  "finishedAt": "2026-10-31T12:57:21.853Z",
+  "ok": true,
+  "target": "human",
+  "requiredGroups": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "groups": {
+    "A": "pass",
+    "B": "pass",
+    "C": "pass",
+    "D": "pass",
+    "E": "pass",
+    "F": "pass",
+    "G": "pass",
+    "H": "pass"
+  },
+  "totals": {
+    "groups": 8,
+    "steps": 44,
+    "pass": 44,
+    "fail": 0,
+    "skip": 0
+  },
+  "mcp": {
+    "toolCount": 96,
+    "checkedActions": [
+      "activate_window",
+      "blur",
+      "capabilities",
+      "click",
+      "copy",
+      "date",
+      "downloads",
+      "drag",
+      "drag_and_drop",
+      "emulate",
+      "evaluate",
+      "focus",
+      "hotkey",
+      "hover",
+      "key_down",
+      "key_up",
+      "mouse_move",
+      "mouse_out",
+      "navigate",
+      "navigate_back",
+      "navigate_forward",
+      "navigate_reload",
+      "page_scroll",
+      "paste",
+      "pdf",
+      "press_key",
+      "radio",
+      "redo",
+      "screenshot",
+      "scroll",
+      "scroll_into_view",
+      "select_text",
+      "slider",
+      "snap_window",
+      "tabs_activate",
+      "tabs_close",
+      "tabs_list",
+      "tabs_open",
+      "toggle",
+      "type",
+      "undo",
+      "upload_file"
+    ]
+  },
+  "browser": {
+    "id": "oc50d665386416",
+    "version": "v2.41.0"
+  },
+  "errors": [],
+  "source": {
+    "runner": "test/live/human-interaction.mjs",
+    "command": "node test/live/human-interaction.mjs --target human",
+    "log": "bench/human-eval.log"
+  },
+  "steps": [
+    {
+      "target": "human",
+      "group": "setup",
+      "step": "open-fixture",
+      "action": "tabs_open",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:56:59.574Z",
+      "durationMs": 84,
+      "attempt": 1,
+      "evidence": {
+        "signal": "fixture-loaded",
+        "observed": "human-eval",
+        "tabId": 1846637002,
+        "url": "http://127.0.0.1:56537/",
+        "visibility": "visible"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "A",
+      "step": "A1-hover-tooltip",
+      "action": "hover",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:56:59.659Z",
+      "durationMs": 743,
+      "attempt": 1,
+      "evidence": {
+        "signal": "tooltip-visible",
+        "observed": true,
+        "dwellMs": 278,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "A",
+      "step": "A2-click-variants",
+      "action": "click",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:00.402Z",
+      "durationMs": 1786,
+      "attempt": 1,
+      "evidence": {
+        "signal": "dblclick+context-menu",
+        "observed": "dbl-ok",
+        "menu": "menu-open",
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "A",
+      "step": "A3-middle-click-tab",
+      "action": "click",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:02.188Z",
+      "durationMs": 280,
+      "attempt": 1,
+      "evidence": {
+        "signal": "new-tab-opened",
+        "observed": 1846637003,
+        "url": "http://127.0.0.1:56537/mid-target",
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "A",
+      "step": "A4-drag-and-drop",
+      "action": "drag",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:02.468Z",
+      "durationMs": 728,
+      "attempt": 1,
+      "evidence": {
+        "signal": "items-moved",
+        "observed": "moved",
+        "zone2": "moved",
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "A",
+      "step": "A5-select-and-out",
+      "action": "select_text",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:03.196Z",
+      "durationMs": 1140,
+      "attempt": 1,
+      "evidence": {
+        "signal": "selection+mouse-out",
+        "observed": 42,
+        "tooltipHidden": true,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "A",
+      "step": "A6-blur-validation",
+      "action": "blur",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:04.336Z",
+      "durationMs": 213,
+      "attempt": 1,
+      "evidence": {
+        "signal": "validation-fired",
+        "observed": "invalid-email",
+        "via": "dom",
+        "fallbackReason": "DOM action/observation path"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "B",
+      "step": "B1-wheel-5-steps",
+      "action": "scroll",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:04.549Z",
+      "durationMs": 707,
+      "attempt": 1,
+      "evidence": {
+        "signal": "scroll-y-changed",
+        "observed": 402,
+        "steps": 5,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "B",
+      "step": "B2-dwell-backtrack",
+      "action": "scroll",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:05.256Z",
+      "durationMs": 1102,
+      "attempt": 1,
+      "evidence": {
+        "signal": "dwell+backtrack",
+        "observed": 550,
+        "pauseMs": 250,
+        "from": 680,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "B",
+      "step": "B3-scroll-into-view",
+      "action": "scroll_into_view",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:06.358Z",
+      "durationMs": 15,
+      "attempt": 1,
+      "evidence": {
+        "signal": "element-in-viewport",
+        "observed": 300.3125,
+        "bottom": 340.703125,
+        "viewport": 657,
+        "via": "dom",
+        "fallbackReason": "DOM action/observation path"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "B",
+      "step": "B4-page-down-up",
+      "action": "page_scroll",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:06.373Z",
+      "durationMs": 216,
+      "attempt": 1,
+      "evidence": {
+        "signal": "page-up-down",
+        "observed": 762,
+        "down": 1205,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "B",
+      "step": "B5-horizontal-overscroll",
+      "action": "scroll",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:06.589Z",
+      "durationMs": 292,
+      "attempt": 1,
+      "evidence": {
+        "signal": "horizontal+clamped",
+        "observed": 252,
+        "bottom": 1993,
+        "max": 1978,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "C",
+      "step": "C1-type-typos",
+      "action": "type",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:06.881Z",
+      "durationMs": 252,
+      "attempt": 1,
+      "evidence": {
+        "signal": "typed-text-exact",
+        "observed": "hello world",
+        "typos": null,
+        "via": "cdp",
+        "viaDetail": "human_keys"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "C",
+      "step": "C2-copy-paste",
+      "action": "hotkey",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:07.133Z",
+      "durationMs": 110,
+      "attempt": 1,
+      "evidence": {
+        "signal": "clipboard-matches",
+        "observed": "hello world",
+        "via": "cdp",
+        "viaDetail": "clipboard"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "C",
+      "step": "C3-undo-redo",
+      "action": "undo",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:07.243Z",
+      "durationMs": 1206,
+      "attempt": 1,
+      "evidence": {
+        "signal": "undo-redo-restored",
+        "observed": "X",
+        "undone": "hello world",
+        "via": "cdp",
+        "viaDetail": "chord"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "C",
+      "step": "C4-tab-enter",
+      "action": "press_key",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:08.449Z",
+      "durationMs": 96,
+      "attempt": 1,
+      "evidence": {
+        "signal": "tab-then-enter",
+        "observed": "entered",
+        "active": "tabnext",
+        "via": "dom",
+        "fallbackReason": "DOM action/observation path"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "C",
+      "step": "C5-autocomplete-key-up",
+      "action": "press_key",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:08.545Z",
+      "durationMs": 389,
+      "attempt": 1,
+      "evidence": {
+        "signal": "suggestion+key-down-up",
+        "observed": "apple",
+        "keys": 2,
+        "via": "cdp",
+        "viaDetail": "key_up"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "D",
+      "step": "D1-focus-fill",
+      "action": "focus",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:08.934Z",
+      "durationMs": 279,
+      "attempt": 1,
+      "evidence": {
+        "signal": "focused+filled",
+        "observed": "Ada",
+        "active": "name",
+        "via": "cdp",
+        "viaDetail": "human_keys"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "D",
+      "step": "D2-blur-validate",
+      "action": "blur",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:09.213Z",
+      "durationMs": 255,
+      "attempt": 1,
+      "evidence": {
+        "signal": "blur-validation",
+        "observed": "invalid-email",
+        "via": "dom",
+        "fallbackReason": "DOM action/observation path"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "D",
+      "step": "D3-toggle-radio",
+      "action": "toggle",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:09.468Z",
+      "durationMs": 18,
+      "attempt": 1,
+      "evidence": {
+        "signal": "toggle+radio",
+        "observed": true,
+        "r2": true,
+        "via": "dom",
+        "fallbackReason": "DOM action/observation path"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "D",
+      "step": "D4-date-slider",
+      "action": "date",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:09.486Z",
+      "durationMs": 1100,
+      "attempt": 1,
+      "evidence": {
+        "signal": "date+slider",
+        "observed": "2026-10-30",
+        "range": "75",
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "D",
+      "step": "D5-file-upload",
+      "action": "upload_file",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:10.586Z",
+      "durationMs": 17,
+      "attempt": 1,
+      "evidence": {
+        "signal": "file-listed",
+        "observed": 1,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "D",
+      "step": "D6-submit-reset",
+      "action": "click",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:10.603Z",
+      "durationMs": 1286,
+      "attempt": 1,
+      "evidence": {
+        "signal": "submit+reset",
+        "observed": "Ada",
+        "range": "75",
+        "after": "reset",
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "E",
+      "step": "E1-navigate-back-forward",
+      "action": "navigate",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:11.890Z",
+      "durationMs": 597,
+      "attempt": 1,
+      "evidence": {
+        "signal": "history-correct",
+        "observed": "/e2",
+        "back": "/",
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "E",
+      "step": "E2-reload",
+      "action": "navigate_reload",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:12.487Z",
+      "durationMs": 168,
+      "attempt": 1,
+      "evidence": {
+        "signal": "reload-count-incremented",
+        "observed": 5,
+        "before": 4,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "E",
+      "step": "E3-tab-lifecycle",
+      "action": "tabs_open",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:12.655Z",
+      "durationMs": 127,
+      "attempt": 1,
+      "evidence": {
+        "signal": "tab-opened-switched-closed",
+        "observed": 1846637005,
+        "path": "/e3",
+        "count": 2,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "E",
+      "step": "E4-download",
+      "action": "downloads",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:12.782Z",
+      "durationMs": 298,
+      "attempt": 1,
+      "evidence": {
+        "signal": "download-complete",
+        "observed": "complete",
+        "bytes": 10,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "E",
+      "step": "E5-print-pdf",
+      "action": "pdf",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:13.080Z",
+      "durationMs": 62,
+      "attempt": 1,
+      "evidence": {
+        "signal": "print-pdf",
+        "observed": "%PDF-",
+        "bytes": 73215,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "F",
+      "step": "F1-touch-tap-double",
+      "action": "click",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:13.142Z",
+      "durationMs": 466,
+      "attempt": 1,
+      "evidence": {
+        "signal": "touch-tap+double",
+        "observed": 3,
+        "tap": "tap",
+        "double": "double_tap",
+        "via": "touch"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "F",
+      "step": "F2-long-press",
+      "action": "click",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:13.608Z",
+      "durationMs": 580,
+      "attempt": 1,
+      "evidence": {
+        "signal": "long-press",
+        "observed": 547,
+        "events": 2,
+        "via": "touch"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "F",
+      "step": "F3-swipe-fling",
+      "action": "scroll",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:14.188Z",
+      "durationMs": 462,
+      "attempt": 1,
+      "evidence": {
+        "signal": "swipe+fling",
+        "observed": 1171,
+        "swipe": "swipe",
+        "fling": "fling",
+        "moves": 12,
+        "via": "touch"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "F",
+      "step": "F4-pinch",
+      "action": "scroll",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:14.650Z",
+      "durationMs": 430,
+      "attempt": 1,
+      "evidence": {
+        "signal": "pinch-zoom",
+        "observed": 1.600000023841858,
+        "from": 1,
+        "touches": 32,
+        "via": "touch"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "F",
+      "step": "F5-rotate",
+      "action": "scroll",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:15.080Z",
+      "durationMs": 664,
+      "attempt": 1,
+      "evidence": {
+        "signal": "rotate-accepted",
+        "observed": 45,
+        "events": 13,
+        "via": "touch"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "G",
+      "step": "G1-play-pause",
+      "action": "evaluate",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:15.745Z",
+      "durationMs": 970,
+      "attempt": 1,
+      "evidence": {
+        "signal": "video-played+paused",
+        "observed": 0.24,
+        "pausedAt": 0.23794,
+        "via": "dom",
+        "fallbackReason": "no media playback tool in capabilities; page DOM media API used on the fixture video"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "G",
+      "step": "G2-seek-volume",
+      "action": "evaluate",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:16.715Z",
+      "durationMs": 25,
+      "attempt": 1,
+      "evidence": {
+        "signal": "seek+volume",
+        "observed": 2,
+        "volume": 0.35,
+        "via": "dom",
+        "fallbackReason": "no media playback tool in capabilities; page DOM media API used on the fixture video"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "G",
+      "step": "G3-fullscreen",
+      "action": "evaluate",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:16.740Z",
+      "durationMs": 354,
+      "attempt": 1,
+      "evidence": {
+        "signal": "fullscreen-entered",
+        "observed": "v",
+        "via": "dom",
+        "fallbackReason": "no media playback tool in capabilities; page DOM media API used on the fixture video"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "G",
+      "step": "G4-zoom-screenshot",
+      "action": "evaluate",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:17.094Z",
+      "durationMs": 927,
+      "attempt": 1,
+      "evidence": {
+        "signal": "zoom+screenshot",
+        "observed": 30403,
+        "sha256": "b8f0860ef0e138b35e68dd28594b7ee557186ea9a96c5e1bc126afe9a21e4ccd",
+        "w": 1265,
+        "via": "dom",
+        "fallbackReason": "no media zoom tool in capabilities; CSS zoom on the fixture document"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "G",
+      "step": "G5-copy-dwell",
+      "action": "copy",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:18.022Z",
+      "durationMs": 807,
+      "attempt": 1,
+      "evidence": {
+        "signal": "copy+dwell-read",
+        "observed": 42,
+        "dwellMs": 458,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "H",
+      "step": "H1-bezier-path",
+      "action": "mouse_move",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:18.829Z",
+      "durationMs": 1280,
+      "attempt": 1,
+      "evidence": {
+        "signal": "path-non-collinear",
+        "observed": 14.91,
+        "points": 36,
+        "durationMs": 1269,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "H",
+      "step": "H2-overshoot-correct",
+      "action": "mouse_move",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:20.109Z",
+      "durationMs": 542,
+      "attempt": 1,
+      "evidence": {
+        "signal": "overshoot+correct",
+        "observed": 10,
+        "final": 0,
+        "via": "cdp"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "H",
+      "step": "H3-variable-typing",
+      "action": "type",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:20.651Z",
+      "durationMs": 190,
+      "attempt": 1,
+      "evidence": {
+        "signal": "typing-variance",
+        "observed": 6,
+        "keys": 21,
+        "via": "cdp",
+        "viaDetail": "human_keys"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "H",
+      "step": "H4-think-pause",
+      "action": "type",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:20.841Z",
+      "durationMs": 867,
+      "attempt": 1,
+      "evidence": {
+        "signal": "think-pause",
+        "observed": 361,
+        "keys": 19,
+        "via": "cdp",
+        "viaDetail": "human_keys"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "H",
+      "step": "H5-focus-switching",
+      "action": "focus",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:21.708Z",
+      "durationMs": 67,
+      "attempt": 1,
+      "evidence": {
+        "signal": "focus-switched",
+        "observed": "email",
+        "sequence": 2,
+        "via": "dom",
+        "fallbackReason": "DOM action/observation path"
+      },
+      "error": null
+    },
+    {
+      "target": "human",
+      "group": "H",
+      "step": "H6-resize-activate",
+      "action": "emulate",
+      "status": "pass",
+      "startedAt": "2026-10-31T12:57:21.775Z",
+      "durationMs": 34,
+      "attempt": 1,
+      "evidence": {
+        "signal": "viewport-resized+active",
+        "observed": 900,
+        "visibility": "visible",
+        "via": "cdp",
+        "fallbackReason": "no resize_window tool in capabilities; emulate viewport + tabs_activate"
+      },
+      "error": null
+    }
+  ]
+}

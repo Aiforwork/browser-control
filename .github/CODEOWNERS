@@ -1,0 +1,24 @@
+# CODEOWNERS — opencode-chrome-extension
+# Replace @tan21072005 with the actual GitHub user/team handles when the team grows.
+# Keep critical monoliths/release files owned even while the repo is small.
+
+*                                   @tan21072005
+
+# Captcha boundary (split target)
+/lib/os-matrix.mjs                  @tan21072005
+/lib/captcha/                       @tan21072005
+
+# AI Studio boundary (split target)
+/lib/ai-studio.mjs                  @tan21072005
+/lib/ai/                            @tan21072005
+
+# Protocol + release surface
+/mcp/src/index.js                   @tan21072005
+/manifest.json                      @tan21072005
+/scripts/gate.mjs                   @tan21072005
+/scripts/package.mjs                @tan21072005
+/scripts/release-verify.mjs         @tan21072005
+
+# High-value regression suites
+/test/unit/captcha-2captcha.test.mjs @tan21072005
+/test/unit/auth.test.mjs             @tan21072005

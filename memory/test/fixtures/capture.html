@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture Fixture Article</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
+table{border-collapse:collapse}
+th,td{border:1px solid #666;padding:0.35rem 0.6rem;text-align:left}
+caption{text-align:left;font-weight:600;padding-bottom:0.35rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Capture Fixture Article</h1>
+<p id="fixture-state">state-a</p>
+<section aria-labelledby="english-heading">
+<h2 id="english-heading">English section</h2>
+<p>This fixture page contains a bounded article for deterministic capture tests. It includes a paragraph, a table, and a link so extraction can be checked without network access.</p>
+<p>The supplementary character <span lang="en">&#x1D49C;</span> and the Deseret character <span lang="en">&#x10400;</span> verify UTF-8 and UTF-16 handling.</p>
+</section>
+<section aria-labelledby="vietnamese-heading">
+<h2 id="vietnamese-heading">Phần tiếng Việt</h2>
+<p>Trang thử nghiệm này chứa nội dung tiếng Việt có dấu: Xin chào thế giới, dữ liệu, bảng, và liên kết.</p>
+<p>Đoạn văn thứ hai giữ nguyên văn bản gốc để kiểm tra tính ổn định của bản chụp.</p>
+</section>
+<section aria-labelledby="table-heading">
+<h2 id="table-heading">Fixture table</h2>
+<table>
+<caption>Fixture values</caption>
+<thead>
+<tr><th scope="col">Name</th><th scope="col">Value</th></tr>
+</thead>
+<tbody>
+<tr><td>alpha</td><td>1</td></tr>
+<tr><td>beta</td><td>2</td></tr>
+</tbody>
+</table>
+<p><a href="/capture.html">Self reference</a></p>
+</section>
+<div>
+<button type="button" id="state-a">Show state A</button>
+<button type="button" id="state-b">Show state B</button>
+</div>
+</main>
+</body>
+</html>

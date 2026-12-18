@@ -1,0 +1,72 @@
+{
+  "schema": "captcha-eval/1",
+  "generatedAt": "2026-10-30T13:22:30.289Z",
+  "mode": "live",
+  "strict": true,
+  "browser": "oc0d0c50c63d2d",
+  "targets": [
+    {
+      "target": "login-google-xcaptcha",
+      "url": "https://2captcha.com/vi/auth/login",
+      "status": "fail",
+      "error": "E_TILE_CONFIDENCE: OCR pair distance 8 > 3; refusing to guess",
+      "steps": [
+        {
+          "target": "login-google-xcaptcha",
+          "step": "open",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:22:30.290Z",
+          "durationMs": 7232,
+          "evidence": {
+            "tabId": 1725245200,
+            "url": "https://2captcha.com/vi/auth/login"
+          },
+          "error": null
+        },
+        {
+          "target": "login-google-xcaptcha",
+          "step": "gate",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:22:37.522Z",
+          "durationMs": 12380,
+          "evidence": {
+            "xcaptchaFrame": true,
+            "recaptchaAnchor": true
+          },
+          "error": null
+        },
+        {
+          "target": "login-google-xcaptcha",
+          "step": "click-google-open",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:22:49.902Z",
+          "durationMs": 2054,
+          "evidence": {
+            "reach": "ok",
+            "opened": true
+          },
+          "error": null
+        },
+        {
+          "target": "login-google-xcaptcha",
+          "step": "solve-gate",
+          "status": "fail",
+          "startedAt": "2026-10-30T13:22:51.956Z",
+          "durationMs": 15802,
+          "evidence": {
+            "code": "E_TILE_CONFIDENCE"
+          },
+          "error": "OCR pair distance 8 > 3; refusing to guess"
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-10-30T13:23:12.732Z",
+  "durationMs": 42443,
+  "summary": {
+    "targets": 1,
+    "passed": 0,
+    "failed": 1,
+    "pass": false
+  }
+}

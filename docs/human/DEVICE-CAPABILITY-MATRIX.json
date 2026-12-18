@@ -1,0 +1,1488 @@
+{
+  "schema": "device-capability/1",
+  "source": "lib/device-registry.mjs",
+  "groups": [
+    {
+      "id": "input_page",
+      "label": "Sensors, touch, pen, mouse, keyboard (page-observed)",
+      "total": 37,
+      "supported": 26
+    },
+    {
+      "id": "browser_window",
+      "label": "Browser window, tabs, permissions, capture",
+      "total": 11,
+      "supported": 10
+    },
+    {
+      "id": "android_native",
+      "label": "Android OS/app surface (ADB/Appium bridge)",
+      "total": 9,
+      "supported": 0
+    },
+    {
+      "id": "desktop_native",
+      "label": "Desktop OS surface (UIA/Quartz/xdotool bridge)",
+      "total": 9,
+      "supported": 0
+    },
+    {
+      "id": "peripheral_cross_device",
+      "label": "Peripherals, cross-device handoff, integrity",
+      "total": 12,
+      "supported": 1
+    },
+    {
+      "id": "identity_realism",
+      "label": "Device identity, emulation realism, sensor state",
+      "total": 16,
+      "supported": 6
+    }
+  ],
+  "counts": {
+    "total": 94,
+    "supported": 43,
+    "implemented": 26,
+    "emulated": 17,
+    "planned": 8,
+    "n/a": 43
+  },
+  "items": [
+    {
+      "id": "orientation_absolute",
+      "group": "input_page",
+      "label": "Absolute orientation",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "sensor:orientation",
+      "evidence": "deviceorientation with absolute:true",
+      "missing": []
+    },
+    {
+      "id": "orientation_relative",
+      "group": "input_page",
+      "label": "Relative orientation",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "sensor:orientation",
+      "evidence": "deviceorientation page event",
+      "missing": []
+    },
+    {
+      "id": "tilt",
+      "group": "input_page",
+      "label": "Tilt (beta/gamma)",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "sensor:tilt",
+      "evidence": "deviceorientation page event",
+      "missing": []
+    },
+    {
+      "id": "motion_shake",
+      "group": "input_page",
+      "label": "Accelerometer shake",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "sensor:shake",
+      "evidence": "devicemotion page event",
+      "missing": []
+    },
+    {
+      "id": "magnetometer",
+      "group": "input_page",
+      "label": "Magnetometer",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "sensor:magnetometer",
+      "evidence": "Generic Sensor Magnetometer reading",
+      "missing": []
+    },
+    {
+      "id": "ambient_light",
+      "group": "input_page",
+      "label": "Ambient light",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "sensor:ambient_light",
+      "evidence": "AmbientLightSensor reading",
+      "missing": []
+    },
+    {
+      "id": "geolocation",
+      "group": "input_page",
+      "label": "Geolocation",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "sensor:gps",
+      "evidence": "navigator.geolocation position",
+      "missing": []
+    },
+    {
+      "id": "proximity",
+      "group": "input_page",
+      "label": "Proximity sensor",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "page",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "web_proximity_sensor_api"
+      ]
+    },
+    {
+      "id": "barometer_pressure",
+      "group": "input_page",
+      "label": "Barometer / pressure",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "page",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "cdp_pressure_sensor_type",
+        "web_pressure_sensor_api"
+      ]
+    },
+    {
+      "id": "touch_sequences",
+      "group": "input_page",
+      "label": "Trusted touch sequences",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "touch",
+      "support": true,
+      "emulated": false,
+      "action": "gesture",
+      "evidence": "touchstart/touchmove/touchend page events",
+      "missing": []
+    },
+    {
+      "id": "two_finger_tap",
+      "group": "input_page",
+      "label": "Two-finger tap",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "touch",
+      "support": true,
+      "emulated": false,
+      "action": "gesture:two_finger_tap",
+      "evidence": "two touch points observed",
+      "missing": []
+    },
+    {
+      "id": "multi_touch_3_to_5",
+      "group": "input_page",
+      "label": "Three-to-five finger gestures",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "touch",
+      "support": true,
+      "emulated": false,
+      "action": "gesture:three_finger_swipe|pinch4|pinch5",
+      "evidence": "maxTouches observed by page",
+      "missing": []
+    },
+    {
+      "id": "palm_rejection",
+      "group": "input_page",
+      "label": "Palm rejection",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "page",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "browser_palm_contact_filter"
+      ]
+    },
+    {
+      "id": "pen_pointer",
+      "group": "input_page",
+      "label": "Pen pointer input",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "pen",
+      "evidence": "pointerType pen page events",
+      "missing": []
+    },
+    {
+      "id": "pen_pressure_tilt_twist",
+      "group": "input_page",
+      "label": "Pen pressure/tilt/twist",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "pen:stroke",
+      "evidence": "pointer pressure/tiltX/tiltY/twist",
+      "missing": []
+    },
+    {
+      "id": "pen_barrel_button",
+      "group": "input_page",
+      "label": "Pen barrel button",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "pen:barrel",
+      "evidence": "pointerdown button=2 with pointerType pen",
+      "missing": []
+    },
+    {
+      "id": "pen_eraser_tip",
+      "group": "input_page",
+      "label": "Pen eraser tip",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "page",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "stylus_eraser_pointer_type"
+      ]
+    },
+    {
+      "id": "pencil_distinct_pointer",
+      "group": "input_page",
+      "label": "Pencil as a distinct pointer",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "page",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "distinct_pencil_pointer_type"
+      ]
+    },
+    {
+      "id": "mouse_pointer",
+      "group": "input_page",
+      "label": "Mouse pointer, click, drag",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "mouse_move|click|drag",
+      "evidence": "trusted mouse events",
+      "missing": []
+    },
+    {
+      "id": "mouse_wheel_tilt",
+      "group": "input_page",
+      "label": "Horizontal wheel (wheel tilt)",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "mouse:wheel_tilt",
+      "evidence": "wheel event with deltaX",
+      "missing": []
+    },
+    {
+      "id": "mouse_right_drag",
+      "group": "input_page",
+      "label": "Right-button drag",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "mouse:right_drag",
+      "evidence": "pointer events with button 2 / buttons 2",
+      "missing": []
+    },
+    {
+      "id": "mouse_hover_preview",
+      "group": "input_page",
+      "label": "Hover preview dwell",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "mouse:hover_preview",
+      "evidence": "pointerover/pointermove without press",
+      "missing": []
+    },
+    {
+      "id": "mouse_drag_threshold",
+      "group": "input_page",
+      "label": "Drag threshold observation",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "mouse:drag_threshold",
+      "evidence": "pointermove count and dragstart; host threshold not claimed",
+      "missing": []
+    },
+    {
+      "id": "mouse_pointer_lock",
+      "group": "input_page",
+      "label": "Pointer lock",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "mouse:pointer_lock",
+      "evidence": "document.pointerLockElement after trusted click",
+      "missing": []
+    },
+    {
+      "id": "mouse_middle_click",
+      "group": "input_page",
+      "label": "Middle click",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "mouse:middle_click",
+      "evidence": "auxclick/mousedown button 1",
+      "missing": []
+    },
+    {
+      "id": "mouse_middle_autoscroll",
+      "group": "input_page",
+      "label": "Middle-click autoscroll UI",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "page",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "browser_autoscroll_ui"
+      ]
+    },
+    {
+      "id": "mouse_rubber_band",
+      "group": "input_page",
+      "label": "Elastic overscroll (rubber band)",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "page",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_overscroll_elastic"
+      ]
+    },
+    {
+      "id": "mouse_back_forward",
+      "group": "input_page",
+      "label": "Mouse back/forward navigation",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "browser",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "browser_navigation_ui"
+      ]
+    },
+    {
+      "id": "keyboard_page",
+      "group": "input_page",
+      "label": "Page keyboard events",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "type|press_key|hotkey",
+      "evidence": "trusted key events",
+      "missing": []
+    },
+    {
+      "id": "ime_composition",
+      "group": "input_page",
+      "label": "IME composition",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "ime",
+      "evidence": "Input.imeSetComposition + committed value",
+      "missing": []
+    },
+    {
+      "id": "soft_keyboard_page_composition",
+      "group": "input_page",
+      "label": "Soft-keyboard text composition (page)",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "ime|type",
+      "evidence": "committed page value",
+      "missing": []
+    },
+    {
+      "id": "substring_rich_text_format",
+      "group": "input_page",
+      "label": "Substring highlight & rich-text formatting",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "select_text",
+      "evidence": "DOM range + computedStyle bold/italic/underline/highlight",
+      "missing": []
+    },
+    {
+      "id": "sigma_lognormal_steering",
+      "group": "input_page",
+      "label": "Sigma-Lognormal & Steering corridor kinematics",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "mouse_move|hover",
+      "evidence": "Sigma-Lognormal strokes + tunnel corridor bounds",
+      "missing": []
+    },
+    {
+      "id": "modifier_click_drag",
+      "group": "input_page",
+      "label": "Modifier-chord click & drag (Ctrl/Shift/Alt/Meta)",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "click|drag",
+      "evidence": "CDP Input.dispatchMouseEvent with modifiers bitmask",
+      "missing": []
+    },
+    {
+      "id": "soft_keyboard_os_ui",
+      "group": "input_page",
+      "label": "OS soft keyboard UI",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_ime",
+        "predictive_autocorrect_ui",
+        "emoji_picker",
+        "dictation"
+      ]
+    },
+    {
+      "id": "handwriting_recognition",
+      "group": "input_page",
+      "label": "Handwriting recognition",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_handwriting_recognition"
+      ]
+    },
+    {
+      "id": "os_keyboard",
+      "group": "input_page",
+      "label": "OS keyboard behaviour",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "dead_keys_alt_codes",
+        "sticky_keys",
+        "os_ime_switch",
+        "os_repeat_rate",
+        "n_key_rollover"
+      ]
+    },
+    {
+      "id": "window_state",
+      "group": "browser_window",
+      "label": "Browser window state",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "browser",
+      "via": "chrome.windows",
+      "support": true,
+      "emulated": false,
+      "action": "window",
+      "evidence": "chrome.windows.update state read-back",
+      "missing": []
+    },
+    {
+      "id": "window_close",
+      "group": "browser_window",
+      "label": "Browser window close",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "browser",
+      "via": "chrome.windows",
+      "support": true,
+      "emulated": false,
+      "action": "window:close",
+      "evidence": "chrome.windows.remove + window exists check",
+      "missing": []
+    },
+    {
+      "id": "tab_management",
+      "group": "browser_window",
+      "label": "Tab list/open/activate/close",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "browser",
+      "via": "chrome.tabs",
+      "support": true,
+      "emulated": false,
+      "action": "tabs_*",
+      "evidence": "chrome.tabs state",
+      "missing": []
+    },
+    {
+      "id": "screenshot",
+      "group": "browser_window",
+      "label": "Page screenshot",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "screenshot",
+      "evidence": "Page.captureScreenshot",
+      "missing": []
+    },
+    {
+      "id": "pdf_print",
+      "group": "browser_window",
+      "label": "Page to PDF",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": false,
+      "action": "pdf",
+      "evidence": "Page.printToPDF",
+      "missing": []
+    },
+    {
+      "id": "viewport_emulation",
+      "group": "browser_window",
+      "label": "Viewport/DPI emulation",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "browser",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "emulate:viewport",
+      "evidence": "page innerWidth/innerHeight read-back",
+      "missing": []
+    },
+    {
+      "id": "user_agent_emulation",
+      "group": "browser_window",
+      "label": "User-agent emulation",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "browser",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "emulate:user_agent",
+      "evidence": "navigator.userAgent read-back",
+      "missing": []
+    },
+    {
+      "id": "network_emulation",
+      "group": "browser_window",
+      "label": "Network emulation",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "browser",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "emulate:network",
+      "evidence": "Network.emulateNetworkConditions",
+      "missing": []
+    },
+    {
+      "id": "timezone_cpu_emulation",
+      "group": "browser_window",
+      "label": "Timezone/CPU emulation",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "browser",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "emulate:timezone|cpu",
+      "evidence": "page timezone/CPU read-back",
+      "missing": []
+    },
+    {
+      "id": "content_setting_permission",
+      "group": "browser_window",
+      "label": "Camera/microphone content setting",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "browser",
+      "via": "chrome.contentSettings",
+      "support": true,
+      "emulated": false,
+      "action": "permission",
+      "evidence": "chrome.contentSettings read-back",
+      "missing": []
+    },
+    {
+      "id": "os_permission_dialogs",
+      "group": "browser_window",
+      "label": "OS permission dialogs",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_permission_ui",
+        "notification_permission_ui",
+        "background_refresh",
+        "battery_saver",
+        "dnd"
+      ]
+    },
+    {
+      "id": "adb_bridge",
+      "group": "android_native",
+      "label": "ADB bridge",
+      "tier": "T3",
+      "status": "planned",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "android_bridge_adb"
+      ]
+    },
+    {
+      "id": "appium_webdriver",
+      "group": "android_native",
+      "label": "Appium/WebDriver bridge",
+      "tier": "T3",
+      "status": "planned",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "appium_bridge"
+      ]
+    },
+    {
+      "id": "android_app_launch",
+      "group": "android_native",
+      "label": "Launch Android app",
+      "tier": "T3",
+      "status": "planned",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "android_bridge_adb"
+      ]
+    },
+    {
+      "id": "android_settings_deep_link",
+      "group": "android_native",
+      "label": "Android settings deep link",
+      "tier": "T3",
+      "status": "planned",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "android_bridge_adb"
+      ]
+    },
+    {
+      "id": "android_back_home_recents",
+      "group": "android_native",
+      "label": "Android back/home/recents",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_navigation_injector"
+      ]
+    },
+    {
+      "id": "android_notification_shade",
+      "group": "android_native",
+      "label": "Android notification shade",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_status_bar"
+      ]
+    },
+    {
+      "id": "android_soft_keyboard_ui",
+      "group": "android_native",
+      "label": "Android soft keyboard UI",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_ime"
+      ]
+    },
+    {
+      "id": "android_permission_dialog",
+      "group": "android_native",
+      "label": "Android permission dialog",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_permission_ui"
+      ]
+    },
+    {
+      "id": "android_rotation_lock",
+      "group": "android_native",
+      "label": "Android rotation lock",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_display_control"
+      ]
+    },
+    {
+      "id": "windows_uia",
+      "group": "desktop_native",
+      "label": "Windows UI Automation",
+      "tier": "T3",
+      "status": "planned",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "windows_uia_bridge"
+      ]
+    },
+    {
+      "id": "windows_sendinput",
+      "group": "desktop_native",
+      "label": "Windows SendInput",
+      "tier": "T3",
+      "status": "planned",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "windows_sendinput_bridge"
+      ]
+    },
+    {
+      "id": "macos_quartz",
+      "group": "desktop_native",
+      "label": "macOS Quartz events",
+      "tier": "T3",
+      "status": "planned",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "macos_quartz_bridge"
+      ]
+    },
+    {
+      "id": "linux_xdotool",
+      "group": "desktop_native",
+      "label": "Linux xdotool",
+      "tier": "T3",
+      "status": "planned",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "linux_xdotool_bridge"
+      ]
+    },
+    {
+      "id": "os_hotkeys",
+      "group": "desktop_native",
+      "label": "OS-wide hotkeys",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_input_injector"
+      ]
+    },
+    {
+      "id": "os_file_dialogs",
+      "group": "desktop_native",
+      "label": "OS file dialogs",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_file_dialog_api"
+      ]
+    },
+    {
+      "id": "multi_monitor_dpi",
+      "group": "desktop_native",
+      "label": "Multi-monitor DPI",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_display_api"
+      ]
+    },
+    {
+      "id": "virtual_desktops",
+      "group": "desktop_native",
+      "label": "Virtual desktops",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_window_manager"
+      ]
+    },
+    {
+      "id": "os_clipboard",
+      "group": "desktop_native",
+      "label": "OS clipboard",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "os_clipboard_api"
+      ]
+    },
+    {
+      "id": "gamepad_page_state",
+      "group": "peripheral_cross_device",
+      "label": "Gamepad page state (read)",
+      "tier": "T1",
+      "status": "implemented",
+      "scope": "page",
+      "via": "page",
+      "support": true,
+      "emulated": false,
+      "action": "evaluate",
+      "evidence": "navigator.getGamepads read-only",
+      "missing": []
+    },
+    {
+      "id": "gamepad_hardware_inject",
+      "group": "peripheral_cross_device",
+      "label": "Gamepad hardware injection",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "gamepad_hardware_injector"
+      ]
+    },
+    {
+      "id": "stylus_hardware_features",
+      "group": "peripheral_cross_device",
+      "label": "Stylus hardware features",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "stylus_barrel",
+        "eraser_tip",
+        "scribble"
+      ]
+    },
+    {
+      "id": "tv_remote",
+      "group": "peripheral_cross_device",
+      "label": "TV remote",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "tv_remote_injector"
+      ]
+    },
+    {
+      "id": "smartwatch",
+      "group": "peripheral_cross_device",
+      "label": "Smartwatch",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "smartwatch_bridge"
+      ]
+    },
+    {
+      "id": "nfc_ble_rfid",
+      "group": "peripheral_cross_device",
+      "label": "NFC/BLE/RFID",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "nfc_reader",
+        "secure_element",
+        "ble_gatt"
+      ]
+    },
+    {
+      "id": "usb_hid_inject",
+      "group": "peripheral_cross_device",
+      "label": "USB/HID injection",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "os",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "usb_hid_injector"
+      ]
+    },
+    {
+      "id": "universal_clipboard",
+      "group": "peripheral_cross_device",
+      "label": "Universal clipboard",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "universal_clipboard"
+      ]
+    },
+    {
+      "id": "handoff_airdrop_nearby",
+      "group": "peripheral_cross_device",
+      "label": "Handoff/AirDrop/Nearby",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "handoff",
+        "airdrop_quick_share_nearby"
+      ]
+    },
+    {
+      "id": "phone_link_mirroring",
+      "group": "peripheral_cross_device",
+      "label": "Phone link / mirroring",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "phone_link_sidecar",
+        "mirroring"
+      ]
+    },
+    {
+      "id": "passkey_sync",
+      "group": "peripheral_cross_device",
+      "label": "Passkey sync",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "passkey_sync"
+      ]
+    },
+    {
+      "id": "cross_app_drag",
+      "group": "peripheral_cross_device",
+      "label": "Cross-app drag",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "cross_app_drag"
+      ]
+    },
+    {
+      "id": "ua_viewport_dpi",
+      "group": "identity_realism",
+      "label": "UA/viewport/DPI identity",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "browser",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "emulate",
+      "evidence": "page identity read-back",
+      "missing": []
+    },
+    {
+      "id": "touch_points_emulation",
+      "group": "identity_realism",
+      "label": "maxTouchPoints emulation",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "gesture",
+      "evidence": "Emulation.setTouchEmulationEnabled",
+      "missing": []
+    },
+    {
+      "id": "battery_state",
+      "group": "identity_realism",
+      "label": "Battery state (host-dependent)",
+      "tier": "T2",
+      "status": "n/a",
+      "scope": "page",
+      "via": "cdp",
+      "support": false,
+      "emulated": false,
+      "action": "battery",
+      "evidence": "Requires Emulation.setBatteryState and navigator.getBattery read-back",
+      "missing": [
+        "cdp_battery_emulation"
+      ]
+    },
+    {
+      "id": "device_posture_foldable",
+      "group": "identity_realism",
+      "label": "Foldable device posture & hinge segments",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "sensor:posture",
+      "evidence": "Emulation.setDevicePostureOverride + navigator.devicePosture/matchMedia",
+      "missing": []
+    },
+    {
+      "id": "compute_pressure_cpu",
+      "group": "identity_realism",
+      "label": "CPU compute pressure state (PressureObserver)",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "sensor:compute_pressure",
+      "evidence": "Emulation.setPressureStateOverride + PressureObserver reading",
+      "missing": []
+    },
+    {
+      "id": "idle_detector_state",
+      "group": "identity_realism",
+      "label": "User idle & screen lock override",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "sensor:idle",
+      "evidence": "Emulation.setIdleOverride",
+      "missing": []
+    },
+    {
+      "id": "emulated_media_features",
+      "group": "identity_realism",
+      "label": "CSS media features (color-scheme/contrast/motion)",
+      "tier": "T2",
+      "status": "emulated",
+      "scope": "page",
+      "via": "cdp",
+      "support": true,
+      "emulated": true,
+      "action": "sensor:media_features",
+      "evidence": "Emulation.setEmulatedMedia + matchMedia read-back",
+      "missing": []
+    },
+    {
+      "id": "hardware_fingerprint",
+      "group": "identity_realism",
+      "label": "Hardware fingerprint",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "hardware_fingerprint"
+      ]
+    },
+    {
+      "id": "device_serial_id",
+      "group": "identity_realism",
+      "label": "Device serial/ID",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "device_id_serial"
+      ]
+    },
+    {
+      "id": "thermal_state",
+      "group": "identity_realism",
+      "label": "Thermal state",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "thermal_state"
+      ]
+    },
+    {
+      "id": "sensor_calibration",
+      "group": "identity_realism",
+      "label": "Sensor calibration",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "sensor_calibration"
+      ]
+    },
+    {
+      "id": "network_operator",
+      "group": "identity_realism",
+      "label": "Network operator",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "network_operator"
+      ]
+    },
+    {
+      "id": "mock_location_detection",
+      "group": "identity_realism",
+      "label": "Mock-location detection",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "mock_location_detection"
+      ]
+    },
+    {
+      "id": "play_integrity",
+      "group": "identity_realism",
+      "label": "Play Integrity",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "play_integrity"
+      ]
+    },
+    {
+      "id": "app_attest",
+      "group": "identity_realism",
+      "label": "App Attest",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "app_attest"
+      ]
+    },
+    {
+      "id": "emulator_detection",
+      "group": "identity_realism",
+      "label": "Emulator detection",
+      "tier": "T3",
+      "status": "n/a",
+      "scope": "device",
+      "via": "none",
+      "support": false,
+      "emulated": false,
+      "action": null,
+      "evidence": "",
+      "missing": [
+        "emulator_detection"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$QODER_PROJECT_DIR/.qoder/hooks/lane-guard.mjs\"",
+            "name": "captcha-lane-guard",
+            "timeout": 20,
+            "statusMessage": "Checking captcha lane policy"
+          }
+        ]
+      }
+    ]
+  }
+}

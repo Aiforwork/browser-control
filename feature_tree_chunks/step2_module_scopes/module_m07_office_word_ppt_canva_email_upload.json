@@ -1,0 +1,43 @@
+{
+  "step": 2,
+  "module_id": "M07",
+  "slug": "m07_office_word_ppt_canva_email_upload",
+  "name": "Đồng Hành Văn Phòng Đa Nguồn (Word Online, PowerPoint, Canva, Google Workspace), Tự Động Gửi Email (F02) & Upload File (F01)",
+  "layer_or_port": "OOPIF Office + Webmail + Upload",
+  "contextcraft_tier": "SKEL (u=0.82) — Scoped Module Signatures & Sub-Features",
+  "scope_constraint_for_ai": "CHỈ tập trung phân tích, sửa đổi và kiểm thử trong phạm vi nhánh M07 (Đồng Hành Văn Phòng Đa Nguồn (Word Online, PowerPoint, Canva, Google Workspace), Tự Động Gửi Email (F02) & Upload File (F01)). KHÔNG giải thích hoặc kiểm thử các module ngoài danh sách files của M07.",
+  "scoped_files": [
+    "lib/ai-studio.mjs",
+    "lib/forms.js",
+    "lib/dom.js"
+  ],
+  "sub_features": [
+    {
+      "code": "F07.1",
+      "title": "Cross-Origin Word Online Co-Pilot & In-Chat .DOC Export (AGI F10)",
+      "desc": "Định danh chính xác OOP-iframe của tab Word Online qua sourcedoc/WOPISrc (LL-OFFICE-01), thay thế nội dung bằng phím tắt phần cứng Ctrl+A -> Backspace -> insertText và tạo file .DOC ngay trong khung Chat."
+    },
+    {
+      "code": "F07.2",
+      "title": "In-Chat Slide Deck Carousel & Live Canva / PowerPoint Online Sync (AGI F09)",
+      "desc": "Khởi tạo bộ Slide thuyết trình hiển thị ngay trong bong bóng Chat AI (. __oc_inchat_ppt_card) và gõ trực tiếp lên mặt thiết kế Canva/PowerPoint mà không làm sập khung WAC (LL-OFFICE-02)."
+    },
+    {
+      "code": "F07.3",
+      "title": "Autonomous Email Composer & Auto-Sender (AGI F02)",
+      "desc": "Tự động mở hộp thư, điền Người nhận (To), Tiêu đề (Subject), Nội dung (Body) và nhấn nút Gửi (Send) bằng chuột Bezier trên Gmail, Outlook Web và mọi trang web."
+    },
+    {
+      "code": "F07.4",
+      "title": "Universal File Upload & Web Dropzone DataTransfer Injector (AGI F01)",
+      "desc": "Tải file lên khung Chat AI và tự động tạo đối tượng File + DataTransfer bơm thẳng vào mọi ô <input type='file'> trên trang web mà không bị chặn bởi hộp thoại OS (LL-AGI-04)."
+    }
+  ],
+  "execution_node_ids": [
+    "NODE-M07-01",
+    "NODE-M07-02",
+    "NODE-M07-03"
+  ],
+  "next_step_file": "step3_execution_nodes/scenarios_m07_office_word_ppt_canva_email_upload.json",
+  "next_step_prompt": "step3_execution_nodes/PROMPT_STEP3_M07.md"
+}

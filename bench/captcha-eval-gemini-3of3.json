@@ -1,0 +1,255 @@
+{
+  "schema": "captcha-eval/1",
+  "generatedAt": "2026-10-30T15:20:59.140Z",
+  "mode": "live",
+  "strict": true,
+  "browser": "oc10f7a8bbd2b8",
+  "targets": [
+    {
+      "target": "recaptcha-v2",
+      "url": "https://2captcha.com/vi/demo/recaptcha-v2",
+      "status": "pass",
+      "error": null,
+      "steps": [
+        {
+          "target": "recaptcha-v2",
+          "step": "open",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:20:59.140Z",
+          "durationMs": 11739,
+          "evidence": {
+            "tabId": 667597836,
+            "url": "https://2captcha.com/vi/demo/recaptcha-v2"
+          },
+          "error": null
+        },
+        {
+          "target": "recaptcha-v2",
+          "step": "widget",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:21:10.879Z",
+          "durationMs": 216,
+          "evidence": {
+            "widget": true
+          },
+          "error": null
+        },
+        {
+          "target": "recaptcha-v2",
+          "step": "inspect",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:21:11.095Z",
+          "durationMs": 6257,
+          "evidence": {
+            "provider": "recaptcha",
+            "sitekeyMask": "6LfD3PIb...",
+            "twoCaptchaConfigured": false
+          },
+          "error": null
+        },
+        {
+          "target": "recaptcha-v2",
+          "step": "solve",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:21:17.352Z",
+          "durationMs": 6346,
+          "evidence": {
+            "via": "human-checkbox",
+            "tokenPresent": true,
+            "tokenLength": 2404,
+            "tokenMask": "0cAF****hP7g"
+          },
+          "error": null
+        },
+        {
+          "target": "recaptcha-v2",
+          "step": "page-verify",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:21:23.698Z",
+          "durationMs": 868,
+          "evidence": {
+            "tokenPresent": true,
+            "tokenLength": 2404,
+            "tokenMask": "0cAF****hP7g",
+            "pageCheck": true,
+            "successText": "Captcha đã được thông qua thành công!"
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "target": "xcaptcha-demo",
+      "url": "https://xcaptcha.com/app/demo",
+      "status": "pass",
+      "error": null,
+      "steps": [
+        {
+          "target": "xcaptcha-demo",
+          "step": "open",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:21:24.668Z",
+          "durationMs": 6548,
+          "evidence": {
+            "tabId": 667597851,
+            "url": "https://xcaptcha.com/app/demo"
+          },
+          "error": null
+        },
+        {
+          "target": "xcaptcha-demo",
+          "step": "settle",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:21:31.216Z",
+          "durationMs": 20,
+          "evidence": {
+            "hydrated": true
+          },
+          "error": null
+        },
+        {
+          "target": "xcaptcha-demo",
+          "step": "select-v2",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:21:31.236Z",
+          "durationMs": 393,
+          "evidence": {
+            "selected": "v2",
+            "selector": "[data-captcha-eval=\"1\"]"
+          },
+          "error": null
+        },
+        {
+          "target": "xcaptcha-demo",
+          "step": "open-widget",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:21:31.629Z",
+          "durationMs": 5448,
+          "evidence": {
+            "opened": true,
+            "cells": 8,
+            "challengeRect": [
+              803,
+              220,
+              1103,
+              675
+            ]
+          },
+          "error": null
+        },
+        {
+          "target": "xcaptcha-demo",
+          "step": "probe",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:21:37.077Z",
+          "durationMs": 183,
+          "evidence": {
+            "challengeType": "xcaptcha",
+            "crossOrigin": true,
+            "challengeRect": null
+          },
+          "error": null
+        },
+        {
+          "target": "xcaptcha-demo",
+          "step": "solve",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:21:37.260Z",
+          "durationMs": 35271,
+          "evidence": {
+            "solved": true,
+            "via": "gemini",
+            "model": "gemini-3-flash-preview",
+            "tiles": [
+              7,
+              3
+            ],
+            "confidence": 1,
+            "frameOrigin": "https://api.xcaptcha.com",
+            "sameOrigin": false,
+            "tokenMask": "res_****1ff1",
+            "tokenLength": 69
+          },
+          "error": null
+        },
+        {
+          "target": "xcaptcha-demo",
+          "step": "verify",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:22:12.531Z",
+          "durationMs": 8,
+          "evidence": {
+            "tokenPresent": true,
+            "tokenLength": 69,
+            "tokenMask": "res_****1ff1",
+            "frameClosed": false
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "target": "login-google-xcaptcha",
+      "url": "https://2captcha.com/vi/auth/login",
+      "status": "fail",
+      "error": "E_TILE_SOLVER: pair matcher failed: Using CPU. Note: This module is much faster with a GPU.\r; vision=Gemini request failed: fetch failed",
+      "steps": [
+        {
+          "target": "login-google-xcaptcha",
+          "step": "open",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:22:12.573Z",
+          "durationMs": 2207,
+          "evidence": {
+            "tabId": 667597863,
+            "url": "https://2captcha.com/vi/auth/login"
+          },
+          "error": null
+        },
+        {
+          "target": "login-google-xcaptcha",
+          "step": "gate",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:22:14.780Z",
+          "durationMs": 1922,
+          "evidence": {
+            "xcaptchaFrame": true,
+            "recaptchaAnchor": true
+          },
+          "error": null
+        },
+        {
+          "target": "login-google-xcaptcha",
+          "step": "click-google-open",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:22:16.702Z",
+          "durationMs": 3268,
+          "evidence": {
+            "reach": "ok",
+            "opened": true
+          },
+          "error": null
+        },
+        {
+          "target": "login-google-xcaptcha",
+          "step": "solve-gate",
+          "status": "fail",
+          "startedAt": "2026-10-30T15:22:19.970Z",
+          "durationMs": 211651,
+          "evidence": {
+            "code": "E_TILE_SOLVER"
+          },
+          "error": "pair matcher failed: Using CPU. Note: This module is much faster with a GPU.\r; vision=Gemini request failed: fetch failed"
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-10-30T15:25:51.705Z",
+  "durationMs": 292565,
+  "summary": {
+    "targets": 3,
+    "passed": 2,
+    "failed": 1,
+    "pass": false
+  }
+}

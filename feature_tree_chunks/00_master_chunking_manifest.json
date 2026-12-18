@@ -1,0 +1,80 @@
+{
+  "schema_version": "3.1.0-unified-5in1-contextcraft",
+  "project": "opencode-chrome-extension",
+  "version": "2.29.0",
+  "title": "Unified 5-in-1 Top-Down 3-Tier Chunked Feature Tree Master Manifest (C4 + Anthropic Progressive Disclosure + ContextCraft + Martin Fowler BDD/EARS + Karpathy Verifier)",
+  "unified_5in1_models": [
+    "1. Simon Brown C4 Model (C1 System Context -> C2 Container -> C3 Component -> C4 Code)",
+    "2. Anthropic Progressive Disclosure (AGENTS.md + Just-in-Time Scoped Context)",
+    "3. ContextCraft Token-Budgeted 4-Tier Fidelity (FULL / SKEL / SIGS / TREE + Marginal Utility Density)",
+    "4. Martin Fowler Spec-Driven Development (Hoare Triple Preconditions/Action/Expected + EARS + BDD Gherkin .feature)",
+    "5. Andrej Karpathy Spec-Verifier Tripartite (Deterministic Node.js Test & 12-Gate Verifier Runner)"
+  ],
+  "chunking_philosophy": {
+    "step_1_architecture_overview": "Provide only the C1/C2 8 macro-modules mental model first (~1,400 tokens, ContextCraft TREE/SIGS tier).",
+    "step_2_module_scope": "Restrict AI focus to 1 specific C3 module per turn (ContextCraft SKEL tier); never ask AI to explain or test the whole codebase at once.",
+    "step_3_execution_nodes": "Generate and execute deterministic tests per node using Preconditions -> Action/Stimulus -> Expected Behavior + EARS + Gherkin + Karpathy Verifier (ContextCraft FULL tier)."
+  },
+  "root_constitution_files": [
+    "AGENTS.md",
+    "docs/LESSONS-LEARNED.md"
+  ],
+  "step_1_file": "step1_architecture_overview/step1_architecture_overview.json",
+  "step_1_prompt": "step1_architecture_overview/STEP1_AI_PROMPT_ARCHITECTURE_OVERVIEW.md",
+  "step_2_module_files": [
+    "step2_module_scopes/module_m01_bridge_rpc_multi_browser_lease.json",
+    "step2_module_scopes/module_m02_cdp_ax_snapshot_som_grounding.json",
+    "step2_module_scopes/module_m03_human_bezier_stealth_captcha_totp.json",
+    "step2_module_scopes/module_m04_network_har_downloads_csv_export.json",
+    "step2_module_scopes/module_m05_audit_autofix_os_matrix_pii_safety.json",
+    "step2_module_scopes/module_m06_sidepanel_chat_router_voice_quickbar.json",
+    "step2_module_scopes/module_m07_office_word_ppt_canva_email_upload.json",
+    "step2_module_scopes/module_m08_agi_loops_macro_cron_rag_verifiers.json"
+  ],
+  "step_2_prompt_files": [
+    "step2_module_scopes/PROMPT_STEP2_M01.md",
+    "step2_module_scopes/PROMPT_STEP2_M02.md",
+    "step2_module_scopes/PROMPT_STEP2_M03.md",
+    "step2_module_scopes/PROMPT_STEP2_M04.md",
+    "step2_module_scopes/PROMPT_STEP2_M05.md",
+    "step2_module_scopes/PROMPT_STEP2_M06.md",
+    "step2_module_scopes/PROMPT_STEP2_M07.md",
+    "step2_module_scopes/PROMPT_STEP2_M08.md"
+  ],
+  "step_3_scenario_files": [
+    "step3_execution_nodes/scenarios_m01_bridge_rpc_multi_browser_lease.json",
+    "step3_execution_nodes/scenarios_m02_cdp_ax_snapshot_som_grounding.json",
+    "step3_execution_nodes/scenarios_m03_human_bezier_stealth_captcha_totp.json",
+    "step3_execution_nodes/scenarios_m04_network_har_downloads_csv_export.json",
+    "step3_execution_nodes/scenarios_m05_audit_autofix_os_matrix_pii_safety.json",
+    "step3_execution_nodes/scenarios_m06_sidepanel_chat_router_voice_quickbar.json",
+    "step3_execution_nodes/scenarios_m07_office_word_ppt_canva_email_upload.json",
+    "step3_execution_nodes/scenarios_m08_agi_loops_macro_cron_rag_verifiers.json"
+  ],
+  "step_3_prompt_files": [
+    "step3_execution_nodes/PROMPT_STEP3_M01.md",
+    "step3_execution_nodes/PROMPT_STEP3_M02.md",
+    "step3_execution_nodes/PROMPT_STEP3_M03.md",
+    "step3_execution_nodes/PROMPT_STEP3_M04.md",
+    "step3_execution_nodes/PROMPT_STEP3_M05.md",
+    "step3_execution_nodes/PROMPT_STEP3_M06.md",
+    "step3_execution_nodes/PROMPT_STEP3_M07.md",
+    "step3_execution_nodes/PROMPT_STEP3_M08.md"
+  ],
+  "step_3_bdd_feature_files": [
+    "step3_execution_nodes/bdd_features/m01_bridge_rpc_multi_browser_lease.feature",
+    "step3_execution_nodes/bdd_features/m02_cdp_ax_snapshot_som_grounding.feature",
+    "step3_execution_nodes/bdd_features/m03_human_bezier_stealth_captcha_totp.feature",
+    "step3_execution_nodes/bdd_features/m04_network_har_downloads_csv_export.feature",
+    "step3_execution_nodes/bdd_features/m05_audit_autofix_os_matrix_pii_safety.feature",
+    "step3_execution_nodes/bdd_features/m06_sidepanel_chat_router_voice_quickbar.feature",
+    "step3_execution_nodes/bdd_features/m07_office_word_ppt_canva_email_upload.feature",
+    "step3_execution_nodes/bdd_features/m08_agi_loops_macro_cron_rag_verifiers.feature"
+  ],
+  "karpathy_verifier_runner": "step3_execution_nodes/run_karpathy_verifiers.mjs",
+  "total_macro_modules": 8,
+  "total_sub_features": 32,
+  "total_agi_features": 30,
+  "total_mcp_tools": 47,
+  "total_execution_nodes": 27
+}

@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "description": "Backend lane guard for the captcha demo E2E work. scripts/agent-policy.mjs enforces this file on staged changes; .githooks/pre-commit calls it.",
+  "limits": { "maxFilesPerCommit": 3, "maxLinesPerCommit": 300 },
+  "global_deny": [
+    "package.json",
+    "package-lock.json",
+    "manifest.json",
+    "README.md",
+    "docs/public-api.json",
+    "docs/PERF-BUDGET.md",
+    "scripts/gate.mjs",
+    "scripts/package.mjs",
+    "scripts/gen-agents.mjs",
+    "lib/tools.js",
+    "agents/lanes.json",
+    "agents/captcha/lanes.json",
+    "agents/registry.json",
+    "agents/tasks.json",
+    "docs/captcha/AGENT-ERRORS.md",
+    ".opencode/**",
+    ".qoder/**",
+    ".githooks/pre-push",
+    ".github/**",
+    "dist/**",
+    "node_modules/**",
+    ".env",
+    ".env.*",
+    "**/*.pem",
+    "**/*.key"
+  ],
+  "test_ownership": {
+    "test/unit/captcha-2captcha.test.mjs": "captcha-runtime",
+    "test/unit/captcha-governance.test.mjs": "captcha-platform",
+    "test/unit/captcha-orchestration.test.mjs": "captcha-platform",
+    "test/unit/captcha-vlm.test.mjs": "captcha-platform",
+    "test/unit/host-bridge.test.mjs": "integrator",
+    "test/live/captcha-demo-e2e.mjs": "captcha-platform",
+    "test/live/captcha-demo-2captcha.mjs": "integrator"
+  },
+  "lanes": [
+    {
+      "id": "captcha-research",
+      "purpose": "read-only recon of the three demo targets",
+      "allowed": ["docs/captcha/RESEARCH.md", "docs/captcha/PLAN-NOTES.md", "docs/captcha/SOURCES.md"],
+      "forbidden": ["lib/**", "scripts/**", "test/**", "agents/**", ".githooks/**", "mcp/**", "skills/**"],
+      "test_owner": false
+    },
+    {
+      "id": "captcha-platform",
+      "purpose": "guard, hooks, diagnostics and eval harness",
+      "allowed": [
+        "agents/captcha/**",
+        "scripts/agent-policy.mjs",
+        "scripts/agent-run.mjs",
+        "scripts/captcha-diag.mjs",
+        "scripts/captcha-eval.mjs",
+        "scripts/captcha-vlm.mjs",
+        "scripts/check-lanes.mjs",
+        "scripts/preflight.mjs",
+        "scripts/evidence-audit.mjs",
+        "scripts/context-pack.mjs",
+        "scripts/browser-smoke.mjs",
+        "scripts/lane-guard-core.mjs",
+        "scripts/setup-git-hooks.mjs",
+        ".githooks/pre-commit",
+        "test/live/captcha-demo-e2e.mjs",
+        "test/unit/captcha-governance.test.mjs",
+        "test/unit/captcha-orchestration.test.mjs",
+        "test/unit/captcha-vlm.test.mjs",
+        "docs/captcha/EVAL.md",
+        "skills/captcha-demo-e2e/SKILL.md",
+        "skills/captcha-orchestration/**"
+      ],
+      "forbidden": ["lib/**", "mcp/**"],
+      "test_owner": true
+    },
+    {
+      "id": "captcha-runtime",
+      "purpose": "challenge plumbing and solver runtime",
+      "allowed": [
+        "lib/captcha/**",
+        "lib/tools-actions.js",
+        "test/unit/captcha-2captcha.test.mjs",
+        "test/unit/captcha-xcaptcha.test.mjs"
+      ],
+      "forbidden": [
+        "lib/tools.js",
+        "lib/os-matrix.mjs",
+        "test/live/**",
+        "scripts/**",
+        "agents/**",
+        ".githooks/**",
+        "docs/**",
+        "skills/**"
+      ],
+      "test_owner": true
+    },
+    {
+      "id": "integrator",
+      "purpose": "merge, gate, package; requires AGENT_LANE=integrator",
+      "allowed": ["**"],
+      "forbidden": [],
+      "test_owner": true
+    }
+  ],
+  "commands": {
+    "global_deny": [
+      "^\\s*npm\\s+(test|run\\s+gate)\\b",
+      "\\bgit\\s+push\\b[^|;&]*(\\bmain\\b|--force|--force-with-lease|-f\\b|\\+refs/)",
+      "\\bgit\\s+reset\\s+--hard\\b",
+      "\\bgit\\s+clean\\s+-[a-z]*f",
+      "\\bgit\\s+(merge|rebase)\\b",
+      "\\bgit\\s+checkout\\s+(\\.|--\\s)",
+      "\\bgit\\s+branch\\s+-D\\b",
+      "\\bnpm\\s+(install|i|ci|publish|version|unpublish)\\b",
+      "\\bnpx\\s+",
+      "--no-verify\\b",
+      "\\b(?:export|set)\\s+\\w*(?:KEY|TOKEN|SECRET|PASSWORD)\\w*=",
+      "\\b(?:cat|type|Get-Content)\\s+[^|;&]*(\\.env|credentials|id_rsa|oc:captcha_config)",
+      "\\brm\\s+-rf?\\s+/"
+    ],
+    "default_allow": ["^node\\s+-v$", "^node\\s+--check\\s+.*$"],
+    "lane_deny": {
+      "captcha-research": ["\\bnode\\s+--test\\b", "\\bnode\\s+scripts/captcha-eval\\.mjs\\b"],
+      "captcha-runtime": ["\\bnode\\s+scripts/captcha-eval\\.mjs\\b"]
+    },
+    "lane_allow": {
+      "captcha-research": ["^node\\s+-v$", "^node\\s+--check\\s+.*$", "^git\\s+(status|diff|log|show)\\b", "^(dir|ls|rg|findstr)\\b"],
+      "captcha-platform": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\b",
+        "^node\\s+test/live/captcha-[\\w./-]+(?:\\s+.*)?$",
+        "^node\\s+scripts/(agent-policy|agent-run|captcha-diag|captcha-eval|check-lanes|setup-git-hooks|preflight|evidence-audit|context-pack|browser-smoke|lane-guard-core|gate)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only|show|stash\\s+push|stash\\s+pop)\\b",
+        "^git\\s+push\\s+(?:-u\\s+)?origin\\s+(?!main(?:\\s|$))[\\w./-]+$",
+        "^gh\\s+(pr|api|repo)\\b"
+      ],
+      "captcha-runtime": [
+        "^node\\s+-v$",
+        "^node\\s+--check\\s+.*$",
+        "^node\\s+--test\\s+test/unit/captcha-[\\w.-]+\\.test\\.mjs$",
+        "^node\\s+scripts/(agent-policy|captcha-diag|check-lanes)\\.mjs\\b",
+        "^git\\s+(status|diff|log|add|commit|switch|checkout\\s+-b|fetch|pull\\s+--ff-only)\\b"
+      ],
+      "integrator": ["^.*$"]
+    }
+  }
+}

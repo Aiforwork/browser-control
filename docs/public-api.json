@@ -1,0 +1,1201 @@
+{
+  "modules": {
+    "lib/a11y.js": [
+      "DEFAULT_LIMITS",
+      "MAX_FINDINGS",
+      "MAX_NODES",
+      "RULE_IDS",
+      "WIDGET_ROLES",
+      "auditScore",
+      "clampInt",
+      "collectExpression",
+      "contrastRatio",
+      "evaluateAudit",
+      "formatAuditReport",
+      "headingLevel",
+      "implicitRole",
+      "isFormControl",
+      "isInteractive",
+      "isNativeInteractive",
+      "parseCssColor",
+      "relativeLuminance",
+      "runRules"
+    ],
+    "lib/actionability.js": [
+      "ACTIONABILITY_POLICIES",
+      "checkElementActionability",
+      "resolveActionability"
+    ],
+    "lib/ai-catalog.mjs": [
+      "detectAgiFeatureFromPrompt",
+      "getAgiFeatureProposals",
+      "getProgressiveFeatureTree"
+    ],
+    "lib/ai-provider.mjs": [
+      "AGENT_RESPONSE_SCHEMA",
+      "AI_CHAT_HISTORY_KEY",
+      "AI_CONFIG_KEY",
+      "AI_PROMPT_CHAIN_KEY",
+      "AI_PROVIDERS",
+      "AI_UPLOADED_FILES_KEY",
+      "callAiProvider",
+      "cleanGoogleExportMarkdown",
+      "detectAgiFeatureFromPrompt",
+      "detectKeyProvider",
+      "getAgiFeatureProposals",
+      "getAiConfig",
+      "getProgressiveFeatureTree",
+      "linkAiAccountOAuth",
+      "maskApiKey",
+      "memoryAiConfig",
+      "parseGoogleWorkspaceUrl",
+      "parseStructuredAgentJson",
+      "readStorage",
+      "redactSecrets",
+      "sanitizeDomText",
+      "searchTabMentions",
+      "setAiConfig",
+      "writeStorage"
+    ],
+    "lib/ai-studio.mjs": [
+      "AGENT_RESPONSE_SCHEMA",
+      "AI_PROVIDERS",
+      "SIDE_PANEL_MODELS",
+      "callAiProvider",
+      "cleanGoogleExportMarkdown",
+      "clearChatHistory",
+      "detectAgiFeatureFromPrompt",
+      "detectKeyProvider",
+      "dispatchHumanBezierClick",
+      "editCanvaDesignOnTab",
+      "editPowerPointOnlineSlides",
+      "executeBrowserActionsOnTab",
+      "getAgiFeatureProposals",
+      "getAiConfig",
+      "getChatHistory",
+      "getOfficeChildTargets",
+      "getProgressiveFeatureTree",
+      "getShowcaseInteractiveCards",
+      "handleAiStudioEmulate",
+      "inspectPageDomForAgent",
+      "inspectTabOfficeMetadata",
+      "linkAiAccountOAuth",
+      "maskApiKey",
+      "parseGoogleWorkspaceUrl",
+      "parseStructuredAgentJson",
+      "replaceAllContentOnTab",
+      "runAiChatTurn",
+      "runCaptchaVerifySkill",
+      "runEmailComposeSkill",
+      "runFileUploadSkill",
+      "runModelSwitchSkill",
+      "runPptCreateSkill",
+      "runPromptChainLoop",
+      "runSidePanelDockSkill",
+      "runTabGroupSkill",
+      "runUniversalAgiFeatureSkill",
+      "runWebReadSkill",
+      "runWordEditSkill",
+      "searchTabMentions",
+      "sendCdpToTargetId",
+      "setAiConfig",
+      "stopAiChat"
+    ],
+    "lib/ai/agi.mjs": [
+      "runUniversalAgiFeatureSkill"
+    ],
+    "lib/ai/authorization.mjs": [
+      "actionPolicy",
+      "createAiMutationAuthorizer",
+      "createAiPageReadAuthorizer"
+    ],
+    "lib/ai/automation-skills.mjs": [
+      "runCaptchaVerifySkill",
+      "runEmailComposeSkill",
+      "runFileUploadSkill",
+      "runModelSwitchSkill"
+    ],
+    "lib/ai/automation.mjs": [
+      "dispatchHumanBezierClick",
+      "executeBrowserActionsOnTab",
+      "inspectPageDomForAgent",
+      "replaceAllContentOnTab",
+      "runCaptchaVerifySkill",
+      "runEmailComposeSkill",
+      "runFileUploadSkill",
+      "runModelSwitchSkill"
+    ],
+    "lib/ai/browser-actions.mjs": [
+      "executeBrowserActionsOnTab",
+      "replaceAllContentOnTab"
+    ],
+    "lib/ai/chat-history.mjs": [
+      "clearChatHistory",
+      "getChatHistory",
+      "runPromptChainLoop",
+      "stopAiChat"
+    ],
+    "lib/ai/chat-state.mjs": [
+      "chatRuntime"
+    ],
+    "lib/ai/chat-turn.mjs": [
+      "runAiChatTurn"
+    ],
+    "lib/ai/chat.mjs": [
+      "clearChatHistory",
+      "getChatHistory",
+      "runAiChatTurn",
+      "runPromptChainLoop",
+      "runUniversalAgiFeatureSkill",
+      "stopAiChat"
+    ],
+    "lib/ai/console-command-gate.mjs": [
+      "createAiConsoleCommandGate"
+    ],
+    "lib/ai/dom-actions.mjs": [
+      "dispatchHumanBezierClick",
+      "inspectPageDomForAgent"
+    ],
+    "lib/ai/emulate.mjs": [
+      "handleAiStudioEmulate"
+    ],
+    "lib/ai/office.mjs": [
+      "editCanvaDesignOnTab",
+      "editPowerPointOnlineSlides",
+      "getOfficeChildTargets",
+      "inspectTabOfficeMetadata",
+      "runPptCreateSkill",
+      "runWebReadSkill",
+      "runWordEditSkill",
+      "sendCdpToTargetId"
+    ],
+    "lib/ai/state.mjs": [
+      "aiState"
+    ],
+    "lib/ai/ui-models.mjs": [
+      "SIDE_PANEL_MODELS"
+    ],
+    "lib/ai/ui-showcase.mjs": [
+      "getShowcaseInteractiveCards",
+      "runTabGroupSkill"
+    ],
+    "lib/ai/ui-sidepanel.mjs": [
+      "runSidePanelDockSkill"
+    ],
+    "lib/ai/ui.mjs": [
+      "SIDE_PANEL_MODELS",
+      "getShowcaseInteractiveCards",
+      "runSidePanelDockSkill",
+      "runTabGroupSkill"
+    ],
+    "lib/auth.js": [
+      "auditAuthState",
+      "auditDiagnostics",
+      "auditFingerprint",
+      "auditPerformance",
+      "auditStorage",
+      "auditUiUx",
+      "buildStealthScript",
+      "collectAuthStateExpression",
+      "collectBotDetectionExpression",
+      "evalIsolatedCdp",
+      "executeSolveChallenge",
+      "handleStealthEmulate",
+      "injectSomOverlay",
+      "layoutProbeExpr",
+      "removeSomOverlay",
+      "resetIsolatedWorlds",
+      "resetTabStealth",
+      "scoreBehavioralEntropy"
+    ],
+    "lib/ax.js": [
+      "boxesFor",
+      "buildEntriesCached",
+      "captureSnapshot",
+      "frameOffset",
+      "readAxTree",
+      "readAxTreeCached"
+    ],
+    "lib/axcache.js": [
+      "AxTreeCache"
+    ],
+    "lib/browser-id.js": [
+      "browserIdentity",
+      "deriveLabel",
+      "getBrowserLabel",
+      "setBrowserLabel"
+    ],
+    "lib/capabilities.js": [
+      "buildCapabilities",
+      "capabilityFor"
+    ],
+    "lib/captcha/answer/cache.mjs": [
+      "makeChallengeId",
+      "rememberChallenge",
+      "takeChallenge"
+    ],
+    "lib/captcha/answer/grid.mjs": [
+      "CHALLENGE_CHECKBOX_SELECTORS",
+      "buildChallengeGridProbeExpression",
+      "geometricGridFromRect",
+      "mapChallengeTiles"
+    ],
+    "lib/captcha/answer/index.mjs": [
+      "CHALLENGE_CHECKBOX_SELECTORS",
+      "buildChallengeGridProbeExpression",
+      "geometricGridFromRect",
+      "makeChallengeId",
+      "mapChallengeTiles",
+      "rememberChallenge",
+      "takeChallenge"
+    ],
+    "lib/captcha/archetypes.mjs": [
+      "handleChallengeAnswer",
+      "handleChallengeShot",
+      "inspectChallengeParams",
+      "solveInteractiveArchetype",
+      "trySolveWithTwoCaptcha"
+    ],
+    "lib/captcha/challenge.mjs": [
+      "captureChallengeShot",
+      "collectBotDetectionExpression",
+      "domClickChallengeTarget",
+      "ensureTabAwake",
+      "executeSolveChallenge",
+      "injectSomOverlay",
+      "openXCaptchaPanel",
+      "probeChallengeGrid",
+      "removeSomOverlay"
+    ],
+    "lib/captcha/index.mjs": [
+      "CAPTCHA_CONFIG_STORAGE_KEY",
+      "CHALLENGE_CHECKBOX_SELECTORS",
+      "DEFAULT_FRAME_WORLD",
+      "TWO_CAPTCHA_IN_URL",
+      "TWO_CAPTCHA_RES_URL",
+      "XCAPTCHA_FRAME_NAME",
+      "XCAPTCHA_FRAME_URL_RE",
+      "XCAPTCHA_TOKEN_SELECTOR",
+      "buildChallengeGridProbeExpression",
+      "buildTwoCaptchaInjectExpression",
+      "captureChallengeShot",
+      "collectBotDetectionExpression",
+      "domClickChallengeTarget",
+      "ensureTabAwake",
+      "evalInFrameContext",
+      "executeSolveChallenge",
+      "flattenFrames",
+      "frameTreeSummary",
+      "geeTestSliderProbeExpression",
+      "geometricGridFromRect",
+      "getFrameTree",
+      "injectSomOverlay",
+      "makeChallengeId",
+      "mapChallengeTiles",
+      "maskCaptchaSecret",
+      "maskXCaptchaToken",
+      "openXCaptchaPanel",
+      "parseTwoCaptchaResponse",
+      "pickFrame",
+      "planTwoCaptchaRequest",
+      "probeChallengeGrid",
+      "rememberChallenge",
+      "removeSomOverlay",
+      "resolveFrameContext",
+      "resolveTwoCaptchaConfig",
+      "solveWithTwoCaptcha",
+      "takeChallenge",
+      "xCaptchaFrameClickExpression",
+      "xCaptchaFrameMatch",
+      "xCaptchaFrameProbeExpression",
+      "xCaptchaProbeExpression",
+      "xCaptchaTokenExpression"
+    ],
+    "lib/captcha/probe/frame.mjs": [
+      "DEFAULT_FRAME_WORLD",
+      "evalInFrameContext",
+      "flattenFrames",
+      "frameTreeSummary",
+      "getFrameTree",
+      "pickFrame",
+      "resolveFrameContext"
+    ],
+    "lib/captcha/probe/geetest.mjs": [
+      "geeTestSliderProbeExpression"
+    ],
+    "lib/captcha/probe/index.mjs": [
+      "DEFAULT_FRAME_WORLD",
+      "XCAPTCHA_FRAME_NAME",
+      "XCAPTCHA_FRAME_URL_RE",
+      "XCAPTCHA_TOKEN_SELECTOR",
+      "evalInFrameContext",
+      "flattenFrames",
+      "frameTreeSummary",
+      "geeTestSliderProbeExpression",
+      "getFrameTree",
+      "maskXCaptchaToken",
+      "pickFrame",
+      "resolveFrameContext",
+      "xCaptchaFrameClickExpression",
+      "xCaptchaFrameMatch",
+      "xCaptchaFrameProbeExpression",
+      "xCaptchaProbeExpression",
+      "xCaptchaTokenExpression"
+    ],
+    "lib/captcha/probe/xcaptcha.mjs": [
+      "XCAPTCHA_FRAME_NAME",
+      "XCAPTCHA_FRAME_URL_RE",
+      "XCAPTCHA_TOKEN_SELECTOR",
+      "maskXCaptchaToken",
+      "xCaptchaFrameClickExpression",
+      "xCaptchaFrameMatch",
+      "xCaptchaFrameProbeExpression",
+      "xCaptchaProbeExpression",
+      "xCaptchaTokenExpression"
+    ],
+    "lib/captcha/solve/index.mjs": [
+      "CAPTCHA_CONFIG_STORAGE_KEY",
+      "TWO_CAPTCHA_IN_URL",
+      "TWO_CAPTCHA_RES_URL",
+      "buildTwoCaptchaInjectExpression",
+      "maskCaptchaSecret",
+      "parseTwoCaptchaResponse",
+      "planTwoCaptchaRequest",
+      "resolveTwoCaptchaConfig",
+      "solveWithTwoCaptcha"
+    ],
+    "lib/captcha/solve/twocaptcha.mjs": [
+      "CAPTCHA_CONFIG_STORAGE_KEY",
+      "TWO_CAPTCHA_IN_URL",
+      "TWO_CAPTCHA_RES_URL",
+      "buildTwoCaptchaInjectExpression",
+      "maskCaptchaSecret",
+      "parseTwoCaptchaResponse",
+      "planTwoCaptchaRequest",
+      "resolveTwoCaptchaConfig",
+      "solveWithTwoCaptcha"
+    ],
+    "lib/captcha/som.mjs": [
+      "evVal",
+      "injectSomOverlay",
+      "removeSomOverlay"
+    ],
+    "lib/captcha/xcaptcha-flow.mjs": [
+      "answerXCaptchaChallenge",
+      "openXCaptchaPanel",
+      "probeXCaptchaFrameGrid",
+      "solveXCaptchaChallenge",
+      "waitXCaptchaToken"
+    ],
+    "lib/cdp.js": [
+      "CdpManager"
+    ],
+    "lib/claude-parity.mjs": [
+      "articleTextProbeExpr",
+      "auditPromptInjection",
+      "buildAgentIndicatorExpr",
+      "checkDomainTransitionGuard",
+      "clearSessionImages",
+      "encodeAnimatedGif89a",
+      "executeBrowserBatch",
+      "executeClaudeComputer",
+      "getCursorPosition",
+      "getPlanState",
+      "getSessionImage",
+      "handleClaudeEmulate",
+      "handleGifCreator",
+      "handleShortcuts",
+      "handleUpdatePlan",
+      "hideAgentIndicatorForCapture",
+      "listSessionImages",
+      "promptInjectionProbeExpr",
+      "recordGifActionFrame",
+      "restoreAgentIndicatorAfterCapture",
+      "sanitizeJsOutput",
+      "sanitizePromptInjectionText",
+      "setCursorPosition",
+      "storeSessionImage",
+      "updateAgentIndicator",
+      "uploadImageOrBase64File"
+    ],
+    "lib/claude/gif.mjs": [
+      "encodeAnimatedGif89a",
+      "handleGifCreator",
+      "recordGifActionFrame"
+    ],
+    "lib/claude/plan.mjs": [
+      "PLAN_STATE",
+      "checkDomainTransitionGuard",
+      "getPlanState",
+      "handleUpdatePlan"
+    ],
+    "lib/claude/sanitize.mjs": [
+      "sanitizeJsOutput",
+      "sanitizePromptInjectionText"
+    ],
+    "lib/claude/session.mjs": [
+      "clearSessionImages",
+      "getCursorPosition",
+      "getSessionImage",
+      "listSessionImages",
+      "setCursorPosition",
+      "storeSessionImage"
+    ],
+    "lib/config.js": [
+      "CONFIG_KEY",
+      "DEFAULTS",
+      "getConfig",
+      "normalizeConfig",
+      "onChange",
+      "setConfig"
+    ],
+    "lib/crawl-guard.mjs": [
+      "crawlGuard"
+    ],
+    "lib/device-registry.mjs": [
+      "DEVICE_GROUPS",
+      "DEVICE_ITEMS",
+      "deviceItem",
+      "deviceRegistrySnapshot"
+    ],
+    "lib/dispatch.js": [
+      "registerDispatcher"
+    ],
+    "lib/dom.js": [
+      "actionability5",
+      "clickElement",
+      "describeElement",
+      "dragDropBetween",
+      "focusElement",
+      "getElementInfo",
+      "getViewportBox",
+      "healSelector",
+      "hitTest",
+      "resolveSelector",
+      "runOnElement",
+      "setNativeValue",
+      "waitActionable"
+    ],
+    "lib/downloads.js": [
+      "cancelDownload",
+      "eraseDownload",
+      "getAutoAllowDownloads",
+      "hasContentSettings",
+      "hasDownloadsApi",
+      "listDownloads",
+      "normalize",
+      "setAutoAllowDownloads",
+      "startDownload",
+      "waitForDownload"
+    ],
+    "lib/effect-fence.js": [
+      "EFFECT_FENCE_STORAGE_KEY",
+      "EffectFence"
+    ],
+    "lib/errors.js": [
+      "E",
+      "ToolError",
+      "asToolError",
+      "explainErrorCode",
+      "fail",
+      "mapChromeError",
+      "toWireError"
+    ],
+    "lib/fetch-arbiter.mjs": [
+      "fetchArbiter"
+    ],
+    "lib/file-scheme-access.mjs": [
+      "createFileUrlAccessGuard",
+      "readFileSchemeAccess"
+    ],
+    "lib/forms.js": [
+      "TEMPORAL_FORMATS",
+      "TEMPORAL_TYPES",
+      "asBoolean",
+      "checkTemporalFormat",
+      "inspectField",
+      "normalizeTemporalInput",
+      "normalizeText",
+      "pasteText",
+      "selectTextInElement",
+      "setEditableText",
+      "setFieldValue",
+      "toIsoDate",
+      "uploadFiles"
+    ],
+    "lib/human.js": [
+      "INK_LISTENER_INSTALL",
+      "INK_LISTENER_READ",
+      "MAX_POINTS_PER_STROKE",
+      "MAX_STROKES_PER_BATCH",
+      "POINTER_MODES",
+      "POINTER_RECORDER_READ",
+      "POINTER_RECORDER_START",
+      "STOPPED_EXPR",
+      "STROKE_PACE_PROFILES",
+      "STROKE_STYLE_PRESETS",
+      "TOUCH_GESTURES",
+      "TYPING_RECORDER_READ",
+      "TYPING_RECORDER_START",
+      "backtrackDelta",
+      "boxVisible",
+      "buildBatchStrokePlan",
+      "buildBezierPath",
+      "buildCanvasProbeExpr",
+      "buildCompositionSteps",
+      "buildHumanPath",
+      "buildSigmaLognormalPath",
+      "buildSteeringCorridorPath",
+      "buildStrokePlan",
+      "buildTouchGesturePoints",
+      "buildTypingSchedule",
+      "buildTypingScheduleV2",
+      "buildWheelPlan",
+      "buildWindMousePath",
+      "createSeededRng",
+      "dispatchTouchGesture",
+      "exitEvidence",
+      "fitPathDuration",
+      "fittsDurationMs",
+      "getCanvasHint",
+      "getLastCursor",
+      "inspectCanvases",
+      "isThinkPauseChar",
+      "minJerk",
+      "moveHumanPointer",
+      "movePointerHuman",
+      "normalizeAlign",
+      "pageSleep",
+      "pickExitPoint",
+      "pickTargetPoint",
+      "planHoldSteps",
+      "planPageScroll",
+      "planSliderSteps",
+      "playPointerPath",
+      "playStrokeBatch",
+      "pointerSamplesFromEvents",
+      "probeCanvasPointerMode",
+      "sampleCatmullRomChain",
+      "sampleCubicBezier",
+      "setCanvasHint",
+      "setLastCursor",
+      "summarizeKeyTiming",
+      "typingStats",
+      "untilProbeExpression"
+    ],
+    "lib/human/canvas-probe.mjs": [
+      "INK_LISTENER_INSTALL",
+      "INK_LISTENER_READ",
+      "buildCanvasProbeExpr",
+      "getCanvasHint",
+      "inspectCanvases",
+      "probeCanvasPointerMode",
+      "setCanvasHint"
+    ],
+    "lib/human/index.mjs": [
+      "INK_LISTENER_INSTALL",
+      "INK_LISTENER_READ",
+      "MAX_POINTS_PER_STROKE",
+      "MAX_STROKES_PER_BATCH",
+      "POINTER_MODES",
+      "POINTER_RECORDER_READ",
+      "POINTER_RECORDER_START",
+      "STOPPED_EXPR",
+      "STROKE_PACE_PROFILES",
+      "STROKE_STYLE_PRESETS",
+      "TOUCH_GESTURES",
+      "TYPING_RECORDER_READ",
+      "TYPING_RECORDER_START",
+      "backtrackDelta",
+      "boxVisible",
+      "buildBatchStrokePlan",
+      "buildBezierPath",
+      "buildCanvasProbeExpr",
+      "buildCompositionSteps",
+      "buildHumanPath",
+      "buildSigmaLognormalPath",
+      "buildSteeringCorridorPath",
+      "buildStrokePlan",
+      "buildTouchGesturePoints",
+      "buildTypingSchedule",
+      "buildTypingScheduleV2",
+      "buildWheelPlan",
+      "buildWindMousePath",
+      "createSeededRng",
+      "dispatchTouchGesture",
+      "exitEvidence",
+      "fitPathDuration",
+      "fittsDurationMs",
+      "getCanvasHint",
+      "getLastCursor",
+      "inspectCanvases",
+      "isThinkPauseChar",
+      "minJerk",
+      "moveHumanPointer",
+      "movePointerHuman",
+      "normalizeAlign",
+      "pageSleep",
+      "pickExitPoint",
+      "pickTargetPoint",
+      "planHoldSteps",
+      "planPageScroll",
+      "planSliderSteps",
+      "playPointerPath",
+      "playStrokeBatch",
+      "pointerSamplesFromEvents",
+      "probeCanvasPointerMode",
+      "sampleCatmullRomChain",
+      "sampleCubicBezier",
+      "setCanvasHint",
+      "setLastCursor",
+      "summarizeKeyTiming",
+      "typingStats",
+      "untilProbeExpression"
+    ],
+    "lib/human/kinematics.mjs": [
+      "fittsFit",
+      "hicksDecisionMs",
+      "hoverIntentMs",
+      "hoverJitter",
+      "keystrokeMetrics",
+      "pathKinematics",
+      "sigmaLognormalFit",
+      "stats",
+      "steeringLawMetrics"
+    ],
+    "lib/human/media.mjs": [
+      "mediaControl"
+    ],
+    "lib/human/mouse.mjs": [
+      "MOUSE_ACTIONS",
+      "MOUSE_INSTALL",
+      "MOUSE_READ",
+      "MOUSE_RELEASE_LOCK",
+      "buildMousePlan",
+      "dispatchMousePlan"
+    ],
+    "lib/human/pointer.mjs": [
+      "POINTER_RECORDER_READ",
+      "POINTER_RECORDER_START",
+      "buildBezierPath",
+      "buildHumanPath",
+      "buildSigmaLognormalPath",
+      "buildSteeringCorridorPath",
+      "buildWindMousePath",
+      "exitEvidence",
+      "fitPathDuration",
+      "fittsDurationMs",
+      "getLastCursor",
+      "minJerk",
+      "moveHumanPointer",
+      "movePointerHuman",
+      "pickExitPoint",
+      "pickTargetPoint",
+      "planHoldSteps",
+      "planSliderSteps",
+      "playPointerPath",
+      "pointerSamplesFromEvents",
+      "setLastCursor"
+    ],
+    "lib/human/scroll.mjs": [
+      "backtrackDelta",
+      "boxVisible",
+      "buildWheelPlan",
+      "normalizeAlign",
+      "planPageScroll",
+      "untilProbeExpression"
+    ],
+    "lib/human/selection.mjs": [
+      "DOCUMENT_SELECTION_EXPRESSION",
+      "ELEMENT_SELECTION_EXPRESSION",
+      "activeElementExpression",
+      "caretRectExpression",
+      "dragSelectedTextExpression",
+      "formatSelectionExpression",
+      "substringSpanExpression"
+    ],
+    "lib/human/session.mjs": [
+      "createSessionLog",
+      "recordSessionEvent",
+      "sessionPacingMultiplier",
+      "sessionSummary",
+      "simulateReadingPlan"
+    ],
+    "lib/human/stroke.mjs": [
+      "MAX_POINTS_PER_STROKE",
+      "MAX_STROKES_PER_BATCH",
+      "POINTER_MODES",
+      "STOPPED_EXPR",
+      "STROKE_PACE_PROFILES",
+      "STROKE_STYLE_PRESETS",
+      "buildBatchStrokePlan",
+      "buildStrokePlan",
+      "createSeededRng",
+      "playStrokeBatch",
+      "sampleCatmullRomChain",
+      "sampleCubicBezier"
+    ],
+    "lib/human/timer.mjs": [
+      "pageSleep"
+    ],
+    "lib/human/touch.mjs": [
+      "TOUCH_GESTURES",
+      "buildTouchGesturePoints",
+      "dispatchTouchGesture"
+    ],
+    "lib/human/typing.mjs": [
+      "TYPING_RECORDER_READ",
+      "TYPING_RECORDER_START",
+      "buildCompositionSteps",
+      "buildTypingSchedule",
+      "buildTypingScheduleV2",
+      "isThinkPauseChar",
+      "summarizeKeyTiming",
+      "typingStats"
+    ],
+    "lib/keyboard.js": [
+      "MODIFIERS",
+      "keyEventPayloads",
+      "parseKey"
+    ],
+    "lib/last-error.js": [
+      "LastErrorStore",
+      "clipText"
+    ],
+    "lib/leases.js": [
+      "LEASE_STORAGE_KEY",
+      "TabLeaseManager",
+      "TabLeases",
+      "createLeaseManager"
+    ],
+    "lib/mask.js": [
+      "DEFAULT_SENSITIVE_SELECTORS",
+      "MAX_MASK_RECTS",
+      "MAX_MASK_SELECTORS",
+      "applyMask",
+      "applyMaskRects",
+      "applySensitiveMask",
+      "clampMaskRect",
+      "normalizeMaskRects",
+      "normalizeMaskSelectors",
+      "sensitiveSelectors"
+    ],
+    "lib/network-events.js": [
+      "NETWORK_EVENT_LIMITS",
+      "NetworkEventBuffer",
+      "harToRules",
+      "redactPayload",
+      "redactUrl"
+    ],
+    "lib/os-matrix.mjs": [
+      "ALIAS_DEV",
+      "CAPTCHA_CONFIG_STORAGE_KEY",
+      "CHALLENGE_CHECKBOX_SELECTORS",
+      "DEVICE_PRESETS",
+      "DEVICE_SUITES",
+      "OS_DP",
+      "TWO_CAPTCHA_IN_URL",
+      "TWO_CAPTCHA_RES_URL",
+      "applyLiveCssFix",
+      "applyOsDeviceEmulation",
+      "auditAuthState",
+      "auditAutoFix",
+      "auditAutoQa",
+      "auditDiagnostics",
+      "auditPerformance",
+      "auditStorage",
+      "auditUiUx",
+      "buildChallengeGridProbeExpression",
+      "buildCssPatchText",
+      "buildTwoCaptchaInjectExpression",
+      "buildUnifiedGitDiff",
+      "captureChallengeShot",
+      "clearOsDeviceEmulation",
+      "collectAuthStateExpression",
+      "collectBotDetectionExpression",
+      "domClickChallengeTarget",
+      "ensureTabAwake",
+      "executeSolveChallenge",
+      "geeTestSliderProbeExpression",
+      "geometricGridFromRect",
+      "injectSomOverlay",
+      "layoutProbeExpr",
+      "makeChallengeId",
+      "mapChallengeTiles",
+      "maskCaptchaSecret",
+      "monkeyInteractiveProbeExpr",
+      "openXCaptchaPanel",
+      "parseTwoCaptchaResponse",
+      "planTwoCaptchaRequest",
+      "platformProbeExpr",
+      "probeChallengeGrid",
+      "rememberChallenge",
+      "removeSomOverlay",
+      "resolveDevicePreset",
+      "resolveTwoCaptchaConfig",
+      "rollbackLiveCssFix",
+      "solveWithTwoCaptcha",
+      "takeChallenge",
+      "xCaptchaProbeExpression"
+    ],
+    "lib/os-matrix/audits.mjs": [
+      "applyLiveCssFix",
+      "auditAuthState",
+      "auditAutoFix",
+      "auditAutoQa",
+      "auditDiagnostics",
+      "auditPerformance",
+      "auditStorage",
+      "auditUiUx",
+      "buildCssPatchText",
+      "buildUnifiedGitDiff",
+      "collectAuthStateExpression",
+      "layoutProbeExpr",
+      "rollbackLiveCssFix"
+    ],
+    "lib/os-matrix/browser.mjs": [
+      "ALIAS_DEV",
+      "DEVICE_PRESETS",
+      "DEVICE_SUITES",
+      "OS_DP",
+      "applyOsDeviceEmulation",
+      "clearOsDeviceEmulation",
+      "monkeyInteractiveProbeExpr",
+      "platformProbeExpr",
+      "resolveDevicePreset"
+    ],
+    "lib/os-matrix/eval.mjs": [
+      "evalCdp"
+    ],
+    "lib/page-error.js": [
+      "__test",
+      "classifyPageError",
+      "pageErrorDetails",
+      "pageToolError",
+      "pageUrlFor",
+      "relatedNetworkConsole"
+    ],
+    "lib/perception.js": [
+      "SNAPSHOT_TIERS",
+      "buildActionabilityProbeExpression",
+      "computeSnapshotMerkleDiff",
+      "estimateTokens",
+      "fnv1a",
+      "regionHash",
+      "splitRegions",
+      "verifyAndAlignElementActionability"
+    ],
+    "lib/perf-trace.js": [
+      "handlePerfTrace",
+      "registerPerfTrace"
+    ],
+    "lib/png.js": [
+      "base64FromBytes",
+      "bytesFromBase64",
+      "crc32",
+      "decodePng",
+      "deflateZlib",
+      "diffPng",
+      "diffRgba",
+      "encodePng",
+      "fingerprint",
+      "inflateZlib"
+    ],
+    "lib/policy.js": [
+      "APPROVAL_KEY",
+      "DEFAULT_NEVER_REMEMBER",
+      "DEFAULT_REQUIRE_CONFIRM",
+      "POLICY_DEFAULTS",
+      "POLICY_KEY",
+      "actionMatches",
+      "actionsFor",
+      "checkPolicy",
+      "clearApprovals",
+      "enforcePolicy",
+      "ensureApprovalsLoaded",
+      "firstMatch",
+      "getPolicy",
+      "globMatch",
+      "normalizeOrigin",
+      "normalizePolicy",
+      "originAllowed",
+      "revokeFailedApproval",
+      "setPolicy",
+      "targetOrigins",
+      "urlOrigin"
+    ],
+    "lib/popup-helpers.js": [
+      "baselineRows",
+      "filterToolsCatalog",
+      "filterTraceEntries",
+      "formatAuthBotSummary",
+      "formatAutoFixSummary",
+      "formatDiagnosticsSummary",
+      "formatLastError",
+      "formatLease",
+      "formatPerfSummary",
+      "formatPolicySimulation",
+      "formatPromptInjectionSummary",
+      "formatQuota",
+      "formatRemaining",
+      "formatReplayPlan",
+      "formatResponsiveSummary",
+      "formatStealthFingerprintSummary",
+      "formatStorageOtpSummary",
+      "formatTraceRow",
+      "formatUiUxSummary",
+      "leaseRows",
+      "splitLines",
+      "summarizeBaselines"
+    ],
+    "lib/protocol.js": [
+      "DEFAULT_CLIENT_ID",
+      "PROTOCOL_VERSION",
+      "TOOL_NAMES"
+    ],
+    "lib/refs.js": [
+      "HINT_STORAGE_PREFIX",
+      "REF_PREFIX",
+      "SnapshotStore",
+      "makeRef",
+      "parseRef"
+    ],
+    "lib/retry.js": [
+      "RETRYABLE_CODES",
+      "withRetry"
+    ],
+    "lib/rpc.js": [
+      "RpcServer"
+    ],
+    "lib/session.js": [
+      "MAX_COOKIES",
+      "MAX_LOCAL_BYTES",
+      "MAX_LOCAL_KEYS",
+      "SESSION_VERSION",
+      "cookieCdpParams",
+      "cookieHost",
+      "cookieMatchesOrigin",
+      "cookieSnapshot",
+      "exportSession",
+      "filterCookies",
+      "importSession",
+      "localStorageReadExpression",
+      "localStorageWriteExpression",
+      "parseHttpOrigin",
+      "readOriginArg",
+      "utf8Bytes",
+      "validateSessionData"
+    ],
+    "lib/settle.js": [
+      "waitForSettled"
+    ],
+    "lib/snapshot.js": [
+      "INTERACTIVE_ROLES",
+      "buildDelta",
+      "buildEntries",
+      "observeControls",
+      "renderSnapshot",
+      "snapshotStamp"
+    ],
+    "lib/stealth-v2.mjs": [
+      "STEALTH_POLICY",
+      "applyStealthPatch",
+      "buildStealthScriptV2",
+      "describeStealthPolicy",
+      "evalIsolatedCdp",
+      "resetIsolatedWorlds",
+      "scoreBehavioralEntropy",
+      "stealthStatus"
+    ],
+    "lib/tiktok.js": [
+      "assertLoggedIn",
+      "clickFollowButton",
+      "evaluateSession",
+      "followButtonSelector",
+      "followOne",
+      "formatTikTokBatchText",
+      "normalizeUsername",
+      "normalizeUsernames",
+      "openProfile",
+      "ownFollowingCountExpression",
+      "parseFollowState",
+      "profileStateExpression",
+      "readCookies",
+      "readLoggedInHandle",
+      "readOwnFollowingCount",
+      "readServerFollowState",
+      "registerTikTokTools",
+      "runTikTokBatch",
+      "serverFollowState",
+      "unfollowOne",
+      "waitForProfileState"
+    ],
+    "lib/tools-actions.js": [
+      "registerActionTools"
+    ],
+    "lib/tools-assert.js": [
+      "matchUrlPattern",
+      "registerAssertTool"
+    ],
+    "lib/tools-core.js": [
+      "L",
+      "TOOLS",
+      "V",
+      "a",
+      "j",
+      "te",
+      "v"
+    ],
+    "lib/tools-extras.js": [
+      "DEVICE_PRESETS",
+      "DEVICE_SUITES",
+      "applyLiveCssFix",
+      "articleTextProbeExpr",
+      "auditAutoFix",
+      "auditAutoQa",
+      "auditPromptInjection",
+      "auditResponsive",
+      "buildCssPatchText",
+      "buildHar",
+      "buildUnifiedGitDiff",
+      "checkDomainTransitionGuard",
+      "clearSessionImages",
+      "encodeAnimatedGif89a",
+      "executeBrowserBatch",
+      "executeClaudeComputer",
+      "getPlanState",
+      "getSessionImage",
+      "handleClaudeEmulate",
+      "handleGifCreator",
+      "handleNetworkExtra",
+      "handleShortcuts",
+      "handleUpdatePlan",
+      "hideAgentIndicatorForCapture",
+      "listSessionImages",
+      "registerExtras",
+      "resolveDevicePreset",
+      "restoreAgentIndicatorAfterCapture",
+      "rollbackLiveCssFix",
+      "sanitizeJsOutput",
+      "sanitizePromptInjectionText",
+      "storeSessionImage",
+      "updateAgentIndicator",
+      "uploadImageOrBase64File"
+    ],
+    "lib/tools-find.js": [
+      "registerFindTools"
+    ],
+    "lib/tools-session.js": [
+      "registerSessionTools"
+    ],
+    "lib/tools-trace.js": [
+      "registerTraceTools"
+    ],
+    "lib/tools-visual.js": [
+      "registerVisualTools"
+    ],
+    "lib/tools.js": [
+      "TOOLS",
+      "registerTools",
+      "te"
+    ],
+    "lib/tools/device.js": [
+      "registerDeviceTools"
+    ],
+    "lib/tools/forms.js": [
+      "registerFillForm",
+      "registerFormTools",
+      "registerSelectOption",
+      "registerSetValue",
+      "registerUploadFile"
+    ],
+    "lib/tools/inspect.js": [
+      "registerCanvasInspect",
+      "registerCdpRaw",
+      "registerEvaluate",
+      "registerReadText",
+      "registerSnapshot"
+    ],
+    "lib/tools/keyboard.js": [
+      "registerPressKey"
+    ],
+    "lib/tools/navigation.js": [
+      "registerHandleDialog",
+      "registerNavigateReload",
+      "registerNavigateTools",
+      "registerTabsOpen",
+      "registerWaitFor"
+    ],
+    "lib/tools/pointer.js": [
+      "registerPointerTools"
+    ],
+    "lib/tools/scroll.js": [
+      "registerScroll"
+    ],
+    "lib/tools/tabs.js": [
+      "registerTabsActivate",
+      "registerTabsClose",
+      "registerTabsLease",
+      "registerTabsList"
+    ],
+    "lib/trace.js": [
+      "ToolTrace",
+      "redactArgs",
+      "redactValue",
+      "sanitizeUrl",
+      "trace"
+    ],
+    "lib/util.js": [
+      "bool",
+      "jsonBrief",
+      "mapLimit",
+      "num",
+      "sleep",
+      "truncate"
+    ],
+    "lib/visual-store.js": [
+      "MAX_VISUAL_ITEM_BYTES",
+      "MAX_VISUAL_PER_SCOPE",
+      "MAX_VISUAL_TOTAL_BYTES",
+      "VISUAL_STORAGE_PREFIX",
+      "VisualQuotaError",
+      "createVisualStore",
+      "visualKey"
+    ],
+    "lib/wait.js": [
+      "pageState",
+      "waitForFunction",
+      "waitForLoad",
+      "waitForNavigation",
+      "waitForText"
+    ],
+    "lib/webmcp.js": [
+      "WEBMCP_LIMITS",
+      "callWebmcpTool",
+      "listWebmcpTools",
+      "normalizeTool",
+      "normalizeToolsPayload",
+      "registerWebmcpTools",
+      "validateArgs",
+      "validateSchema"
+    ],
+    "lib/workflow.js": [
+      "WORKFLOW_MAX_CHARS",
+      "WORKFLOW_MAX_STEPS",
+      "WORKFLOW_VERSION",
+      "buildWorkflowScenario",
+      "isScenarioUrl",
+      "isSensitiveHint",
+      "planScenarioTabs",
+      "resolveStepTab",
+      "scenarioTabNames",
+      "tabCleanupList",
+      "tabStepLabel",
+      "validateScenario",
+      "validateScenarioTabs"
+    ],
+    "lib/ws-client.js": [
+      "BridgeClient"
+    ]
+  }
+}

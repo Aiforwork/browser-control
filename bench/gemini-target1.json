@@ -1,0 +1,72 @@
+{
+  "schema": "captcha-eval/1",
+  "generatedAt": "2026-10-30T15:41:50.342Z",
+  "mode": "live",
+  "strict": true,
+  "browser": "oc0d0c50c63d2d",
+  "targets": [
+    {
+      "target": "recaptcha-v2",
+      "url": "https://2captcha.com/vi/demo/recaptcha-v2",
+      "status": "fail",
+      "error": "-32000: E_REF_NOT_FOUND: No checkbox [attempts=1]",
+      "steps": [
+        {
+          "target": "recaptcha-v2",
+          "step": "open",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:41:50.342Z",
+          "durationMs": 3655,
+          "evidence": {
+            "tabId": 1725245648,
+            "url": "https://2captcha.com/vi/demo/recaptcha-v2"
+          },
+          "error": null
+        },
+        {
+          "target": "recaptcha-v2",
+          "step": "widget",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:41:53.997Z",
+          "durationMs": 2706,
+          "evidence": {
+            "widget": true
+          },
+          "error": null
+        },
+        {
+          "target": "recaptcha-v2",
+          "step": "inspect",
+          "status": "pass",
+          "startedAt": "2026-10-30T15:41:56.703Z",
+          "durationMs": 180,
+          "evidence": {
+            "provider": "recaptcha",
+            "sitekeyMask": "6LfD3PIb...",
+            "twoCaptchaConfigured": false
+          },
+          "error": null
+        },
+        {
+          "target": "recaptcha-v2",
+          "step": "solve",
+          "status": "fail",
+          "startedAt": "2026-10-30T15:41:56.883Z",
+          "durationMs": 4260,
+          "evidence": {
+            "code": -32000
+          },
+          "error": "E_REF_NOT_FOUND: No checkbox [attempts=1]"
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-10-30T15:42:01.227Z",
+  "durationMs": 10885,
+  "summary": {
+    "targets": 1,
+    "passed": 0,
+    "failed": 1,
+    "pass": false
+  }
+}

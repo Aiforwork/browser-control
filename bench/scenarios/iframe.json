@@ -1,0 +1,28 @@
+{
+  "name": "iframe-frame",
+  "url": "{{base}}/frame",
+  "steps": [
+    {
+      "tool": "snapshot",
+      "args": { "frames": true },
+      "expect": [
+        { "path": "frameCount", "gte": 1 },
+        { "path": "frames.0.alias", "equals": "f1" }
+      ]
+    },
+    {
+      "tool": "read_text",
+      "args": { "frame": "f1", "selector": "#frame-text" },
+      "expectTextContains": "inside-frame"
+    },
+    {
+      "tool": "click",
+      "args": { "frame": "f1", "selector": "#frame-btn", "waitActionable": true, "actionabilityPolicy": "fast" }
+    },
+    {
+      "tool": "evaluate",
+      "args": { "frame": "f1", "expression": "document.querySelector('#frame-status').textContent" },
+      "expect": { "path": "value", "equals": "clicked-frame" }
+    }
+  ]
+}

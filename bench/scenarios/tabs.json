@@ -1,0 +1,39 @@
+{
+  "name": "multi-tab-login-spa",
+  "tabs": {
+    "login": { "url": "{{base}}/login" },
+    "app": { "url": "{{base}}/spa" }
+  },
+  "steps": [
+    {
+      "tab": "login",
+      "tool": "set_value",
+      "args": { "selector": "#email", "value": "agent@test.dev" }
+    },
+    {
+      "tab": "login",
+      "tool": "set_value",
+      "args": { "selector": "#password", "value": "secret" }
+    },
+    {
+      "tab": "login",
+      "tool": "click",
+      "args": { "selector": "#login", "waitActionable": true, "actionableTimeoutMs": 4000 }
+    },
+    {
+      "tab": "login",
+      "tool": "assert",
+      "args": { "selector": "#status", "assertState": "text", "text": "welcome", "timeoutMs": 4000 }
+    },
+    {
+      "tab": "app",
+      "tool": "click",
+      "args": { "selector": "#load", "settle": true, "settleTimeoutMs": 4000, "settleQuietMs": 150 }
+    },
+    {
+      "tab": "app",
+      "tool": "assert",
+      "args": { "selector": "#status", "assertState": "text", "text": "loaded:42", "timeoutMs": 4000 }
+    }
+  ]
+}

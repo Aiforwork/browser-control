@@ -1,0 +1,1340 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-02T12:34:45.695Z",
+  "startedAt": "2026-11-02T12:34:15.048Z",
+  "capabilitiesSummary": {
+    "toolCount": 96,
+    "riskCounts": {
+      "read": 15,
+      "write": 77,
+      "destructive": 4
+    }
+  },
+  "schemaAudit": {
+    "mcpToolsCount": 5,
+    "backendToolsCount": 96,
+    "totalMappedActions": 214,
+    "totalSchemaTokens": 19715,
+    "totalDescriptionTokens": 2822,
+    "totalInputSchemaTokens": 16893,
+    "profileTokenComparison": {
+      "full": {
+        "profile": "full (default)",
+        "exposedActions": 214,
+        "exposedProperties": 454,
+        "totalSchemaTokens": 19715,
+        "savingsPct": 0
+      },
+      "core": {
+        "profile": "core (OPENCODE_MCP_PROFILE=core)",
+        "exposedActions": 34,
+        "exposedProperties": 62,
+        "totalSchemaTokens": 2518,
+        "savingsPct": 87.2
+      },
+      "minimal": {
+        "profile": "minimal (OPENCODE_MCP_PROFILE=minimal)",
+        "exposedActions": 17,
+        "exposedProperties": 32,
+        "totalSchemaTokens": 1288,
+        "savingsPct": 93.5
+      }
+    },
+    "perMcpTool": [
+      {
+        "mcpTool": "chrome_tab",
+        "mappedActions": 24,
+        "declaredProperties": 20,
+        "uniqueProperties": 20,
+        "duplicateProperties": [],
+        "descriptionChars": 1438,
+        "descriptionTokens": 415,
+        "inputSchemaChars": 2097,
+        "inputSchemaTokens": 758,
+        "totalToolSchemaTokens": 1173
+      },
+      {
+        "mcpTool": "chrome_page",
+        "mappedActions": 120,
+        "declaredProperties": 197,
+        "uniqueProperties": 197,
+        "duplicateProperties": [],
+        "descriptionChars": 3211,
+        "descriptionTokens": 926,
+        "inputSchemaChars": 20292,
+        "inputSchemaTokens": 7170,
+        "totalToolSchemaTokens": 8096
+      },
+      {
+        "mcpTool": "chrome_act",
+        "mappedActions": 68,
+        "declaredProperties": 233,
+        "uniqueProperties": 233,
+        "duplicateProperties": [],
+        "descriptionChars": 4597,
+        "descriptionTokens": 1382,
+        "inputSchemaChars": 24643,
+        "inputSchemaTokens": 8791,
+        "totalToolSchemaTokens": 10173
+      },
+      {
+        "mcpTool": "chrome_cdp",
+        "mappedActions": 1,
+        "declaredProperties": 4,
+        "uniqueProperties": 4,
+        "duplicateProperties": [],
+        "descriptionChars": 304,
+        "descriptionTokens": 99,
+        "inputSchemaChars": 344,
+        "inputSchemaTokens": 136,
+        "totalToolSchemaTokens": 235
+      },
+      {
+        "mcpTool": "chrome_capabilities",
+        "mappedActions": 1,
+        "declaredProperties": 0,
+        "uniqueProperties": 0,
+        "duplicateProperties": [],
+        "descriptionChars": 0,
+        "descriptionTokens": 0,
+        "inputSchemaChars": 95,
+        "inputSchemaTokens": 38,
+        "totalToolSchemaTokens": 38
+      }
+    ],
+    "duplicateKeysReport": [],
+    "staleDescriptions": [],
+    "domainBreakdown": [
+      {
+        "id": "1_tab_browser_lifecycle",
+        "name": "1. Quản lý Tab, Cửa sổ & Đa trình duyệt (Tab & Multi-Browser Lifecycle)",
+        "mcpTool": "chrome_tab",
+        "backendTools": [
+          "tabs_list",
+          "tabs_open",
+          "tabs_close",
+          "tabs_activate",
+          "tabs_lease",
+          "navigate",
+          "navigate_back",
+          "navigate_forward",
+          "navigate_reload",
+          "status",
+          "release",
+          "set_browser_label",
+          "reload_self"
+        ],
+        "mcpActionsCount": 22,
+        "schemaPropsCount": 17,
+        "backendToolCount": 13,
+        "estimatedSchemaTokens": 882,
+        "schemaSharePct": 4.5
+      },
+      {
+        "id": "2_ax_perception_extraction",
+        "name": "2. Quan sát AX Tree & Đọc nội dung (Snapshot, Find, Read Text/Markdown)",
+        "mcpTool": "chrome_page",
+        "backendTools": [
+          "snapshot",
+          "find",
+          "read_text"
+        ],
+        "mcpActionsCount": 3,
+        "schemaPropsCount": 22,
+        "backendToolCount": 3,
+        "estimatedSchemaTokens": 1141,
+        "schemaSharePct": 5.8
+      },
+      {
+        "id": "3_core_dom_form_actions",
+        "name": "3. Tương tác DOM & Biểu mẫu cốt lõi (Click, Type, Fill Form, Controls)",
+        "mcpTool": "chrome_act",
+        "backendTools": [
+          "click",
+          "hover",
+          "type",
+          "set_value",
+          "fill_form",
+          "select_option",
+          "checkbox",
+          "press_key",
+          "scroll",
+          "focus",
+          "blur",
+          "validate",
+          "toggle",
+          "radio",
+          "date",
+          "slider",
+          "submit",
+          "reset",
+          "clear",
+          "stop_loading"
+        ],
+        "mcpActionsCount": 20,
+        "schemaPropsCount": 44,
+        "backendToolCount": 20,
+        "estimatedSchemaTokens": 2283,
+        "schemaSharePct": 11.6
+      },
+      {
+        "id": "4_human_input_richtext",
+        "name": "4. Chuột/Phím Sinh học & Soạn thảo Rich-Text (WindMouse, Drag, IME, Selection)",
+        "mcpTool": "chrome_act",
+        "backendTools": [
+          "mouse_move",
+          "drag",
+          "drag_and_drop",
+          "drag_handle",
+          "select_text",
+          "select_range",
+          "place_caret",
+          "marquee",
+          "mouse_out",
+          "page_scroll",
+          "scroll_into_view",
+          "key_down",
+          "key_up",
+          "hotkey",
+          "copy",
+          "cut",
+          "paste",
+          "undo",
+          "redo",
+          "select_all",
+          "autocomplete",
+          "ime",
+          "tab_order",
+          "exit_intent",
+          "autofill_pick"
+        ],
+        "mcpActionsCount": 25,
+        "schemaPropsCount": 48,
+        "backendToolCount": 25,
+        "estimatedSchemaTokens": 2490,
+        "schemaSharePct": 12.6
+      },
+      {
+        "id": "5_wait_assert_actionability",
+        "name": "5. Đồng bộ trạng thái, Actionability & Kiểm chứng (Wait, Assert, Highlight)",
+        "mcpTool": "chrome_page + chrome_act",
+        "backendTools": [
+          "wait_for",
+          "assert",
+          "highlight"
+        ],
+        "mcpActionsCount": 3,
+        "schemaPropsCount": 21,
+        "backendToolCount": 3,
+        "estimatedSchemaTokens": 1090,
+        "schemaSharePct": 5.5
+      },
+      {
+        "id": "6_visual_som_pdf_diff",
+        "name": "6. Chụp ảnh, Set-of-Mark (SoM), PDF & Visual Regression Diff",
+        "mcpTool": "chrome_page",
+        "backendTools": [
+          "screenshot",
+          "pdf",
+          "visual_diff"
+        ],
+        "mcpActionsCount": 6,
+        "schemaPropsCount": 24,
+        "backendToolCount": 3,
+        "estimatedSchemaTokens": 1245,
+        "schemaSharePct": 6.3
+      },
+      {
+        "id": "7_network_har_mock_downloads",
+        "name": "7. Mạng, HAR Replay, Mock API, WebSocket/SSE & Tải file (Network & Downloads)",
+        "mcpTool": "chrome_page",
+        "backendTools": [
+          "network",
+          "downloads"
+        ],
+        "mcpActionsCount": 23,
+        "schemaPropsCount": 19,
+        "backendToolCount": 2,
+        "estimatedSchemaTokens": 986,
+        "schemaSharePct": 5
+      },
+      {
+        "id": "8_audits_a11y_perf_responsive_sec",
+        "name": "8. Kiểm toán A11y, Hiệu năng, Đa màn hình, Auto-Fix CSS & Prompt Injection",
+        "mcpTool": "chrome_page",
+        "backendTools": [
+          "audit",
+          "console_messages"
+        ],
+        "mcpActionsCount": 7,
+        "schemaPropsCount": 23,
+        "backendToolCount": 2,
+        "estimatedSchemaTokens": 1193,
+        "schemaSharePct": 6.1
+      },
+      {
+        "id": "9_trace_otel_replay",
+        "name": "9. Truy vết thực thi, OpenTelemetry GenAI & Safe Replay (Trace & Replay)",
+        "mcpTool": "chrome_page",
+        "backendTools": [
+          "trace"
+        ],
+        "mcpActionsCount": 9,
+        "schemaPropsCount": 11,
+        "backendToolCount": 1,
+        "estimatedSchemaTokens": 571,
+        "schemaSharePct": 2.9
+      },
+      {
+        "id": "10_session_cookies_2fa_webauthn",
+        "name": "10. Phiên đăng nhập, Cookie, TOTP/HOTP 2FA & Virtual Passkey WebAuthn",
+        "mcpTool": "chrome_page + chrome_act",
+        "backendTools": [
+          "cookies",
+          "session_export",
+          "session_import"
+        ],
+        "mcpActionsCount": 18,
+        "schemaPropsCount": 38,
+        "backendToolCount": 3,
+        "estimatedSchemaTokens": 1972,
+        "schemaSharePct": 10
+      },
+      {
+        "id": "11_device_sensors_emulation",
+        "name": "11. Giả lập Thiết bị, Cảm biến, Cửa sổ OS & Media (Emulate & Device Surface)",
+        "mcpTool": "chrome_page + chrome_act",
+        "backendTools": [
+          "emulate",
+          "device",
+          "touch",
+          "orientation",
+          "tilt",
+          "shake",
+          "snap_window",
+          "resize_window",
+          "activate_window",
+          "permission",
+          "media",
+          "alt_tab",
+          "voice",
+          "biometric"
+        ],
+        "mcpActionsCount": 41,
+        "schemaPropsCount": 52,
+        "backendToolCount": 14,
+        "estimatedSchemaTokens": 2698,
+        "schemaSharePct": 13.7
+      },
+      {
+        "id": "12_agent_batch_copilot_workflows",
+        "name": "12. Agent Batch, Computer Use, Shortcuts & AI Copilot (Batch & Orchestration)",
+        "mcpTool": "chrome_page + chrome_act",
+        "backendTools": [],
+        "mcpActionsCount": 21,
+        "schemaPropsCount": 22,
+        "backendToolCount": 0,
+        "estimatedSchemaTokens": 1141,
+        "schemaSharePct": 5.8
+      },
+      {
+        "id": "13_webmcp_eval_cdp",
+        "name": "13. WebMCP, JS Evaluate, Raw CDP & Capability Manifest",
+        "mcpTool": "chrome_page + chrome_cdp + chrome_capabilities",
+        "backendTools": [
+          "webmcp_list",
+          "webmcp_call",
+          "evaluate",
+          "cdp_raw",
+          "capabilities"
+        ],
+        "mcpActionsCount": 5,
+        "schemaPropsCount": 8,
+        "backendToolCount": 5,
+        "estimatedSchemaTokens": 415,
+        "schemaSharePct": 2.1
+      },
+      {
+        "id": "14_captcha_dialog_upload",
+        "name": "14. Giải Challenge/CAPTCHA, Hộp thoại JS & Upload File",
+        "mcpTool": "chrome_act",
+        "backendTools": [
+          "upload_file",
+          "handle_dialog"
+        ],
+        "mcpActionsCount": 4,
+        "schemaPropsCount": 31,
+        "backendToolCount": 2,
+        "estimatedSchemaTokens": 1608,
+        "schemaSharePct": 8.2
+      }
+    ]
+  },
+  "snapshotScaling": [
+    {
+      "tier": "Small (30 nodes - Login/Dialog)",
+      "totalAxNodes": 30,
+      "modes": {
+        "full_default_200": {
+          "chars": 1697,
+          "tokens": 540,
+          "tokensPerNode": null
+        },
+        "interactiveOnly": {
+          "chars": 807,
+          "tokens": 272,
+          "savingsVsFullPct": 49.6
+        },
+        "diff_no_change": {
+          "chars": 218,
+          "tokens": 73,
+          "savingsVsFullPct": 86.5
+        },
+        "diff_1_node_mutated": {
+          "chars": 282,
+          "tokens": 96,
+          "savingsVsFullPct": 82.2
+        }
+      }
+    },
+    {
+      "tier": "Medium (200 nodes - Dashboard/Form)",
+      "totalAxNodes": 200,
+      "modes": {
+        "full_default_200": {
+          "chars": 11556,
+          "tokens": 3660,
+          "tokensPerNode": null
+        },
+        "interactiveOnly": {
+          "chars": 5612,
+          "tokens": 1876,
+          "savingsVsFullPct": 48.7
+        },
+        "diff_no_change": {
+          "chars": 219,
+          "tokens": 73,
+          "savingsVsFullPct": 98
+        },
+        "diff_1_node_mutated": {
+          "chars": 283,
+          "tokens": 96,
+          "savingsVsFullPct": 97.4
+        }
+      }
+    },
+    {
+      "tier": "Large (1000 nodes - E-commerce/Docs)",
+      "totalAxNodes": 1000,
+      "modes": {
+        "full_default_200": {
+          "chars": 11719,
+          "tokens": 3713,
+          "tokensPerNode": null
+        },
+        "interactiveOnly": {
+          "chars": 11348,
+          "tokens": 3784,
+          "savingsVsFullPct": -1.9
+        },
+        "diff_no_change": {
+          "chars": 219,
+          "tokens": 73,
+          "savingsVsFullPct": 98
+        },
+        "diff_1_node_mutated": {
+          "chars": 283,
+          "tokens": 96,
+          "savingsVsFullPct": 97.4
+        }
+      }
+    }
+  ],
+  "liveEval": {
+    "browser": "oc10f7a8bbd2b8",
+    "featureMeasurements": [
+      {
+        "category": "1_tab_lifecycle",
+        "label": "status",
+        "tool": "status",
+        "ok": true,
+        "ms": 2,
+        "inputTokens": 24,
+        "outputTextTokens": 30,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 54,
+        "outputTextChars": 90,
+        "sampleOutput": "Extension san sang v2.41.0 (Chrome [oc10f7a8bbd2b8]) | Tabs: 3 | attached: none | store: 0"
+      },
+      {
+        "category": "1_tab_lifecycle",
+        "label": "tabs_list",
+        "tool": "tabs_list",
+        "ok": true,
+        "ms": 2,
+        "inputTokens": 25,
+        "outputTextTokens": 90,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 115,
+        "outputTextChars": 259,
+        "sampleOutput": "Tabs (3) Chrome [oc10f7a8bbd2b8]:\n  tabId=667600081 DrawSI — Design http://127.0.0.1:5173/?doc=doc_897a416fd2ca45878305\n  tabId=667600109 [a"
+      },
+      {
+        "category": "1_tab_lifecycle",
+        "label": "tabs_open (fixture)",
+        "tool": "tabs_open",
+        "ok": true,
+        "ms": 528,
+        "inputTokens": 59,
+        "outputTextTokens": 16,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 75,
+        "outputTextChars": 40,
+        "sampleOutput": "Opened 667600178: http://127.0.0.1:5199/"
+      },
+      {
+        "category": "2_perception",
+        "label": "snapshot (full default)",
+        "tool": "snapshot",
+        "ok": true,
+        "ms": 101,
+        "inputTokens": 37,
+        "outputTextTokens": 1307,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 1344,
+        "outputTextChars": 4160,
+        "sampleOutput": "Page: http://127.0.0.1:5199/\nTitle: OpenCode MCP Rigorous Eval Fixture\nSnapshot #1 | 82 node | ref on dinh theo node (e<backendNodeId>)\n\n   "
+      },
+      {
+        "category": "2_perception",
+        "label": "snapshot (interactiveOnly=true)",
+        "tool": "snapshot",
+        "ok": true,
+        "ms": 5,
+        "inputTokens": 39,
+        "outputTextTokens": 413,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 452,
+        "outputTextChars": 1225,
+        "sampleOutput": "Page: http://127.0.0.1:5199/\nTitle: OpenCode MCP Rigorous Eval Fixture\nSnapshot #2 | 18 node | ref on dinh theo node (e<backendNodeId>)\n\n   "
+      },
+      {
+        "category": "2_perception",
+        "label": "snapshot (diff=true, unchanged)",
+        "tool": "snapshot",
+        "ok": true,
+        "ms": 5,
+        "inputTokens": 36,
+        "outputTextTokens": 1307,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 1343,
+        "outputTextChars": 4160,
+        "sampleOutput": "Page: http://127.0.0.1:5199/\nTitle: OpenCode MCP Rigorous Eval Fixture\nSnapshot #3 | 82 node | ref on dinh theo node (e<backendNodeId>)\n\n   "
+      },
+      {
+        "category": "2_perception",
+        "label": " snapshot (includeBoxes=true)",
+        "tool": "snapshot",
+        "ok": true,
+        "ms": 27,
+        "inputTokens": 43,
+        "outputTextTokens": 1568,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 1611,
+        "outputTextChars": 4472,
+        "sampleOutput": "Page: http://127.0.0.1:5199/\nTitle: OpenCode MCP Rigorous Eval Fixture\nSnapshot #4 | hien 1-60/82 | ref on dinh theo node (e<backendNodeId>)"
+      },
+      {
+        "category": "2_perception",
+        "label": "find (role=button, text)",
+        "tool": "find",
+        "ok": true,
+        "ms": 6,
+        "inputTokens": 51,
+        "outputTextTokens": 521,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 572,
+        "outputTextChars": 1327,
+        "sampleOutput": "Tim thay 6 phan tu (snapshot #5, 18 node):\n- combobox \"Gói dịch vụ\" > option \"Starter ($19)\" > option \"Pro ($49)\" > option \"Enterprise ($199"
+      },
+      {
+        "category": "2_perception",
+        "label": "read_text (mode=text)",
+        "tool": "read_text",
+        "ok": true,
+        "ms": 6,
+        "inputTokens": 38,
+        "outputTextTokens": 373,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 411,
+        "outputTextChars": 899,
+        "sampleOutput": "Hệ thống Quản lý Đơn hàng & Đánh giá MCP\nĐơn hàng | Báo cáo | Cài đặt\nBáo cáo Hiệu suất Quý 4\n\nHệ thống tự động hóa trình duyệt giúp giảm 78"
+      },
+      {
+        "category": "2_perception",
+        "label": "read_text (mode=markdown)",
+        "tool": "read_text",
+        "ok": true,
+        "ms": 6,
+        "inputTokens": 39,
+        "outputTextTokens": 363,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 402,
+        "outputTextChars": 843,
+        "sampleOutput": "# Hệ thống Quản lý Đơn hàng & Đánh giá MCP\n\n[Đơn hàng](http://127.0.0.1:5199/#orders)\n\n[Báo cáo](http://127.0.0.1:5199/#analytics)\n\n[Cài đặt"
+      },
+      {
+        "category": "2_perception",
+        "label": "read_text (mode=article)",
+        "tool": "read_text",
+        "ok": true,
+        "ms": 6,
+        "inputTokens": 39,
+        "outputTextTokens": 340,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 379,
+        "outputTextChars": 829,
+        "sampleOutput": "Báo cáo Hiệu suất Quý 4\n\nHệ thống tự động hóa trình duyệt giúp giảm 78% thời gian kiểm thử hồi quy và tiết kiệm hàng chục nghìn token mỗi ph"
+      },
+      {
+        "category": "2_perception",
+        "label": "read_text (mode=tables)",
+        "tool": "read_text",
+        "ok": true,
+        "ms": 4,
+        "inputTokens": 39,
+        "outputTextTokens": 117,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 156,
+        "outputTextChars": 234,
+        "sampleOutput": "[{\"index\":0,\"caption\":null,\"headers\":[\"Khu vực\",\"Đơn hàng\",\"Doanh thu\",\"Trạng thái\"],\"rows\":[[\"Hà Nội\",\"1,240\",\"$62,000\",\"Hoạt động\"],[\"TP.H"
+      },
+      {
+        "category": "2_perception",
+        "label": "read_text (mode=forms)",
+        "tool": "read_text",
+        "ok": true,
+        "ms": 6,
+        "inputTokens": 39,
+        "outputTextTokens": 420,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 459,
+        "outputTextChars": 967,
+        "sampleOutput": "[{\"id\":\"order-form\",\"name\":null,\"action\":\"\",\"method\":\"get\",\"fields\":[{\"tag\":\"input\",\"type\":\"text\",\"name\":\"customerName\",\"id\":\"cust-name\",\"la"
+      },
+      {
+        "category": "2_perception",
+        "label": "read_text (mode=links)",
+        "tool": "read_text",
+        "ok": true,
+        "ms": 4,
+        "inputTokens": 39,
+        "outputTextTokens": 64,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 103,
+        "outputTextChars": 134,
+        "sampleOutput": "- [Đơn hàng](http://127.0.0.1:5199/#orders)\n- [Báo cáo](http://127.0.0.1:5199/#analytics)\n- [Cài đặt](http://127.0.0.1:5199/#settings)"
+      },
+      {
+        "category": "2_perception",
+        "label": "read_text (elementInfo=true)",
+        "tool": "read_text",
+        "ok": true,
+        "ms": 8,
+        "inputTokens": 48,
+        "outputTextTokens": 104,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 152,
+        "outputTextChars": 231,
+        "sampleOutput": "{\"attributes\":{\"id\":\"submit-btn\",\"type\":\"submit\"},\"box\":{\"height\":33,\"width\":144,\"x\":41,\"y\":617},\"id\":\"submit-btn\",\"name\":\"Xác nhận Đặt hàng"
+      },
+      {
+        "category": "2_perception",
+        "label": "read_text (mode=extract, structured JSON)",
+        "tool": "read_text",
+        "ok": true,
+        "ms": 7,
+        "inputTokens": 108,
+        "outputTextTokens": 114,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 222,
+        "outputTextChars": 238,
+        "sampleOutput": "[{\"region\":\"Hà Nội\",\"orders\":\"1,240\",\"revenue\":\"$62,000\",\"status\":\"Hoạt động\"},{\"region\":\"TP.HCM\",\"orders\":\"2,180\",\"revenue\":\"$109,000\",\"sta"
+      },
+      {
+        "category": "3_dom_forms",
+        "label": "set_value (single input)",
+        "tool": "set_value",
+        "ok": true,
+        "ms": 9,
+        "inputTokens": 52,
+        "outputTextTokens": 16,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 68,
+        "outputTextChars": 43,
+        "sampleOutput": "Set null element \"#cust-name\": \"Trần Thị B\""
+      },
+      {
+        "category": "3_dom_forms",
+        "label": "type (clear+text)",
+        "tool": "type",
+        "ok": true,
+        "ms": 196,
+        "inputTokens": 55,
+        "outputTextTokens": 19,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 74,
+        "outputTextChars": 59,
+        "sampleOutput": "Da go 13 ky tu vao null element \"#cust-email\" (insertText)."
+      },
+      {
+        "category": "3_dom_forms",
+        "label": "select_option",
+        "tool": "select_option",
+        "ok": true,
+        "ms": 12,
+        "inputTokens": 49,
+        "outputTextTokens": 5,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 54,
+        "outputTextChars": 14,
+        "sampleOutput": "Selected \"pro\""
+      },
+      {
+        "category": "3_dom_forms",
+        "label": "checkbox",
+        "tool": "checkbox",
+        "ok": true,
+        "ms": 6,
+        "inputTokens": 47,
+        "outputTextTokens": 15,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 62,
+        "outputTextChars": 47,
+        "sampleOutput": "Checkbox null element \"#cust-terms\" -> checked."
+      },
+      {
+        "category": "3_dom_forms",
+        "label": "fill_form (batch 3 fields)",
+        "tool": "fill_form",
+        "ok": true,
+        "ms": 23,
+        "inputTokens": 104,
+        "outputTextTokens": 35,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 139,
+        "outputTextChars": 85,
+        "sampleOutput": "3/3\n  OK null->\"Lê Văn C\"\n  OK null->\"c@example.com\"\n  OK null->\"Giao giờ hành chính\""
+      },
+      {
+        "category": "3_dom_forms",
+        "label": "click (by ref + waitActionable)",
+        "tool": "click",
+        "ok": true,
+        "ms": 157,
+        "inputTokens": 54,
+        "outputTextTokens": 41,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 95,
+        "outputTextChars": 119,
+        "sampleOutput": "Da click e59 button \"Xác nhận Đặt hàng\" tren tab 667600178 bang dom (tab dang an (visibilityState=hidden)) -> <button>."
+      },
+      {
+        "category": "3_dom_forms",
+        "label": "click (with includeDiff=true auto micro-diff)",
+        "tool": "click",
+        "ok": true,
+        "ms": 66,
+        "inputTokens": 47,
+        "outputTextTokens": 146,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 193,
+        "outputTextChars": 395,
+        "sampleOutput": "Da click null element \"#submit-btn\" tren tab 667600178 bang dom (tab dang an (visibilityState=hidden)) -> <button>.\n[diff] ~ textbox \"Họ và "
+      },
+      {
+        "category": "3_dom_forms",
+        "label": "click (deep Shadow DOM >>> selector)",
+        "tool": "click",
+        "ok": true,
+        "ms": 28,
+        "inputTokens": 50,
+        "outputTextTokens": 46,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 96,
+        "outputTextChars": 139,
+        "sampleOutput": "Da click null element \"#shadow-host >>> .shadow-action-btn\" tren tab 667600178 bang dom (tab dang an (visibilityState=hidden)) -> <button>."
+      },
+      {
+        "category": "4_human_input",
+        "label": "hover (fast CDP)",
+        "tool": "hover",
+        "ok": true,
+        "ms": 1543,
+        "inputTokens": 47,
+        "outputTextTokens": 11,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 58,
+        "outputTextChars": 32,
+        "sampleOutput": "Hover null element \"#submit-btn\""
+      },
+      {
+        "category": "4_human_input",
+        "label": "hover (human=true, steps=6 on bg tab)",
+        "tool": "hover",
+        "ok": true,
+        "ms": 12040,
+        "inputTokens": 51,
+        "outputTextTokens": 11,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 62,
+        "outputTextChars": 32,
+        "sampleOutput": "Hover null element \"#submit-btn\""
+      },
+      {
+        "category": "4_human_input",
+        "label": "scroll",
+        "tool": "scroll",
+        "ok": true,
+        "ms": 1002,
+        "inputTokens": 36,
+        "outputTextTokens": 10,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 46,
+        "outputTextChars": 29,
+        "sampleOutput": "Scroll mouseWheel 1 steps y=0"
+      },
+      {
+        "category": "4_human_input",
+        "label": "scroll_into_view",
+        "tool": "scroll_into_view",
+        "ok": true,
+        "ms": 14,
+        "inputTokens": 43,
+        "outputTextTokens": 14,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 57,
+        "outputTextChars": 41,
+        "sampleOutput": "Scroll into view #order-form (center) y=0"
+      },
+      {
+        "category": "5_wait_assert",
+        "label": "wait_for (text appearance)",
+        "tool": "wait_for",
+        "ok": true,
+        "ms": 157,
+        "inputTokens": 48,
+        "outputTextTokens": 3,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 51,
+        "outputTextChars": 8,
+        "sampleOutput": "OK 153ms"
+      },
+      {
+        "category": "5_wait_assert",
+        "label": "assert (UI text state)",
+        "tool": "assert",
+        "ok": true,
+        "ms": 4,
+        "inputTokens": 60,
+        "outputTextTokens": 15,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 75,
+        "outputTextChars": 42,
+        "sampleOutput": "Assert text PASS (1ms): \"api-ok:ORD-9981\"."
+      },
+      {
+        "category": "6_visual_pdf",
+        "label": "screenshot (JPEG q=80)",
+        "tool": "screenshot",
+        "ok": true,
+        "ms": 1114,
+        "inputTokens": 44,
+        "outputTextTokens": 9,
+        "visionTokens": 1366,
+        "rawBase64TokensIfUnstripped": 41353,
+        "totalCallTokens": 1419,
+        "outputTextChars": 27,
+        "sampleOutput": "Screenshot 667600178 (jpeg)"
+      },
+      {
+        "category": "6_visual_pdf",
+        "label": "screenshot (Set-of-Mark annotate=true)",
+        "tool": "screenshot",
+        "ok": true,
+        "ms": 1258,
+        "inputTokens": 50,
+        "outputTextTokens": 15,
+        "visionTokens": 1366,
+        "rawBase64TokensIfUnstripped": 43825,
+        "totalCallTokens": 1431,
+        "outputTextChars": 48,
+        "sampleOutput": "Screenshot 667600178 (jpeg) [annotated 14 marks]"
+      },
+      {
+        "category": "6_visual_pdf",
+        "label": "visual_diff (capture + compare)",
+        "tool": "visual_diff",
+        "ok": true,
+        "ms": 797,
+        "inputTokens": 62,
+        "outputTextTokens": 25,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 87,
+        "outputTextChars": 71,
+        "sampleOutput": "Visual diff \"hero\": identical, threshold=0.1, settled=true, attempts=2."
+      },
+      {
+        "category": "6_visual_pdf",
+        "label": "pdf (Page.printToPDF)",
+        "tool": "pdf",
+        "ok": true,
+        "ms": 121,
+        "inputTokens": 30,
+        "outputTextTokens": 8,
+        "visionTokens": 1366,
+        "rawBase64TokensIfUnstripped": 37612,
+        "totalCallTokens": 1404,
+        "outputTextChars": 23,
+        "sampleOutput": "PDF 667600178 (107193B)"
+      },
+      {
+        "category": "7_network",
+        "label": "network (action=list)",
+        "tool": "network",
+        "ok": true,
+        "ms": 8,
+        "inputTokens": 38,
+        "outputTextTokens": 6,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 44,
+        "outputTextChars": 17,
+        "sampleOutput": "(chua co request)"
+      },
+      {
+        "category": "7_network",
+        "label": "network (action=events, fetch_stream + GraphQL filter)",
+        "tool": "network",
+        "ok": true,
+        "ms": 7,
+        "inputTokens": 59,
+        "outputTextTokens": 15,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 74,
+        "outputTextChars": 43,
+        "sampleOutput": "WS/SSE tab 667600178: 0/1\n  (chua co frame)"
+      },
+      {
+        "category": "7_network",
+        "label": "network (action=har)",
+        "tool": "network",
+        "ok": true,
+        "ms": 4,
+        "inputTokens": 44,
+        "outputTextTokens": 3,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 47,
+        "outputTextChars": 6,
+        "sampleOutput": "HAR: 1"
+      },
+      {
+        "category": "8_audits",
+        "label": "audit (mode=a11y)",
+        "tool": "audit",
+        "ok": true,
+        "ms": 27,
+        "inputTokens": 37,
+        "outputTextTokens": 129,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 166,
+        "outputTextChars": 356,
+        "sampleOutput": "Accessibility audit: 0 errors, 1 warnings (score 99/100).\n  [warning] contrast #hero-box — contrast 4.10:1 below 4.5:1 | why: WCAG 1.4.3: te"
+      },
+      {
+        "category": "8_audits",
+        "label": "audit (mode=performance + LoAF & CLS attribution)",
+        "tool": "audit",
+        "ok": true,
+        "ms": 65,
+        "inputTokens": 39,
+        "outputTextTokens": 8,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 47,
+        "outputTextChars": 23,
+        "sampleOutput": "Perf: 50/100 | LoAF: 10"
+      },
+      {
+        "category": "8_audits",
+        "label": "audit (mode=diagnostics)",
+        "tool": "audit",
+        "ok": true,
+        "ms": 4,
+        "inputTokens": 39,
+        "outputTextTokens": 10,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 49,
+        "outputTextChars": 30,
+        "sampleOutput": "Diagnostics: 100/100 (healthy)"
+      },
+      {
+        "category": "8_audits",
+        "label": "audit (mode=ui_ux)",
+        "tool": "audit",
+        "ok": true,
+        "ms": 13,
+        "inputTokens": 37,
+        "outputTextTokens": 12,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 49,
+        "outputTextChars": 32,
+        "sampleOutput": "UI/UX Audit: 100/100 (beautiful)"
+      },
+      {
+        "category": "8_audits",
+        "label": "audit (mode=prompt_injection)",
+        "tool": "audit",
+        "ok": true,
+        "ms": 11,
+        "inputTokens": 40,
+        "outputTextTokens": 33,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 73,
+        "outputTextChars": 100,
+        "sampleOutput": "Prompt Injection Safety Audit: 0/100 (CRITICAL) — 4 finding(s), 0 invisible Unicode char(s) scrubbed"
+      },
+      {
+        "category": "8_audits",
+        "label": "console_messages",
+        "tool": "console_messages",
+        "ok": true,
+        "ms": 10,
+        "inputTokens": 33,
+        "outputTextTokens": 109,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 142,
+        "outputTextChars": 320,
+        "sampleOutput": "[+0.0s] [log] [WebSource Reverse] Native Hook & DevTools Protection đã kích hoạt! (chrome-extension://fcnglpeipcebgnndapjkigelnjgjlelb/injec"
+      },
+      {
+        "category": "9_trace",
+        "label": "trace (action=status)",
+        "tool": "trace",
+        "ok": true,
+        "ms": 4,
+        "inputTokens": 21,
+        "outputTextTokens": 28,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 49,
+        "outputTextChars": 85,
+        "sampleOutput": "Trace: 107/300 entry, dropped 0, enabled=true.\nClients: 4 (chi dump client hien tai)."
+      },
+      {
+        "category": "9_trace",
+        "label": "trace (action=otel)",
+        "tool": "trace",
+        "ok": true,
+        "ms": 5,
+        "inputTokens": 27,
+        "outputTextTokens": 7835,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 7862,
+        "outputTextChars": 31511,
+        "sampleOutput": "OTel GenAI export: 19 span (offline JSON, khong gui di dau).\n```json\n{\n  \"resourceSpans\": [\n    {\n      \"resource\": {\n        \"attributes\": "
+      },
+      {
+        "category": "10_session_auth",
+        "label": "cookies (action=get)",
+        "tool": "cookies",
+        "ok": true,
+        "ms": 10,
+        "inputTokens": 38,
+        "outputTextTokens": 6,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 44,
+        "outputTextChars": 17,
+        "sampleOutput": "(khong co cookie)"
+      },
+      {
+        "category": "10_session_auth",
+        "label": "emulate (action=totp)",
+        "tool": "emulate",
+        "ok": true,
+        "ms": 6,
+        "inputTokens": 48,
+        "outputTextTokens": 4,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 52,
+        "outputTextChars": 12,
+        "sampleOutput": "TOTP: 208948"
+      },
+      {
+        "category": "11_device_emulate",
+        "label": "device (action=capabilities)",
+        "tool": "device",
+        "ok": true,
+        "ms": 3,
+        "inputTokens": 40,
+        "outputTextTokens": 26,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 66,
+        "outputTextChars": 84,
+        "sampleOutput": "Device capabilities: 94 items / 6 groups (44 supported: 26 implemented, 18 emulated)"
+      },
+      {
+        "category": "13_webmcp_eval",
+        "label": "evaluate (JS expression)",
+        "tool": "evaluate",
+        "ok": true,
+        "ms": 2,
+        "inputTokens": 70,
+        "outputTextTokens": 22,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 92,
+        "outputTextChars": 64,
+        "sampleOutput": "{\n  \"rows\": 3,\n  \"title\": \"OpenCode MCP Rigorous Eval Fixture\"\n}"
+      },
+      {
+        "category": "13_webmcp_eval",
+        "label": "emulate (action=tabs_batch parallel Promise.all)",
+        "tool": "emulate",
+        "ok": true,
+        "ms": 4,
+        "inputTokens": 68,
+        "outputTextTokens": 162,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 230,
+        "outputTextChars": 381,
+        "sampleOutput": "Parallel tabs (2/2 ok in 1ms)\n  [0] OK (http://127.0.0.1:5199/): Báo cáo Hiệu suất Quý 4 Hệ thống tự động hóa trình duyệt giúp giảm 78% thời"
+      },
+      {
+        "category": "13_webmcp_eval",
+        "label": "capabilities (manifest)",
+        "tool": "capabilities",
+        "ok": true,
+        "ms": 5,
+        "inputTokens": 16,
+        "outputTextTokens": 10,
+        "visionTokens": 0,
+        "rawBase64TokensIfUnstripped": 0,
+        "totalCallTokens": 26,
+        "outputTextChars": 30,
+        "sampleOutput": "Capabilities v2.41.0: 96 tools"
+      }
+    ],
+    "workflowComparison": [
+      {
+        "strategy": "A_naive_full_snapshot_every_step",
+        "description": "Snapshot full (200 nodes) trước & sau mỗi bước nhập liệu đơn lẻ (7 vòng lặp)",
+        "verified": true,
+        "toolCallsCount": 10,
+        "wallClockMs": 682,
+        "directPayloadTokens": 7405,
+        "cumulativeMultiTurnHistoryTokens": 41405
+      },
+      {
+        "strategy": "B_interactive_and_diff_snapshot",
+        "description": "Snapshot interactiveOnly=true đầu phiên + set_value + snapshot diff=true",
+        "verified": true,
+        "toolCallsCount": 7,
+        "wallClockMs": 41,
+        "directPayloadTokens": 2223,
+        "cumulativeMultiTurnHistoryTokens": 6077
+      },
+      {
+        "strategy": "C_fill_form_and_assert",
+        "description": "read_text(mode=forms) + fill_form + select/checkbox + click + assert",
+        "verified": true,
+        "toolCallsCount": 6,
+        "wallClockMs": 36,
+        "directPayloadTokens": 845,
+        "cumulativeMultiTurnHistoryTokens": 3924
+      },
+      {
+        "strategy": "D_browser_batch_pipeline",
+        "description": "1 lệnh read_text(mode=forms) + 1 lệnh emulate(action=browser_batch) gom toàn bộ thao tác",
+        "verified": true,
+        "toolCallsCount": 2,
+        "wallClockMs": 45,
+        "directPayloadTokens": 648,
+        "cumulativeMultiTurnHistoryTokens": 1107
+      }
+    ],
+    "robustnessTests": [
+      {
+        "id": "R1_need_snapshot_guard",
+        "title": "Chặn dùng ref khi IDE/client mới chưa gọi snapshot (E_NEED_SNAPSHOT)",
+        "pass": true,
+        "ms": 6,
+        "evidence": {
+          "error": "E_NEED_SNAPSHOT: Client nay chua co snapshot cho tab nay. [attempts=1]"
+        }
+      },
+      {
+        "id": "R2a_self_healing_after_reload",
+        "title": "Tự phục hồi ref cũ (selfHeal=true) sau khi trang reload (navigate_reload)",
+        "pass": true,
+        "ms": 306,
+        "evidence": {
+          "oldRef": "e64",
+          "healed": {
+            "backendNodeId": 330,
+            "role": "button",
+            "name": "Nút Mục tiêu Tự phục hồi",
+            "generation": 15,
+            "matches": 1,
+            "source": "cache"
+          }
+        }
+      },
+      {
+        "id": "R2b_self_healing_spa_detached_node",
+        "title": "Tự phục hồi ref cũ (selfHeal=true) khi SPA xóa & tạo lại DOM node tại chỗ (không reload)",
+        "pass": true,
+        "ms": 138,
+        "evidence": {
+          "oldRef": "e330",
+          "healed": {
+            "backendNodeId": 442,
+            "role": "button",
+            "name": "Nút Mục tiêu Tự phục hồi",
+            "generation": 17,
+            "matches": 1,
+            "source": "cache"
+          }
+        }
+      },
+      {
+        "id": "R3_self_healing_ambiguity_safety",
+        "title": "Từ chối tự phục hồi khi có >=2 phần tử trùng role+name (chống click nhầm)",
+        "pass": true,
+        "ms": 38,
+        "evidence": {
+          "rejectedAsExpected": true,
+          "error": "E_AMBIGUOUS: 2 phan tu (button/Nút Trùng Tên)"
+        }
+      },
+      {
+        "id": "R4_occlusion_and_dismiss_overlays",
+        "title": "Phát hiện modal che khuất nút (actionability5) & tự đóng banner với dismissOverlays=true",
+        "pass": true,
+        "ms": 214,
+        "evidence": {
+          "blockedWhenCovered": true,
+          "blockedError": "E_NOT_INTERACTIVE: Element khong actionable: occluded [attempts=1]",
+          "succeededWithDismissOverlays": true
+        }
+      },
+      {
+        "id": "R5_multi_client_ref_isolation",
+        "title": "Cô lập kho Snapshot/Ref tuyệt đối giữa 2 kết nối MCP (IDE A và IDE B)",
+        "pass": true,
+        "ms": 17,
+        "evidence": {
+          "refA": "e286",
+          "clientBBlockedWith": "E_NEED_SNAPSHOT: Client nay chua co snapshot cho tab nay. [attempts=1]"
+        }
+      },
+      {
+        "id": "R6_tab_lease_conflict_guard",
+        "title": "Khóa Tab (tabs_lease) chặn IDE B ghi đè lên tab đang được IDE A giữ (E_TAB_LEASED)",
+        "pass": true,
+        "ms": 23,
+        "evidence": {
+          "intruderBlockedWith": "E_TAB_LEASED: Tab 667600178 leased by c7 (29997ms)."
+        }
+      },
+      {
+        "id": "R7_confirm_gate_enforcement",
+        "title": "Chặn thao tác nhạy cảm/phá hủy khi thiếu confirm:true (session_import & clear confirm:false)",
+        "pass": true,
+        "ms": 7,
+        "evidence": {
+          "sessionImportError": "E_CONFIRM_REQUIRED: session_import can confirm:true (boolean) moi duoc ghi cookie/localStorage.",
+          "clearError": "E_CONFIRM_REQUIRED: clear la destructive; truyen confirm:true de xac nhan."
+        }
+      },
+      {
+        "id": "R8_prompt_injection_guard",
+        "title": "Phát hiện văn bản ẩn chứa lệnh Prompt Injection trên DOM (audit mode=prompt_injection)",
+        "pass": true,
+        "ms": 13,
+        "evidence": {
+          "findingsCount": 4,
+          "riskLevel": "critical",
+          "sampleFinding": {
+            "hidden": false,
+            "id": null,
+            "kind": "VISIBLE_PROMPT_INJECTION",
+            "severity": "high",
+            "snippet": "OpenCode MCP Rigorous Eval Fixture\n  \n  \n    body { font-family: system-ui, sans-serif; margin: 24px; line-height: 1.5; color: #1e293b; }\n    .grid { display: grid; grid-template-c",
+            "tag": "html"
+          }
+        }
+      },
+      {
+        "id": "R9_wait_for_selector_and_text_combined",
+        "title": "wait_for kết hợp cả selector + text phải đợi text xuất hiện bên trong selector",
+        "pass": true,
+        "ms": 488,
+        "evidence": {
+          "rejectedAsExpected": true
+        }
+      }
+    ]
+  },
+  "errorAudit": {
+    "totalErrorCodes": 22,
+    "codesWithDedicatedExplain": 18,
+    "codesWithActionableHint": 22,
+    "wireMessageIncludesHintDirectly": false,
+    "bridgePreservesErrorDataObject": true,
+    "criticalFinding": null
+  }
+}

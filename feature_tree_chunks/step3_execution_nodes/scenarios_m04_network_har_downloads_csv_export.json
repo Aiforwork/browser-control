@@ -1,0 +1,68 @@
+{
+  "step": 3,
+  "module_id": "M04",
+  "slug": "m04_network_har_downloads_csv_export",
+  "name": "Bắt Gói Tin Mạng XHR/Fetch (F17), HAR Replay, Quản Lý Tải Xuống (F26), Xuất Bảng CSV (F15) & Kho Phiên",
+  "contextcraft_tier": "FULL (u=1.00) — Execution Nodes with Preconditions, Action, Expected & Verifier",
+  "execution_nodes": [
+    {
+      "node_id": "NODE-M04-01",
+      "sub_feature": "F04.1",
+      "title": "Ghi nhận sự kiện mạng, xuất HAR 1.2 và phát lại phản hồi từ kho lưu trữ",
+      "preconditions": [
+        "Module lib/network-events.js được khởi tạo cho tab đang mở."
+      ],
+      "action_stimulus": "Thu thập chuỗi request/response HTTP, xuất cấu trúc HAR và kiểm tra chế độ replay.",
+      "expected_behavior": {
+        "har_version": "1.2",
+        "entries_captured_gt": 0,
+        "verification_command": "node --test test/unit/network-events.test.mjs"
+      },
+      "ears_specification": "WHILE (Module lib/network-events.js được khởi tạo cho tab đang mở.), WHEN (Thu thập chuỗi request/response HTTP, xuất cấu trúc HAR và kiểm tra chế độ replay.), THE M04 SHALL đảm bảo ({\"har_version\":\"1.2\",\"entries_captured_gt\":0,\"verification_command\":\"node --test test/unit/network-events.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/network-events.test.mjs",
+        "pass_criteria": "Exit code 0; tất cả bài kiểm thử trong network-events.test.mjs đều PASS."
+      }
+    },
+    {
+      "node_id": "NODE-M04-02",
+      "sub_feature": "F04.2",
+      "title": "Chuyển đổi bảng dữ liệu trên trang sang file CSV chuẩn UTF-8 BOM với 0 LLM Token (AGI F15)",
+      "preconditions": [
+        "Trang web có bảng dữ liệu <table> hoặc danh sách phần tử cấu trúc."
+      ],
+      "action_stimulus": "Gọi runUniversalAgiFeatureSkill({ featureId: 15, tabId: 5, sendCdp }).",
+      "expected_behavior": {
+        "ok": true,
+        "code": "F15",
+        "downloadFileName": "opencode-table-export.csv",
+        "has_utf8_bom_data_url": true,
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs"
+      },
+      "ears_specification": "WHILE (Trang web có bảng dữ liệu <table> hoặc danh sách phần tử cấu trúc.), WHEN (Gọi runUniversalAgiFeatureSkill({ featureId: 15, tabId: 5, sendCdp }).), THE M04 SHALL đảm bảo ({\"ok\":true,\"code\":\"F15\",\"downloadFileName\":\"opencode-table-export.csv\",\"has_utf8_bom_data_url\":true,\"verification_command\":\"node --test test/unit/phase-o-ai-chat-studio.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs",
+        "pass_criteria": "Exit code 0; tạo thành công data:text/csv;charset=utf-8 có BOM \\uFEFF."
+      }
+    },
+    {
+      "node_id": "NODE-M04-03",
+      "sub_feature": "F04.4",
+      "title": "Xuất và khôi phục phiên làm việc (Session Export/Import) tuân thủ rào chắn Origin",
+      "preconditions": [
+        "Module lib/session.js được nạp kèm cấu hình chính sách Origin."
+      ],
+      "action_stimulus": "Thực thi xuất và nhập dữ liệu cookie + localStorage của phiên.",
+      "expected_behavior": {
+        "session_restored": true,
+        "policy_enforced": true,
+        "verification_command": "node --test test/unit/session.test.mjs"
+      },
+      "ears_specification": "WHILE (Module lib/session.js được nạp kèm cấu hình chính sách Origin.), WHEN (Thực thi xuất và nhập dữ liệu cookie + localStorage của phiên.), THE M04 SHALL đảm bảo ({\"session_restored\":true,\"policy_enforced\":true,\"verification_command\":\"node --test test/unit/session.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/session.test.mjs",
+        "pass_criteria": "Exit code 0; toàn bộ bài test trong session.test.mjs đều PASS."
+      }
+    }
+  ]
+}

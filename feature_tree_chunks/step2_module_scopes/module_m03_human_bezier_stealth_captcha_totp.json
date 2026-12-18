@@ -1,0 +1,48 @@
+{
+  "step": 2,
+  "module_id": "M03",
+  "slug": "m03_human_bezier_stealth_captcha_totp",
+  "name": "Chuột Sinh Học Cubic Bezier + Fitts's Law, Chống Phát Hiện Bot, Vượt CAPTCHA (F03/F07) & 2FA TOTP (F19)",
+  "layer_or_port": "CDP Input + Stealth Engine",
+  "contextcraft_tier": "SKEL (u=0.82) — Scoped Module Signatures & Sub-Features",
+  "scope_constraint_for_ai": "CHỈ tập trung phân tích, sửa đổi và kiểm thử trong phạm vi nhánh M03 (Chuột Sinh Học Cubic Bezier + Fitts's Law, Chống Phát Hiện Bot, Vượt CAPTCHA (F03/F07) & 2FA TOTP (F19)). KHÔNG giải thích hoặc kiểm thử các module ngoài danh sách files của M03.",
+  "scoped_files": [
+    "lib/human.js",
+    "lib/keyboard.js",
+    "lib/auth.js",
+    "lib/tools-actions.js",
+    "lib/ai-studio.mjs"
+  ],
+  "sub_features": [
+    {
+      "code": "F03.1",
+      "title": "Cubic Bezier Trajectory & Fitts's Law Target Jitter (AGI F07)",
+      "desc": "Sinh quỹ đạo di chuột cong tự nhiên (buildBezierPath) với tốc độ biến thiên ease-in-out, điểm rơi lệch chuẩn Gaussian trong vùng phần tử và hiển thị con trỏ #__oc_human_cursor."
+    },
+    {
+      "code": "F03.2",
+      "title": "Cross-Origin Biometric CAPTCHA & Cloudflare Turnstile Verifier (AGI F03)",
+      "desc": "Tự động phát hiện iframe Cloudflare Turnstile, Google reCAPTCHA v2, hCaptcha, Press & Hold; tính tọa độ tâm ô checkbox ở viewport cha và click bằng chuột phần cứng Bezier."
+    },
+    {
+      "code": "F03.3",
+      "title": "RFC-6238 2FA TOTP Generator, OTP Extractor & WebAuthn Virtual Authenticator (AGI F19)",
+      "desc": "Sinh mã xác thực 2FA TOTP 6 số theo thời gian thực, tự động điền vào ô OTP trên trang web và giả lập khóa bảo mật WebAuthn/Passkey."
+    },
+    {
+      "code": "F03.4",
+      "title": "Anti-Fingerprinting Stealth Patches",
+      "desc": "Ẩn dấu vết navigator.webdriver, chuẩn hóa chrome.runtime, plugins, languages và WebGL vendor để vượt qua các bộ kiểm tra bot."
+    }
+  ],
+  "execution_node_ids": [
+    "NODE-M03-01",
+    "NODE-M03-02",
+    "NODE-M03-03",
+    "NODE-M03-04",
+    "NODE-M03-05",
+    "NODE-M03-06"
+  ],
+  "next_step_file": "step3_execution_nodes/scenarios_m03_human_bezier_stealth_captcha_totp.json",
+  "next_step_prompt": "step3_execution_nodes/PROMPT_STEP3_M03.md"
+}

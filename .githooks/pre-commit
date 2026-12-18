@@ -1,0 +1,94 @@
+#!/bin/sh
+# Backend lane guard for staged files.
+#
+# Two programs share this repo:
+#   - captcha demo E2E: agents/captcha/lanes.json + scripts/agent-policy.mjs
+#   - human-captcha:    program/lanes.json + scripts/program-guard.mjs
+#
+# Dispatch by branch so one program's lane map does not block the other.
+# Bypassing with --no-verify is a protocol violation. The integrator lane is
+# the only sanctioned bypass and requires AGENT_LANE=integrator.
+
+set -u
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "BLOCKED: node not found; cannot run the lane guard." >&2
+  exit 1
+fi
+
+branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo unknown)"
+
+# Wave-4 branches and lanes get the contract check before any lane guard.
+wave4=0
+case "$branch" in
+  integration/wave-4|feat/wave4-*|feature/wave4-*) wave4=1 ;;
+esac
+case "${AGENT_LANE:-}" in
+  wave4-*) wave4=1 ;;
+esac
+if [ "$wave4" = 1 ]; then
+  if [ ! -f scripts/wave4-doctor.mjs ]; then
+    echo "BLOCKED: scripts/wave4-doctor.mjs missing on a wave4 branch." >&2
+    exit 1
+  fi
+  if ! node scripts/wave4-doctor.mjs --offline >/dev/null; then
+    echo "BLOCKED: wave4-doctor offline check failed; fix the wave-4 contract before committing." >&2
+    exit 1
+  fi
+fi
+
+if printf '%s' "$branch" | grep -qi 'captcha-demo\|captcha-'; then
+  if [ -f agents/captcha/lanes.json ]; then
+    node scripts/agent-policy.mjs --staged
+    status=$?
+    label="captcha demo (agents/captcha/lanes.json)"
+  else
+    echo "BLOCKED: captcha lane manifest missing." >&2
+    exit 1
+  fi
+elif [ -f scripts/program-guard.mjs ] && [ -f program/lanes.json ]; then
+  if ! node scripts/program-guard.mjs --self-test >/dev/null; then
+    echo "BLOCKED: program-guard self-test failed; fix the guard before committing." >&2
+    exit 1
+  fi
+  if [ -f scripts/human-doctor.mjs ]; then
+    if ! node scripts/human-doctor.mjs --offline >/dev/null || ! node scripts/human-doctor.mjs --self-test >/dev/null; then
+      echo "BLOCKED: human-doctor offline/self-test failed." >&2
+      exit 1
+    fi
+  fi
+  if [ -n "${AGENT_LANE:-}" ]; then
+    node scripts/program-guard.mjs --lane "$AGENT_LANE" --staged
+  else
+    node scripts/program-guard.mjs --staged
+  fi
+  status=$?
+  label="human-captcha (program/lanes.json)"
+elif [ -f scripts/agent-policy.mjs ] && [ -f agents/captcha/lanes.json ]; then
+  node scripts/agent-policy.mjs --staged
+  status=$?
+  label="captcha demo (agents/captcha/lanes.json)"
+else
+  echo "BLOCKED: no lane guard available." >&2
+  exit 1
+fi
+
+if [ "$status" -ne 0 ]; then
+  echo "" >&2
+  echo "BLOCKED by .githooks/pre-commit ($label)." >&2
+  echo "  lane: ${AGENT_LANE:-<inferred from branch>}" >&2
+  echo "  do not retry with --no-verify; split or hand off the change instead." >&2
+  exit 1
+fi
+
+if [ -f scripts/focus-guard.mjs ]; then
+  node scripts/focus-guard.mjs --staged
+  if [ "$?" -ne 0 ]; then
+    echo "" >&2
+    echo "BLOCKED by .githooks/pre-commit (focus-guard)" >&2
+    echo "  every focus/active call in lib/**, background.js, popup.js requires // focus-optin: and preventFocusSteal." >&2
+    exit 1
+  fi
+fi
+
+exit 0

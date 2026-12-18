@@ -1,0 +1,90 @@
+{
+  "schema": "captcha-eval/1",
+  "generatedAt": "2026-10-30T13:21:48.091Z",
+  "mode": "live",
+  "strict": true,
+  "browser": "oc0d0c50c63d2d",
+  "targets": [
+    {
+      "target": "recaptcha-v2",
+      "url": "https://2captcha.com/vi/demo/recaptcha-v2",
+      "status": "pass",
+      "error": null,
+      "steps": [
+        {
+          "target": "recaptcha-v2",
+          "step": "open",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:21:48.092Z",
+          "durationMs": 3532,
+          "evidence": {
+            "tabId": 1725245196,
+            "url": "https://2captcha.com/vi/demo/recaptcha-v2"
+          },
+          "error": null
+        },
+        {
+          "target": "recaptcha-v2",
+          "step": "widget",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:21:51.624Z",
+          "durationMs": 378,
+          "evidence": {
+            "widget": true
+          },
+          "error": null
+        },
+        {
+          "target": "recaptcha-v2",
+          "step": "inspect",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:21:52.002Z",
+          "durationMs": 10724,
+          "evidence": {
+            "provider": "recaptcha",
+            "sitekeyMask": "6LfD3PIb...",
+            "twoCaptchaConfigured": false
+          },
+          "error": null
+        },
+        {
+          "target": "recaptcha-v2",
+          "step": "solve",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:22:02.726Z",
+          "durationMs": 17851,
+          "evidence": {
+            "via": "human-checkbox",
+            "tokenPresent": true,
+            "tokenLength": 2382,
+            "tokenMask": "0cAF****TbGf"
+          },
+          "error": null
+        },
+        {
+          "target": "recaptcha-v2",
+          "step": "page-verify",
+          "status": "pass",
+          "startedAt": "2026-10-30T13:22:20.577Z",
+          "durationMs": 1095,
+          "evidence": {
+            "tokenPresent": true,
+            "tokenLength": 2382,
+            "tokenMask": "0cAF****TbGf",
+            "pageCheck": true,
+            "successText": "Captcha đã được thông qua thành công!"
+          },
+          "error": null
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-10-30T13:22:21.753Z",
+  "durationMs": 33662,
+  "summary": {
+    "targets": 1,
+    "passed": 1,
+    "failed": 0,
+    "pass": true
+  }
+}

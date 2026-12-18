@@ -1,0 +1,1170 @@
+{
+  "file": "lib/tools.js",
+  "registerParams": [
+    "rpc",
+    "M",
+    "{store=new SnapshotStore(),leases=new TabLeases(),getConfig:_b=()=>({})}={}"
+  ],
+  "imports": [
+    {
+      "source": "./ax.js",
+      "names": [
+        "captureSnapshot",
+        "boxesFor"
+      ]
+    },
+    {
+      "source": "./refs.js",
+      "names": [
+        "SnapshotStore"
+      ]
+    },
+    {
+      "source": "./leases.js",
+      "names": [
+        "TabLeases"
+      ]
+    },
+    {
+      "source": "./protocol.js",
+      "names": [
+        "DEFAULT_CLIENT_ID"
+      ]
+    },
+    {
+      "source": "./errors.js",
+      "names": [
+        "E",
+        "ToolError",
+        "asToolError"
+      ]
+    },
+    {
+      "source": "./keyboard.js",
+      "names": [
+        "parseKey",
+        "keyEventPayloads"
+      ]
+    },
+    {
+      "source": "./dom.js",
+      "names": [
+        "dom"
+      ]
+    },
+    {
+      "source": "./forms.js",
+      "names": [
+        "forms"
+      ]
+    },
+    {
+      "source": "./wait.js",
+      "names": [
+        "waitForLoad",
+        "waitForFunction",
+        "waitForText",
+        "waitForNavigation",
+        "pageState"
+      ]
+    },
+    {
+      "source": "./browser-id.js",
+      "names": [
+        "setBrowserLabel",
+        "browserIdentity"
+      ]
+    },
+    {
+      "source": "./util.js",
+      "names": [
+        "mapLimit",
+        "truncate",
+        "num",
+        "bool",
+        "jsonBrief",
+        "sleep"
+      ]
+    },
+    {
+      "source": "./tools-extras.js",
+      "names": [
+        "registerExtras",
+        "buildHar",
+        "handleNetworkExtra",
+        "sanitizePromptInjectionText",
+        "sanitizeJsOutput",
+        "storeSessionImage",
+        "hideAgentIndicatorForCapture",
+        "restoreAgentIndicatorAfterCapture",
+        "uploadImageOrBase64File",
+        "articleTextProbeExpr"
+      ]
+    },
+    {
+      "source": "./network-events.js",
+      "names": [
+        "redactUrl"
+      ]
+    },
+    {
+      "source": "./tools-find.js",
+      "names": [
+        "registerFindTools"
+      ]
+    },
+    {
+      "source": "./tools-trace.js",
+      "names": [
+        "registerTraceTools"
+      ]
+    },
+    {
+      "source": "./tools-session.js",
+      "names": [
+        "registerSessionTools"
+      ]
+    },
+    {
+      "source": "./tools-visual.js",
+      "names": [
+        "registerVisualTools"
+      ]
+    },
+    {
+      "source": "./tools-actions.js",
+      "names": [
+        "registerActionTools"
+      ]
+    },
+    {
+      "source": "./mask.js",
+      "names": [
+        "applySensitiveMask"
+      ]
+    },
+    {
+      "source": "./tools-assert.js",
+      "names": [
+        "registerAssertTool"
+      ]
+    },
+    {
+      "source": "./webmcp.js",
+      "names": [
+        "registerWebmcpTools"
+      ]
+    },
+    {
+      "source": "./capabilities.js",
+      "names": [
+        "buildCapabilities"
+      ]
+    },
+    {
+      "source": "./retry.js",
+      "names": [
+        "withRetry",
+        "RETRYABLE_CODES"
+      ]
+    },
+    {
+      "source": "./downloads.js",
+      "names": [
+        "hasDownloadsApi",
+        "listDownloads",
+        "waitForDownload",
+        "startDownload",
+        "cancelDownload",
+        "eraseDownload",
+        "setAutoAllowDownloads",
+        "getAutoAllowDownloads"
+      ]
+    },
+    {
+      "source": "./human.js",
+      "names": [
+        "moveHumanPointer",
+        "dispatchTouchGesture",
+        "minJerk"
+      ]
+    },
+    {
+      "source": "./auth.js",
+      "names": [
+        "collectBotDetectionExpression",
+        "injectSomOverlay",
+        "removeSomOverlay"
+      ]
+    },
+    {
+      "source": "./tools-core.js",
+      "names": [
+        "TOOLS",
+        "te",
+        "a",
+        "L",
+        "j",
+        "v",
+        "V"
+      ]
+    }
+  ],
+  "registrationCalls": [
+    "registerActionTools",
+    "registerAssertTool",
+    "registerExtras",
+    "registerFindTools",
+    "registerSessionTools",
+    "registerTraceTools",
+    "registerVisualTools",
+    "registerWebmcpTools"
+  ],
+  "handlerCount": 33,
+  "totalHandlerBytes": 35709,
+  "handlers": [
+    {
+      "tool": "capabilities",
+      "bytes": 235,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 47263,
+      "handlerParams": [],
+      "referencedIdentifiers": [
+        "TOOLS",
+        "buildCapabilities",
+        "doc"
+      ],
+      "sourceHead": "TOOLS.set(\"capabilities\",async()=>{const doc=buildCapabilities({version:chrome.runtime.getManifest().version,toolNames:[...TOOLS.keys(),\"capabilities\"],});retur"
+    },
+    {
+      "tool": "cdp_raw",
+      "bytes": 457,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 30898,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "E",
+        "M",
+        "_E",
+        "_b",
+        "args",
+        "id",
+        "jsonBrief",
+        "num",
+        "o",
+        "res",
+        "te",
+        "value"
+      ],
+      "sourceHead": "TOOLS.set(\"cdp_raw\",async(args)=>{const id=await o(args);if(!args.method)throw te(E.BAD_ARGS,\"Can method\");const _E=_b()??{};if(_E.allowRawCdp===false){throw te"
+    },
+    {
+      "tool": "checkbox",
+      "bytes": 626,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 36770,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "B",
+        "H",
+        "M",
+        "Y",
+        "args",
+        "bool",
+        "dom",
+        "entry",
+        "id",
+        "o",
+        "res",
+        "targetLabel",
+        "want"
+      ],
+      "sourceHead": "TOOLS.set(\"checkbox\",async(args)=>{const id=await o(args);Y(id);const{entry,sessionId:B}=await H(args,id);const want=bool(args.checked,true);const res=await dom"
+    },
+    {
+      "tool": "console_messages",
+      "bytes": 842,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 31356,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "C",
+        "M",
+        "_F",
+        "_v",
+        "args",
+        "base",
+        "bool",
+        "id",
+        "lines",
+        "m",
+        "num",
+        "o",
+        "pat",
+        "s"
+      ],
+      "sourceHead": "TOOLS.set(\"console_messages\",async(args)=>{const id=await o(args);const _F=Math.min(500,Math.max(1,num(args.limit,50)));const C=bool(args.onlyErrors,false)?[\"er"
+    },
+    {
+      "tool": "cookies",
+      "bytes": 1422,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 37397,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "E",
+        "M",
+        "O",
+        "action",
+        "args",
+        "c",
+        "id",
+        "info",
+        "lines",
+        "list",
+        "o",
+        "res",
+        "te",
+        "tg",
+        "urls"
+      ],
+      "sourceHead": "TOOLS.set(\"cookies\",async(args)=>{const id=await o(args);const action=args.action??\"get\";await M.send(id,\"Network.enable\",{});const info=await O(id);if(action=="
+    },
+    {
+      "tool": "downloads",
+      "bytes": 2245,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 41989,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "E",
+        "M",
+        "_C",
+        "_M",
+        "_b",
+        "_r",
+        "action",
+        "args",
+        "auto",
+        "bool",
+        "cancelDownload",
+        "d",
+        "e",
+        "eraseDownload",
+        "hasDownloadsApi",
+        "id",
+        "list",
+        "listDownloads",
+        "num",
+        "o",
+        "pattern",
+        "r",
+        "setAutoAllowDownloads",
+        "startDownload",
+        "te",
+        "w",
+        "waitForDownload"
+      ],
+      "sourceHead": "TOOLS.set(\"downloads\",async(args)=>{const id=await o(args);const action=args.action??\"list\";const _C=hasDownloadsApi();if(action===\"auto_allow\"){const _r=args.e"
+    },
+    {
+      "tool": "evaluate",
+      "bytes": 1451,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 29446,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "B",
+        "E",
+        "K",
+        "M",
+        "a",
+        "args",
+        "bool",
+        "ex",
+        "expr",
+        "id",
+        "jsonBrief",
+        "num",
+        "o",
+        "rawVal",
+        "res",
+        "sanitizeJsOutput",
+        "t",
+        "te",
+        "truncate",
+        "value"
+      ],
+      "sourceHead": "TOOLS.set(\"evaluate\",async(args)=>{const id=await o(args);const expr=args.expression??args.text;if(!expr)throw te(E.BAD_ARGS,\"Can expression\");const B=K(id,args"
+    },
+    {
+      "tool": "fill_form",
+      "bytes": 1230,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 34326,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "B",
+        "E",
+        "H",
+        "M",
+        "Y",
+        "_i",
+        "args",
+        "e",
+        "entry",
+        "f",
+        "failed",
+        "forms",
+        "id",
+        "o",
+        "okCount",
+        "r",
+        "res",
+        "results",
+        "sleep",
+        "targetLabel",
+        "te"
+      ],
+      "sourceHead": "TOOLS.set(\"fill_form\",async(args)=>{const id=await o(args);Y(id);const _i=args.fields;if(!Array.isArray(_i)||!_i.length){throw te(E.BAD_ARGS,\"Can fields\");}cons"
+    },
+    {
+      "tool": "handle_dialog",
+      "bytes": 295,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 44953,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "M",
+        "args",
+        "bool",
+        "dialog",
+        "id",
+        "o"
+      ],
+      "sourceHead": "TOOLS.set(\"handle_dialog\",async(args)=>{const id=await o(args);const dialog=await M.handleDialog(id,{accept:bool(args.accept,true),promptText:args.promptText,})"
+    },
+    {
+      "tool": "hover",
+      "bytes": 769,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 13321,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "B",
+        "E",
+        "M",
+        "V",
+        "W",
+        "Y",
+        "_D",
+        "_p",
+        "args",
+        "bool",
+        "cx",
+        "cy",
+        "entry",
+        "id",
+        "moveHumanPointer",
+        "o",
+        "sleep",
+        "t",
+        "targetLabel",
+        "te"
+      ],
+      "sourceHead": "TOOLS.set(\"hover\",async(args)=>{const id=await o(args);Y(id);let cx=args.x;let cy=args.y;let entry=null;let _D=null;let B=null;if(V(args)){const t=await W(args,"
+    },
+    {
+      "tool": "navigate",
+      "bytes": 1039,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 8060,
+      "handlerParams": [
+        "{url,waitUntil:_g=\"load\",timeoutMs=15000,..._J}"
+      ],
+      "referencedIdentifiers": [
+        "M",
+        "O",
+        "Q",
+        "_J",
+        "_g",
+        "bool",
+        "e",
+        "id",
+        "info",
+        "j",
+        "k",
+        "loaded",
+        "num",
+        "o",
+        "rawU",
+        "store",
+        "target",
+        "timeoutMs",
+        "url",
+        "waitForNavigation"
+      ],
+      "sourceHead": "TOOLS.set(\"navigate\",async({url,waitUntil:_g=\"load\",timeoutMs=15000,..._J})=>{const rawU=String(url??\"\").trim().toLowerCase();if(rawU===\"back\"||rawU===\"forward\""
+    },
+    {
+      "tool": "navigate_back",
+      "bytes": 45,
+      "async": false,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 9713,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "args",
+        "k"
+      ],
+      "sourceHead": "TOOLS.set(\"navigate_back\",(args)=>k(args,-1))"
+    },
+    {
+      "tool": "navigate_forward",
+      "bytes": 47,
+      "async": false,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 9759,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "args",
+        "k"
+      ],
+      "sourceHead": "TOOLS.set(\"navigate_forward\",(args)=>k(args,1))"
+    },
+    {
+      "tool": "navigate_reload",
+      "bytes": 507,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 9807,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "M",
+        "O",
+        "Q",
+        "args",
+        "before",
+        "id",
+        "loaded",
+        "num",
+        "o",
+        "store",
+        "waitForNavigation"
+      ],
+      "sourceHead": "TOOLS.set(\"navigate_reload\",async(args)=>{const id=await o(args);await M.ensureAttached(id);const Q=M.pageEpoch?.(id)??0;const before=await O(id);await M.send(i"
+    },
+    {
+      "tool": "network",
+      "bytes": 3168,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 38820,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "E",
+        "G",
+        "M",
+        "_a",
+        "_k",
+        "_q",
+        "_z",
+        "action",
+        "args",
+        "body",
+        "bool",
+        "buildHar",
+        "bytes",
+        "c",
+        "f",
+        "flt",
+        "handleNetworkExtra",
+        "id",
+        "lines",
+        "next",
+        "num",
+        "o",
+        "p",
+        "r",
+        "redactUrl",
+        "requestId",
+        "res",
+        "rs",
+        "rule",
+        "t",
+        "te",
+        "truncate"
+      ],
+      "sourceHead": "TOOLS.set(\"network\",async(args)=>{const id=await o(args);const action=args.action??\"list\";await M.send(id,\"Network.enable\",{});if(action===\"list\"){let _a=M.getR"
+    },
+    {
+      "tool": "press_key",
+      "bytes": 931,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 15283,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "B",
+        "E",
+        "K",
+        "M",
+        "P",
+        "Y",
+        "_h",
+        "args",
+        "bool",
+        "ev",
+        "fg",
+        "id",
+        "key",
+        "keyEventPayloads",
+        "num",
+        "o",
+        "parseKey",
+        "parsed",
+        "r",
+        "rep",
+        "sleep",
+        "te"
+      ],
+      "sourceHead": "TOOLS.set(\"press_key\",async(args)=>{const id=await o(args);Y(id);const key=args.key??args.text;if(!key)throw te(E.BAD_ARGS,\"Can key\");const _h=Math.min(10000,Ma"
+    },
+    {
+      "tool": "read_text",
+      "bytes": 7413,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 22032,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "B",
+        "E",
+        "H",
+        "K",
+        "M",
+        "args",
+        "articleTextProbeExpr",
+        "bool",
+        "dom",
+        "entry",
+        "id",
+        "includeShadow",
+        "info",
+        "maxItems",
+        "mode",
+        "num",
+        "o",
+        "r2",
+        "ra",
+        "res",
+        "sa",
+        "sanT",
+        "sanitizePromptInjectionText",
+        "selector",
+        "t",
+        "t2",
+        "ta",
+        "te",
+        "truncate",
+        "v2",
+        "va",
+        "value"
+      ],
+      "sourceHead": "TOOLS.set(\"read_text\",async(args)=>{const id=await o(args);const selector=args.selector?String(args.selector):null;const includeShadow=bool(args.includeShadow,f"
+    },
+    {
+      "tool": "release",
+      "bytes": 225,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 46346,
+      "handlerParams": [
+        "args={}"
+      ],
+      "referencedIdentifiers": [
+        "M",
+        "N",
+        "_N",
+        "args",
+        "leases",
+        "releasedLeases",
+        "store"
+      ],
+      "sourceHead": "TOOLS.set(\"release\",async(args={})=>{await M.detachAll();store.clear();_N.delete(N(args));const releasedLeases=leases.releaseClient(N(args));return{text:`Releas"
+    },
+    {
+      "tool": "reload_self",
+      "bytes": 127,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 46218,
+      "handlerParams": [],
+      "referencedIdentifiers": [],
+      "sourceHead": "TOOLS.set(\"reload_self\",async()=>{setTimeout(()=>chrome.runtime.reload(),150);return{text:\"Reloading\",data:{reloading:true}};})"
+    },
+    {
+      "tool": "screenshot",
+      "bytes": 25,
+      "async": false,
+      "handlerType": "Identifier",
+      "line": 29,
+      "column": 22006,
+      "handlerParams": [],
+      "referencedIdentifiers": [
+        "S"
+      ],
+      "sourceHead": "TOOLS.set(\"screenshot\",S)"
+    },
+    {
+      "tool": "scroll",
+      "bytes": 1571,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 16215,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "F",
+        "I",
+        "J",
+        "M",
+        "Y",
+        "args",
+        "bool",
+        "cur",
+        "detail",
+        "dispatchTouchGesture",
+        "dx",
+        "dy",
+        "how",
+        "i",
+        "id",
+        "minJerk",
+        "num",
+        "o",
+        "pos",
+        "r",
+        "sleep",
+        "touchRes",
+        "x",
+        "y"
+      ],
+      "sourceHead": "TOOLS.set(\"scroll\",async(args)=>{const id=await o(args);Y(id);const dx=num(args.delta_x,0);const dy=num(args.delta_y,600);const x=num(args.x,400);const y=num(ar"
+    },
+    {
+      "tool": "select_option",
+      "bytes": 1212,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 35557,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "B",
+        "E",
+        "H",
+        "M",
+        "Y",
+        "args",
+        "dom",
+        "entry",
+        "id",
+        "o",
+        "res",
+        "te"
+      ],
+      "sourceHead": "TOOLS.set(\"select_option\",async(args)=>{const id=await o(args);Y(id);const{entry,sessionId:B}=await H(args,id);if(args.value===undefined&&args.label===undefined"
+    },
+    {
+      "tool": "set_browser_label",
+      "bytes": 137,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 46080,
+      "handlerParams": [
+        "{label}"
+      ],
+      "referencedIdentifiers": [
+        "label",
+        "name",
+        "setBrowserLabel"
+      ],
+      "sourceHead": "TOOLS.set(\"set_browser_label\",async({label})=>{const name=await setBrowserLabel(label);return{text:`Label: ${name}`,data:{label:name}};})"
+    },
+    {
+      "tool": "set_value",
+      "bytes": 1191,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 14091,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "B",
+        "E",
+        "H",
+        "M",
+        "Y",
+        "_t",
+        "args",
+        "entry",
+        "forms",
+        "id",
+        "note",
+        "o",
+        "res",
+        "sel",
+        "targetLabel",
+        "te"
+      ],
+      "sourceHead": "TOOLS.set(\"set_value\",async(args)=>{const id=await o(args);Y(id);if(args.value===undefined&&!args.selectText)throw te(E.BAD_ARGS,\"Can value\");const{entry,sessio"
+    },
+    {
+      "tool": "snapshot",
+      "bytes": 1272,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 10315,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "M",
+        "N",
+        "O",
+        "T",
+        "_c",
+        "_e",
+        "a",
+        "alias",
+        "args",
+        "bool",
+        "cache",
+        "captureSnapshot",
+        "i",
+        "id",
+        "info",
+        "ln",
+        "num",
+        "o",
+        "rawTxt",
+        "san",
+        "sanitizePromptInjectionText",
+        "store",
+        "t",
+        "truncate"
+      ],
+      "sourceHead": "TOOLS.set(\"snapshot\",async(args)=>{const id=await o(args);const info=await O(id);const{record:_c,rendered:T,frames:_e,cache}=await captureSnapshot({cdp:M,store,"
+    },
+    {
+      "tool": "status",
+      "bytes": 830,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 45249,
+      "handlerParams": [],
+      "referencedIdentifiers": [
+        "M",
+        "_E",
+        "_b",
+        "attached",
+        "cfgSafe",
+        "dialogs",
+        "f",
+        "frames",
+        "id",
+        "leases",
+        "q",
+        "store",
+        "tabId",
+        "tabs",
+        "version"
+      ],
+      "sourceHead": "TOOLS.set(\"status\",async()=>{const tabs=await chrome.tabs.query({});const attached=[...M.sessions.keys()];const dialogs=[...(M.dialogs?.keys?.()??[])];const fra"
+    },
+    {
+      "tool": "tabs_activate",
+      "bytes": 356,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 7590,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "O",
+        "_b",
+        "args",
+        "bool",
+        "id",
+        "info",
+        "o"
+      ],
+      "sourceHead": "TOOLS.set(\"tabs_activate\",async(args)=>{const id=await o(args);const info=await O(id);await chrome.tabs.update(id,{active:true});if(info.windowId!==undefined&&b"
+    },
+    {
+      "tool": "tabs_close",
+      "bytes": 426,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 7163,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "E",
+        "M",
+        "_N",
+        "_n",
+        "args",
+        "e",
+        "id",
+        "k",
+        "leases",
+        "o",
+        "store",
+        "te",
+        "v"
+      ],
+      "sourceHead": "TOOLS.set(\"tabs_close\",async(args)=>{const id=await o(args);await M.detach?.(id)?.catch?.(()=>{});try{const _n=chrome.tabs.remove(id);await(M.withTimeout?M.with"
+    },
+    {
+      "tool": "tabs_lease",
+      "bytes": 112,
+      "async": false,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 7947,
+      "handlerParams": [
+        "args={}"
+      ],
+      "referencedIdentifiers": [
+        "M",
+        "N",
+        "O",
+        "args",
+        "leases",
+        "num",
+        "o",
+        "store"
+      ],
+      "sourceHead": "TOOLS.set(\"tabs_lease\",(args={})=>leases.runTool(args,{client:N(args),requireTab:o,tabInfo:O,cdp:M,store,num}),)"
+    },
+    {
+      "tool": "tabs_list",
+      "bytes": 572,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 4501,
+      "handlerParams": [],
+      "referencedIdentifiers": [
+        "id",
+        "lines",
+        "marks",
+        "q",
+        "t",
+        "tabs"
+      ],
+      "sourceHead": "TOOLS.set(\"tabs_list\",async()=>{const tabs=await chrome.tabs.query({});const id=await q();const lines=tabs.map((t)=>{const marks=[];if(t.active)marks.push(\"acti"
+    },
+    {
+      "tool": "tabs_open",
+      "bytes": 2088,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 5074,
+      "handlerParams": [
+        "args={}"
+      ],
+      "referencedIdentifiers": [
+        "M",
+        "N",
+        "O",
+        "Q",
+        "_G",
+        "_N",
+        "_O",
+        "_P",
+        "_Q",
+        "_R",
+        "_S",
+        "_T",
+        "_U",
+        "_V",
+        "_X",
+        "_b",
+        "_g",
+        "args",
+        "bool",
+        "cfg",
+        "ct",
+        "e",
+        "info",
+        "j",
+        "leases",
+        "loaded",
+        "num",
+        "ok",
+        "rId",
+        "rt",
+        "store",
+        "t",
+        "target",
+        "timeoutMs",
+        "url",
+        "v",
+        "waitForNavigation"
+      ],
+      "sourceHead": "TOOLS.set(\"tabs_open\",async(args={})=>{const{url,active:_G,waitUntil:_g=\"domcontentloaded\",timeoutMs=15000,reuse:_U,newTab:_X,focusWindow:_P}=args,target=j(url)"
+    },
+    {
+      "tool": "upload_file",
+      "bytes": 717,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 44235,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "B",
+        "E",
+        "H",
+        "K",
+        "M",
+        "Y",
+        "_s",
+        "args",
+        "entry",
+        "f",
+        "forms",
+        "id",
+        "o",
+        "res",
+        "targetLabel",
+        "te",
+        "up",
+        "uploadImageOrBase64File"
+      ],
+      "sourceHead": "TOOLS.set(\"upload_file\",async(args)=>{const id=await o(args);Y(id);if(args.imageId||args.coordinate||(Array.isArray(args.files)&&args.files.some(f=>f&&typeof f="
+    },
+    {
+      "tool": "wait_for",
+      "bytes": 2126,
+      "async": true,
+      "handlerType": "ArrowFunctionExpression",
+      "line": 29,
+      "column": 32199,
+      "handlerParams": [
+        "args"
+      ],
+      "referencedIdentifiers": [
+        "B",
+        "E",
+        "K",
+        "M",
+        "N",
+        "P",
+        "X",
+        "_B",
+        "_u",
+        "_y",
+        "args",
+        "b",
+        "bool",
+        "collectBotDetectionExpression",
+        "id",
+        "leases",
+        "n",
+        "num",
+        "o",
+        "r",
+        "result",
+        "sel",
+        "sleep",
+        "state",
+        "te",
+        "timeoutMs",
+        "val",
+        "waitForFunction",
+        "waitForText"
+      ],
+      "sourceHead": "TOOLS.set(\"wait_for\",async(args)=>{const id=await o(args);const timeoutMs=num(args.timeoutMs,15000);const _u=num(args.pollMs,150);const B=K(id,args.frame);let r"
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "shared_integrator_only": [
+    "package.json",
+    "manifest.json",
+    "README.md",
+    "docs/public-api.json",
+    "docs/PERF-BUDGET.md",
+    "scripts/gate.mjs",
+    "scripts/package.mjs",
+    ".github/**",
+    "lib/ai-studio.mjs",
+    "lib/os-matrix.mjs",
+    "lib/captcha/index.mjs",
+    "lib/tools.js"
+  ],
+  "lanes": [
+    {
+      "id": "captcha-probe",
+      "batch": 1,
+      "status": "ready",
+      "allowed": [
+        "lib/captcha/probe/**"
+      ],
+      "forbidden": [
+        "lib/captcha/index.mjs"
+      ],
+      "test": "node --test test/unit/captcha-2captcha.test.mjs",
+      "test_files": [
+        "test/unit/captcha-2captcha.test.mjs"
+      ],
+      "test_owner": true
+    },
+    {
+      "id": "captcha-solve",
+      "batch": 1,
+      "status": "ready",
+      "allowed": [
+        "lib/captcha/solve/twocaptcha.mjs"
+      ],
+      "forbidden": [
+        "lib/captcha/solve/index.mjs"
+      ],
+      "test": "node --test test/unit/captcha-2captcha.test.mjs",
+      "test_files": [
+        "test/unit/captcha-2captcha.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "captcha-answer",
+      "batch": 1,
+      "status": "ready",
+      "allowed": [
+        "lib/captcha/answer/**"
+      ],
+      "forbidden": [
+        "lib/captcha/index.mjs"
+      ],
+      "test": "node --test test/unit/captcha-2captcha.test.mjs",
+      "test_files": [
+        "test/unit/captcha-2captcha.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "captcha-challenge",
+      "batch": 1,
+      "status": "ready",
+      "allowed": [
+        "lib/captcha/challenge.mjs"
+      ],
+      "forbidden": [
+        "lib/captcha/index.mjs",
+        "lib/os-matrix.mjs"
+      ],
+      "test": "node --test test/unit/captcha-2captcha.test.mjs",
+      "test_files": [
+        "test/unit/captcha-2captcha.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "claude-core",
+      "batch": 1,
+      "status": "ready",
+      "allowed": [
+        "lib/claude/sanitize.mjs",
+        "lib/claude/plan.mjs",
+        "lib/claude/session.mjs"
+      ],
+      "forbidden": [
+        "lib/claude-parity.mjs"
+      ],
+      "test": "node --test test/unit/phase-n-claude-parity.test.mjs",
+      "test_files": [
+        "test/unit/phase-n-claude-parity.test.mjs"
+      ],
+      "test_owner": true
+    },
+    {
+      "id": "claude-gif",
+      "batch": 2,
+      "status": "ready",
+      "allowed": [
+        "lib/claude/gif.mjs"
+      ],
+      "forbidden": [
+        "lib/claude-parity.mjs"
+      ],
+      "test": "node --test test/unit/phase-n-claude-parity.test.mjs",
+      "test_files": [
+        "test/unit/phase-n-claude-parity.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "os-browser",
+      "batch": 2,
+      "status": "ready",
+      "allowed": [
+        "lib/os-matrix/browser.mjs"
+      ],
+      "forbidden": [
+        "lib/os-matrix.mjs"
+      ],
+      "test": "node --test test/unit/phase-k-responsive-mcp.test.mjs",
+      "test_files": [
+        "test/unit/phase-k-responsive-mcp.test.mjs"
+      ],
+      "test_owner": true
+    },
+    {
+      "id": "os-audits",
+      "batch": 2,
+      "status": "ready",
+      "allowed": [
+        "lib/os-matrix/audits.mjs"
+      ],
+      "forbidden": [
+        "lib/os-matrix.mjs"
+      ],
+      "test": "node --test test/unit/tools.test.mjs",
+      "test_files": [
+        "test/unit/tools.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "ai-office",
+      "batch": 2,
+      "status": "ready",
+      "allowed": [
+        "lib/ai/office.mjs"
+      ],
+      "forbidden": [
+        "lib/ai-studio.mjs"
+      ],
+      "test": "node --test test/unit/tools.test.mjs",
+      "test_files": [
+        "test/unit/tools.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "ai-browser-actions",
+      "batch": 2,
+      "status": "ready",
+      "allowed": [
+        "lib/ai/browser-actions.mjs"
+      ],
+      "forbidden": [
+        "lib/ai/automation.mjs",
+        "lib/ai-studio.mjs"
+      ],
+      "test": "node --test test/unit/tools.test.mjs",
+      "test_files": [
+        "test/unit/tools.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "ai-automation-skills",
+      "batch": 3,
+      "status": "ready",
+      "allowed": [
+        "lib/ai/automation-skills.mjs",
+        "lib/ai/dom-actions.mjs"
+      ],
+      "forbidden": [
+        "lib/ai/automation.mjs",
+        "lib/ai-studio.mjs"
+      ],
+      "test": "node --test test/unit/tools.test.mjs",
+      "test_files": [
+        "test/unit/tools.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "ai-agi",
+      "batch": 3,
+      "status": "ready",
+      "allowed": [
+        "lib/ai/agi.mjs"
+      ],
+      "forbidden": [
+        "lib/ai/chat.mjs",
+        "lib/ai-studio.mjs"
+      ],
+      "test": "node --test test/unit/tools.test.mjs",
+      "test_files": [
+        "test/unit/tools.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "ai-chat-turn",
+      "batch": 3,
+      "status": "ready",
+      "allowed": [
+        "lib/ai/chat-turn.mjs",
+        "lib/ai/chat-history.mjs",
+        "lib/ai/chat-state.mjs"
+      ],
+      "forbidden": [
+        "lib/ai/chat.mjs",
+        "lib/ai-studio.mjs"
+      ],
+      "test": "node --test test/unit/tools.test.mjs",
+      "test_files": [
+        "test/unit/tools.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "ai-ui",
+      "batch": 3,
+      "status": "ready",
+      "allowed": [
+        "lib/ai/ui-sidepanel.mjs",
+        "lib/ai/ui-showcase.mjs",
+        "lib/ai/ui-models.mjs"
+      ],
+      "forbidden": [
+        "lib/ai/ui.mjs",
+        "lib/ai-studio.mjs"
+      ],
+      "test": "node --test test/unit/popup.test.mjs",
+      "test_files": [
+        "test/unit/popup.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "tools-extras",
+      "batch": 4,
+      "status": "ready",
+      "allowed": [
+        "lib/tools-extras.js"
+      ],
+      "forbidden": [
+        "lib/tools.js"
+      ],
+      "test": "node --test test/unit/tools.test.mjs",
+      "test_files": [
+        "test/unit/tools.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "tools-navigation",
+      "batch": 4,
+      "status": "ready",
+      "allowed": [
+        "lib/tools/navigation.js"
+      ],
+      "forbidden": [
+        "lib/tools.js"
+      ],
+      "test": "node --test test/unit/tools.test.mjs",
+      "test_files": [
+        "test/unit/tools.test.mjs"
+      ],
+      "test_owner": true
+    },
+    {
+      "id": "tools-forms",
+      "batch": 4,
+      "status": "ready",
+      "allowed": [
+        "lib/tools/forms.js"
+      ],
+      "forbidden": [
+        "lib/tools.js"
+      ],
+      "test": "node --test test/unit/tools.test.mjs",
+      "test_files": [
+        "test/unit/tools.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "tools-inspect",
+      "batch": 4,
+      "status": "ready",
+      "allowed": [
+        "lib/tools/inspect.js"
+      ],
+      "forbidden": [
+        "lib/tools.js"
+      ],
+      "test": "node --test test/unit/tools.test.mjs",
+      "test_files": [
+        "test/unit/tools.test.mjs"
+      ],
+      "test_owner": false
+    },
+    {
+      "id": "popup",
+      "batch": 4,
+      "status": "ready",
+      "allowed": [
+        "popup.js",
+        "popup.html",
+        "popup.css",
+        "lib/popup-helpers.js"
+      ],
+      "forbidden": [
+        "background.js",
+        "manifest.json"
+      ],
+      "test": "node --test test/unit/popup.test.mjs test/unit/popup-helpers.test.mjs",
+      "test_files": [
+        "test/unit/popup.test.mjs",
+        "test/unit/popup-helpers.test.mjs"
+      ],
+      "test_owner": true
+    },
+    {
+      "id": "mcp",
+      "batch": 4,
+      "status": "ready",
+      "allowed": [
+        "mcp/src/**"
+      ],
+      "forbidden": [
+        "lib/tools.js"
+      ],
+      "test": "node --test mcp/test/*.test.mjs",
+      "test_files": [
+        "mcp/test/*.test.mjs"
+      ],
+      "test_owner": true
+    }
+  ]
+}

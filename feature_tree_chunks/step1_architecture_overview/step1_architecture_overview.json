@@ -1,0 +1,104 @@
+{
+  "step": 1,
+  "layer": "Architecture Overview (C4 C1/C2 + ContextCraft TREE/SIGS Tier)",
+  "project": "OpenCode Browser Control & AGI Studio (v2.29.0)",
+  "estimated_tokens": 1420,
+  "ai_instruction": "CHỈ thiết lập mô hình tư duy về 8 Module lớn (M01-M08) và các bất biến toàn cục. KHÔNG giải thích hay sinh bài kiểm thử cho toàn bộ codebase trong một lượt. Hãy xác nhận đã hiểu bản đồ kiến trúc và chờ người dùng chỉ định 1 Module ở Bước 2.",
+  "global_invariants": [
+    "Manifest MV3 Least Privilege: Chỉ dùng đúng 6 quyền (debugger, tabs, storage, alarms, downloads, contentSettings); không dùng <all_urls> hay content_scripts.",
+    "128 KB Gzip Budget: Tổng dung lượng nén của lib/*.js phải luôn < 128 KB (hiện tại 117.3 KB / 128 KB); không file .js đơn lẻ nào vượt 64 KB.",
+    "Always-Right-Pinned Side-Panel: Khung Chat AI (#__oc_chatgpt_sidepanel) luôn ghim cố định bên phải (right: 0, width: 360px) để không làm vỡ thanh công cụ trái của Canva/Office Online.",
+    "Humanized Hardware Input: Mọi thao tác click/fill/send ưu tiên dùng chuỗi sự kiện phần cứng CDP (Input.dispatchMouseEvent theo đường cong Cubic Bezier + Fitts's Law, isTrusted: true).",
+    "30/30 Active AGI Features: Toàn bộ 30 tính năng AGI (F01-F30) đều ở trạng thái ACTIVE (roadmapCount = 0)."
+  ],
+  "macro_modules": [
+    {
+      "module_id": "M01",
+      "name": "Cổng Kết Nối WebSocket Bridge, Giao Thức JSON-RPC 2.0 & Quản Lý Phiên Đa Trình Duyệt (Lease/Origin Policy)",
+      "layer_or_port": "ws://127.0.0.1:18760",
+      "role": "Điều phối kết nối hai chiều giữa MCP Server và Extension MV3 qua WebSocket, cô lập snapshot theo clientId, khóa tab chống xung đột (tabs_lease), và cưỡng chế chính sách bảo mật Origin/Token (Fail-Closed).",
+      "file_count": 9,
+      "sub_feature_count": 4,
+      "execution_node_count": 3,
+      "step2_prompt": "step2_module_scopes/PROMPT_STEP2_M01.md",
+      "step3_prompt": "step3_execution_nodes/PROMPT_STEP3_M01.md"
+    },
+    {
+      "module_id": "M02",
+      "name": "Lõi Điều Khiển CDP 1.3, Cây Trợ Năng Đa Khung (Multi-Frame AX Snapshot) & Đánh Số Set-of-Mark (F05)",
+      "layer_or_port": "chrome.debugger CDP 1.3",
+      "role": "Quản lý phiên đính kèm chrome.debugger, quét cây DOM + Accessibility xuyên suốt các iframe và Shadow DOM, gán mã tham chiếu ổn định (f1e1, [data-oc-id]) và nén ngữ cảnh Set-of-Mark tiết kiệm 94% token.",
+      "file_count": 8,
+      "sub_feature_count": 4,
+      "execution_node_count": 3,
+      "step2_prompt": "step2_module_scopes/PROMPT_STEP2_M02.md",
+      "step3_prompt": "step3_execution_nodes/PROMPT_STEP3_M02.md"
+    },
+    {
+      "module_id": "M03",
+      "name": "Chuột Sinh Học Cubic Bezier + Fitts's Law, Chống Phát Hiện Bot, Vượt CAPTCHA (F03/F07) & 2FA TOTP (F19)",
+      "layer_or_port": "CDP Input + Stealth Engine",
+      "role": "Giả lập hành vi người thật 100% qua sự kiện phần cứng CDP (event.isTrusted = true), quỹ đạo chuột Cubic Bezier có độ lệch chuẩn Fitts's Law, nhịp gõ phím tự nhiên, xác thực CAPTCHA/Turnstile và sinh mã 2FA TOTP 6 số.",
+      "file_count": 5,
+      "sub_feature_count": 4,
+      "execution_node_count": 6,
+      "step2_prompt": "step2_module_scopes/PROMPT_STEP2_M03.md",
+      "step3_prompt": "step3_execution_nodes/PROMPT_STEP3_M03.md"
+    },
+    {
+      "module_id": "M04",
+      "name": "Bắt Gói Tin Mạng XHR/Fetch (F17), HAR Replay, Quản Lý Tải Xuống (F26), Xuất Bảng CSV (F15) & Kho Phiên",
+      "layer_or_port": "CDP Network + Downloads",
+      "role": "Giám sát, chặn, giả lập (mock) và phát lại lưu lượng mạng chuẩn HAR 1.2; đọc trực tiếp JSON API ngầm với 0 token DOM; xuất bảng HTML sang CSV UTF-8 BOM và tải hàng loạt tài liệu PDF/Office/Ảnh.",
+      "file_count": 5,
+      "sub_feature_count": 4,
+      "execution_node_count": 3,
+      "step2_prompt": "step2_module_scopes/PROMPT_STEP2_M04.md",
+      "step3_prompt": "step3_execution_nodes/PROMPT_STEP3_M04.md"
+    },
+    {
+      "module_id": "M05",
+      "name": "Kiểm Toán Giao Diện, Tự Chữa Lành CSS, Ma Trận Đa Hệ Điều Hành, Bác Sĩ Console (F24) & Lá Chắn PII/HITL (F27/F29)",
+      "layer_or_port": "Audit & Security Shield",
+      "role": "Kiểm toán toàn diện trang web (WCAG Accessibility, Responsive 6 khung màn hình, OS Matrix 12 cấu hình, lỗi Console/Network), tự động vá lỗi CSS, lọc dữ liệu nhạy cảm PII/Secret và khóa bảo vệ nút Thanh toán/Xoá.",
+      "file_count": 6,
+      "sub_feature_count": 4,
+      "execution_node_count": 3,
+      "step2_prompt": "step2_module_scopes/PROMPT_STEP2_M05.md",
+      "step3_prompt": "step3_execution_nodes/PROMPT_STEP3_M05.md"
+    },
+    {
+      "module_id": "M06",
+      "name": "Khung Chat AI Ghim Cố Định Bên Phải, Bộ Định Tuyến Zero-Token (F06), Đổi Model (F04), Gom Tab (F08) & Giọng Nói (F21)",
+      "layer_or_port": "Right-Pinned UI + Router",
+      "role": "Cung cấp giao diện Chat AI ghim cố định bên phải chuẩn ChatGPT/Claude (360px, không bao giờ lệch layout SPA), đổi nóng 7 mô hình AI với 0 token, gom nhóm tab theo 5 chủ đề, ra lệnh giọng nói tiếng Việt và thanh Quick-Action nổi.",
+      "file_count": 4,
+      "sub_feature_count": 4,
+      "execution_node_count": 3,
+      "step2_prompt": "step2_module_scopes/PROMPT_STEP2_M06.md",
+      "step3_prompt": "step3_execution_nodes/PROMPT_STEP3_M06.md"
+    },
+    {
+      "module_id": "M07",
+      "name": "Đồng Hành Văn Phòng Đa Nguồn (Word Online, PowerPoint, Canva, Google Workspace), Tự Động Gửi Email (F02) & Upload File (F01)",
+      "layer_or_port": "OOPIF Office + Webmail + Upload",
+      "role": "Đọc/sửa trực tiếp tài liệu Word Online, PowerPoint Online, Canva và Google Docs/Slides xuyên qua OOP-iframe; hiển thị Carousel Slide và thẻ .DOC ngay trong khung Chat; tự động soạn & gửi Email và bơm file vào ô Upload.",
+      "file_count": 3,
+      "sub_feature_count": 4,
+      "execution_node_count": 3,
+      "step2_prompt": "step2_module_scopes/PROMPT_STEP2_M07.md",
+      "step3_prompt": "step3_execution_nodes/PROMPT_STEP3_M07.md"
+    },
+    {
+      "module_id": "M08",
+      "name": "Vòng Lặp Tự Trị 10 Bước (F12), Ghi Macro 0-Token (F13), Đường Ống Liên Tab (F14), Cron (F16), Kho Tri Thức IndexedDB RAG (F30) & 12 Cổng Kiểm Định Karpathy",
+      "layer_or_port": "AGI Autonomy & 12 Quality Gates",
+      "role": "Thực thi đầy đủ 30/30 tính năng AGI Browser Agent, ghi & phát lại Macro với 0 token, đồng bộ dữ liệu liên tab, hẹn giờ Cron, lưu trữ RAG trong IndexedDB và kiểm định tự động 12 cổng chất lượng (590 tests, <128KB gzip).",
+      "file_count": 7,
+      "sub_feature_count": 4,
+      "execution_node_count": 3,
+      "step2_prompt": "step2_module_scopes/PROMPT_STEP2_M08.md",
+      "step3_prompt": "step3_execution_nodes/PROMPT_STEP3_M08.md"
+    }
+  ]
+}

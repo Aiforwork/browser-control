@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "mode": "live",
+  "bridge": "ws://127.0.0.1:18760",
+  "browsers": 3,
+  "steps": [
+    {
+      "id": "contract",
+      "status": "PASS",
+      "detail": "96 tools, 8 actions",
+      "problems": []
+    },
+    {
+      "id": "evidence",
+      "status": "PASS",
+      "detail": "87 rows, 1 evidence gap(s)",
+      "problems": [],
+      "gaps": [
+        {
+          "id": "battery_state",
+          "method": "Emulation.setBatteryState",
+          "note": "Chrome 156 reports the CDP method missing"
+        }
+      ]
+    },
+    {
+      "id": "os_honesty",
+      "status": "PASS",
+      "detail": "",
+      "problems": []
+    },
+    {
+      "id": "no_synthetic",
+      "status": "PASS",
+      "detail": "",
+      "problems": []
+    },
+    {
+      "id": "tests",
+      "status": "PASS",
+      "detail": "988 pass, 0 fail",
+      "problems": []
+    },
+    {
+      "id": "live",
+      "status": "PASS",
+      "detail": "20 observed PASS row(s), 0 FAIL row(s)",
+      "problems": [],
+      "bridge": "ws://127.0.0.1:18760",
+      "browsers": 3
+    }
+  ],
+  "gaps": [
+    {
+      "id": "battery_state",
+      "method": "Emulation.setBatteryState",
+      "note": "Chrome 156 reports the CDP method missing"
+    }
+  ],
+  "generatedAt": "2026-10-31T12:57:48.739Z"
+}

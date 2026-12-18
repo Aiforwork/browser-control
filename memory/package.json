@@ -1,0 +1,20 @@
+{
+  "name": "opencode-web-memory-mcp",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only MCP companion for the Web Memory store.",
+  "engines": {
+    "node": ">=24.18.0 <25"
+  },
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "manage": "node src/manage.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "step": 3,
+  "module_id": "M06",
+  "slug": "m06_sidepanel_chat_router_voice_quickbar",
+  "name": "Khung Chat AI Ghim Cố Định Bên Phải, Bộ Định Tuyến Zero-Token (F06), Đổi Model (F04), Gom Tab (F08) & Giọng Nói (F21)",
+  "contextcraft_tier": "FULL (u=1.00) — Execution Nodes with Preconditions, Action, Expected & Verifier",
+  "execution_nodes": [
+    {
+      "node_id": "NODE-M06-01",
+      "sub_feature": "F06.1",
+      "title": "Khóa cố định khung Chat AI ở bên phải (side='right') ngay cả khi truyền tham số side='left'",
+      "preconditions": [
+        "Hàm runSidePanelDockSkill trong lib/ai-studio.mjs được gọi."
+      ],
+      "action_stimulus": "Gọi runSidePanelDockSkill({ open: true, side: 'left', mode: 'chat', tabId: 5, sendCdp }).",
+      "expected_behavior": {
+        "ok": true,
+        "side": "right",
+        "mounted": true,
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs"
+      },
+      "ears_specification": "WHILE (Hàm runSidePanelDockSkill trong lib/ai-studio.mjs được gọi.), WHEN (Gọi runSidePanelDockSkill({ open: true, side: 'left', mode: 'chat', tabId: 5, sendCdp }).), THE M06 SHALL đảm bảo ({\"ok\":true,\"side\":\"right\",\"mounted\":true,\"verification_command\":\"node --test test/unit/phase-o-ai-chat-studio.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs",
+        "pass_criteria": "Exit code 0; thuộc tính trả về luôn là side === 'right' (LL-UI-07)."
+      }
+    },
+    {
+      "node_id": "NODE-M06-02",
+      "sub_feature": "F06.2",
+      "title": "Đổi nóng mô hình AI (AGI F04) với 0 LLM Token và ưu tiên đúng model người dùng đã chọn",
+      "preconditions": [
+        "Kho cấu hình AI đang ở model mặc định gemini-3.8-flash."
+      ],
+      "action_stimulus": "Gọi runModelSwitchSkill({ prompt: 'đổi model sang claude-sonnet-4' }).",
+      "expected_behavior": {
+        "ok": true,
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-20250514",
+        "zeroTokenSwitch": true,
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs"
+      },
+      "ears_specification": "WHILE (Kho cấu hình AI đang ở model mặc định gemini-3.8-flash.), WHEN (Gọi runModelSwitchSkill({ prompt: 'đổi model sang claude-sonnet-4' }).), THE M06 SHALL đảm bảo ({\"ok\":true,\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-20250514\",\"zeroTokenSwitch\":true,\"verification_command\":\"node --test test/unit/phase-o-ai-chat-studio.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs",
+        "pass_criteria": "Exit code 0; model được lưu ngay vào cấu hình và đứng đầu danh sách ưu tiên gọi API (LL-AGI-05)."
+      }
+    },
+    {
+      "node_id": "NODE-M06-03",
+      "sub_feature": "F06.3",
+      "title": "Gom nhóm thông minh các tab đang mở theo 5 chủ đề ngữ nghĩa (AGI F08)",
+      "preconditions": [
+        "Trình duyệt đang mở nhiều tab thuộc các tên miền Canva, Word Online, Google Search và YouTube."
+      ],
+      "action_stimulus": "Gọi runTabGroupSkill({ tabsList }) để phân loại và gom nhóm.",
+      "expected_behavior": {
+        "ok": true,
+        "totalTabs": 4,
+        "groupCount_gte": 3,
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs"
+      },
+      "ears_specification": "WHILE (Trình duyệt đang mở nhiều tab thuộc các tên miền Canva, Word Online, Google Search và YouTube.), WHEN (Gọi runTabGroupSkill({ tabsList }) để phân loại và gom nhóm.), THE M06 SHALL đảm bảo ({\"ok\":true,\"totalTabs\":4,\"groupCount_gte\":3,\"verification_command\":\"node --test test/unit/phase-o-ai-chat-studio.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs",
+        "pass_criteria": "Exit code 0; các tab được phân loại đúng nhóm Thiết kế, Tài liệu, Nghiên cứu, Đa phương tiện."
+      }
+    }
+  ]
+}

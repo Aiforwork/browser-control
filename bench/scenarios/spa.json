@@ -1,0 +1,14 @@
+{
+  "name": "spa-fetch",
+  "url": "{{base}}/spa",
+  "steps": [
+    {
+      "tool": "click",
+      "args": { "selector": "#load", "settle": true, "settleTimeoutMs": 4000, "settleQuietMs": 150 }
+    },
+    {
+      "tool": "assert",
+      "args": { "selector": "#status", "assertState": "text", "text": "loaded:42", "timeoutMs": 4000 }
+    }
+  ]
+}

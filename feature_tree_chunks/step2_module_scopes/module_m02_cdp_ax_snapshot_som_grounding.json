@@ -1,0 +1,48 @@
+{
+  "step": 2,
+  "module_id": "M02",
+  "slug": "m02_cdp_ax_snapshot_som_grounding",
+  "name": "Lõi Điều Khiển CDP 1.3, Cây Trợ Năng Đa Khung (Multi-Frame AX Snapshot) & Đánh Số Set-of-Mark (F05)",
+  "layer_or_port": "chrome.debugger CDP 1.3",
+  "contextcraft_tier": "SKEL (u=0.82) — Scoped Module Signatures & Sub-Features",
+  "scope_constraint_for_ai": "CHỈ tập trung phân tích, sửa đổi và kiểm thử trong phạm vi nhánh M02 (Lõi Điều Khiển CDP 1.3, Cây Trợ Năng Đa Khung (Multi-Frame AX Snapshot) & Đánh Số Set-of-Mark (F05)). KHÔNG giải thích hoặc kiểm thử các module ngoài danh sách files của M02.",
+  "scoped_files": [
+    "lib/cdp.js",
+    "lib/ax.js",
+    "lib/snapshot.js",
+    "lib/refs.js",
+    "lib/wait.js",
+    "lib/settle.js",
+    "lib/actionability.js",
+    "lib/ai-studio.mjs"
+  ],
+  "sub_features": [
+    {
+      "code": "F02.1",
+      "title": "Auto-Attach CDP Session & Child Target Discovery",
+      "desc": "Tự động đính kèm chrome.debugger vào tab đích và khám phá các OOP-iframe con (Target.getTargets / Target.attachToTarget) mà không làm rò rỉ phiên."
+    },
+    {
+      "code": "F02.2",
+      "title": "Multi-Frame Accessibility Snapshot & Generation Guard",
+      "desc": "Chụp cây Accessibility đa khung hình với mã tham chiếu dạng f<frameId>e<num> và khóa thế hệ (generation) chống click nhầm phần tử cũ."
+    },
+    {
+      "code": "F02.3",
+      "title": "Set-of-Mark (SoM) Visual Grounding & ContextCraft 4-Tier Compression (AGI F05)",
+      "desc": "Đánh số thứ tự [data-oc-id] kèm nhãn trực quan .__oc_som_badge và nén DOM theo 4 mức độ chi tiết (FULL/SKEL/SIGS/TREE), giảm 94% lượng token gửi lên LLM."
+    },
+    {
+      "code": "F02.4",
+      "title": "DOM Settle & Actionability Verification",
+      "desc": "Kiểm tra phần tử có kích thước > 0, không bị che khuất (hit-test tại tâm) và chờ trang ổn định trước khi tương tác."
+    }
+  ],
+  "execution_node_ids": [
+    "NODE-M02-01",
+    "NODE-M02-02",
+    "NODE-M02-03"
+  ],
+  "next_step_file": "step3_execution_nodes/scenarios_m02_cdp_ax_snapshot_som_grounding.json",
+  "next_step_prompt": "step3_execution_nodes/PROMPT_STEP3_M02.md"
+}

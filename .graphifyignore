@@ -1,0 +1,4 @@
+﻿# Keep AST rebuilds code-focused (2,763 nodes, 100 curated communities)
+*.md
+**/*.md
+

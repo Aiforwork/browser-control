@@ -1,0 +1,24 @@
+{
+  "name": "download-file",
+  "url": "{{base}}/download",
+  "steps": [
+    {
+      "tool": "downloads",
+      "args": { "action": "auto_allow", "enabled": true },
+      "expect": { "path": "setting", "oneOf": ["allow", "ask"] }
+    },
+    {
+      "tool": "downloads",
+      "args": {
+        "action": "start",
+        "url": "{{base}}/file",
+        "filename": "scenario-download.txt",
+        "timeoutMs": 20000
+      },
+      "expect": [
+        { "path": "download.state", "equals": "complete" },
+        { "path": "download.filename", "includes": "scenario-download" }
+      ]
+    }
+  ]
+}

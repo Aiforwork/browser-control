@@ -1,0 +1,49 @@
+name: batch-gate
+
+on:
+  push:
+    branches:
+      - "integration/wave-*"
+  workflow_dispatch:
+
+concurrency:
+  group: batch-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  batch:
+    runs-on: [self-hosted, Windows, X64, chrome]
+    timeout-minutes: 25
+    env:
+      OPENCODE_CHROME_MCP_DIR: mcp
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install MCP bridge dependencies
+        working-directory: mcp
+        run: npm ci
+      - name: Install memory companion dependencies
+        working-directory: memory
+        run: npm ci
+      - name: Lane manifest check
+        run: node scripts/check-lanes.mjs
+      - name: Public API + import graph
+        run: |
+          node scripts/check-public-api.mjs
+          node scripts/audit-modules.mjs --check
+      - name: Unit + integration tests
+        run: npm test
+      - name: MCP tests (including observation, citation and cache)
+        run: npm run test:mcp
+      - name: Memory companion tests
+        run: npm run test:memory
+      - name: Full gate
+        run: node scripts/gate.mjs
+      - name: Package + verify
+        run: |
+          node scripts/package.mjs
+          node scripts/release-verify.mjs

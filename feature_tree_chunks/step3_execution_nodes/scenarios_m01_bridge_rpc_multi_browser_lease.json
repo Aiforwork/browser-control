@@ -1,0 +1,71 @@
+{
+  "step": 3,
+  "module_id": "M01",
+  "slug": "m01_bridge_rpc_multi_browser_lease",
+  "name": "Cổng Kết Nối WebSocket Bridge, Giao Thức JSON-RPC 2.0 & Quản Lý Phiên Đa Trình Duyệt (Lease/Origin Policy)",
+  "contextcraft_tier": "FULL (u=1.00) — Execution Nodes with Preconditions, Action, Expected & Verifier",
+  "execution_nodes": [
+    {
+      "node_id": "NODE-M01-01",
+      "sub_feature": "F01.2",
+      "title": "Từ chối kết nối WebSocket từ Origin http(s) độc hại và sai Token bảo mật",
+      "preconditions": [
+        "WebSocket Bridge đang chạy tại ws://127.0.0.1:18760.",
+        "Cấu hình bảo mật yêu cầu kiểm tra Origin (chỉ cho phép chrome-extension:// hoặc không có Origin từ Node CLI) và kiểm tra token khi được thiết lập."
+      ],
+      "action_stimulus": "Gửi yêu cầu kết nối WebSocket kèm header Origin: 'https://evil.example.com' hoặc gửi bản tin hello kèm token sai.",
+      "expected_behavior": {
+        "connection_rejected": true,
+        "close_code_or_error": "Origin rejected / invalid token",
+        "verification_command": "node --test test/unit/policy.test.mjs"
+      },
+      "ears_specification": "WHILE (WebSocket Bridge đang chạy tại ws://127.0.0.1:18760. VÀ Cấu hình bảo mật yêu cầu kiểm tra Origin (chỉ cho phép chrome-extension:// hoặc không có Origin từ Node CLI) và kiểm tra token khi được thiết lập.), WHEN (Gửi yêu cầu kết nối WebSocket kèm header Origin: 'https://evil.example.com' hoặc gửi bản tin hello kèm token sai.), THE M01 SHALL đảm bảo ({\"connection_rejected\":true,\"close_code_or_error\":\"Origin rejected / invalid token\",\"verification_command\":\"node --test test/unit/policy.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/policy.test.mjs",
+        "pass_criteria": "Exit code 0; tất cả bài kiểm thử chính sách bảo mật và Fail-Closed Origin đều PASS."
+      }
+    },
+    {
+      "node_id": "NODE-M01-02",
+      "sub_feature": "F01.3",
+      "title": "Chặn truy cập toàn bộ (Fail-Closed) khi cấu hình allowedOrigins chứa mục lỗi cú pháp",
+      "preconditions": [
+        "Module lib/policy.js được nạp.",
+        "Người dùng cấu hình allowedOrigins có chứa chuỗi không hợp lệ (ví dụ: 'not a valid origin')."
+      ],
+      "action_stimulus": "Gọi normalizePolicy({ allowedOrigins: ['not a valid origin'] }) và kiểm tra checkPolicy(policy, 'https://example.com').",
+      "expected_behavior": {
+        "broken_flag": true,
+        "access_allowed": false,
+        "error_code": "E_POLICY_BLOCKED",
+        "verification_command": "node --test test/unit/policy.test.mjs"
+      },
+      "ears_specification": "WHILE (Module lib/policy.js được nạp. VÀ Người dùng cấu hình allowedOrigins có chứa chuỗi không hợp lệ (ví dụ: 'not a valid origin').), WHEN (Gọi normalizePolicy({ allowedOrigins: ['not a valid origin'] }) và kiểm tra checkPolicy(policy, 'https://example.com').), THE M01 SHALL đảm bảo ({\"broken_flag\":true,\"access_allowed\":false,\"error_code\":\"E_POLICY_BLOCKED\",\"verification_command\":\"node --test test/unit/policy.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/policy.test.mjs",
+        "pass_criteria": "Exit code 0; broken=true khiến checkPolicy từ chối mọi URL thay vì mở toang (Fail-Open)."
+      }
+    },
+    {
+      "node_id": "NODE-M01-03",
+      "sub_feature": "F01.4",
+      "title": "Đồng bộ hợp đồng 47 công cụ giữa lib/protocol.js, lib/tools*.js và mcp/src/index.js",
+      "preconditions": [
+        "Tất cả 41 module trong lib/ và mcp/src/index.js hiện diện đầy đủ."
+      ],
+      "action_stimulus": "Chạy kiểm định hợp đồng Gate 5 trong scripts/gate.mjs --no-tests.",
+      "expected_behavior": {
+        "registered_tools": 47,
+        "mapped_actions": 47,
+        "dead_mappings": 0,
+        "unreachable_tools": 0,
+        "verification_command": "node scripts/gate.mjs --no-tests"
+      },
+      "ears_specification": "WHILE (Tất cả 41 module trong lib/ và mcp/src/index.js hiện diện đầy đủ.), WHEN (Chạy kiểm định hợp đồng Gate 5 trong scripts/gate.mjs --no-tests.), THE M01 SHALL đảm bảo ({\"registered_tools\":47,\"mapped_actions\":47,\"dead_mappings\":0,\"unreachable_tools\":0,\"verification_command\":\"node scripts/gate.mjs --no-tests\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node scripts/gate.mjs --no-tests",
+        "pass_criteria": "Exit code 0; Gate contract báo '47 tools, 47 mapped actions, 3 views in sync'."
+      }
+    }
+  ]
+}

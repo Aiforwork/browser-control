@@ -1,0 +1,49 @@
+{
+  "step": 2,
+  "module_id": "M01",
+  "slug": "m01_bridge_rpc_multi_browser_lease",
+  "name": "Cổng Kết Nối WebSocket Bridge, Giao Thức JSON-RPC 2.0 & Quản Lý Phiên Đa Trình Duyệt (Lease/Origin Policy)",
+  "layer_or_port": "ws://127.0.0.1:18760",
+  "contextcraft_tier": "SKEL (u=0.82) — Scoped Module Signatures & Sub-Features",
+  "scope_constraint_for_ai": "CHỈ tập trung phân tích, sửa đổi và kiểm thử trong phạm vi nhánh M01 (Cổng Kết Nối WebSocket Bridge, Giao Thức JSON-RPC 2.0 & Quản Lý Phiên Đa Trình Duyệt (Lease/Origin Policy)). KHÔNG giải thích hoặc kiểm thử các module ngoài danh sách files của M01.",
+  "scoped_files": [
+    "background.js",
+    "lib/ws-client.js",
+    "lib/rpc.js",
+    "lib/dispatch.js",
+    "lib/leases.js",
+    "lib/policy.js",
+    "lib/browser-id.js",
+    "mcp/src/bridge.js",
+    "mcp/src/index.js"
+  ],
+  "sub_features": [
+    {
+      "code": "F01.1",
+      "title": "Single-Port Lock & Peer Relay Bridge (:18760)",
+      "desc": "Tiến trình đầu tiên giữ khóa file lock làm WebSocket Server trên 127.0.0.1:18760; các tiến trình IDE khác tự động chuyển sang chế độ Client dùng chung bridge."
+    },
+    {
+      "code": "F01.2",
+      "title": "Origin & Token Security Guard",
+      "desc": "Chặn tuyệt đối mọi kết nối WebSocket có Origin http(s) từ trang web độc hại; chỉ chấp nhận chrome-extension:// và xác thực token OPENCODE_CHROME_TOKEN."
+    },
+    {
+      "code": "F01.3",
+      "title": "Multi-IDE Tab Lease & Fail-Closed Origin Policy",
+      "desc": "Cấp phát quyền sở hữu tab theo clientId (tabs_lease) và chặn Fail-Closed khi danh sách allowedOrigins bị lỗi cú pháp (LL-SEC-02)."
+    },
+    {
+      "code": "F01.4",
+      "title": "4-Group MCP Tool Multiplexer (47 Tools)",
+      "desc": "Gom 47 công cụ điều khiển trình duyệt vào 4 nhóm chuẩn (chrome_tab, chrome_page, chrome_act, chrome_cdp) đồng bộ 3 chiều giữa protocol.js, tools.js và mcp/src/index.js."
+    }
+  ],
+  "execution_node_ids": [
+    "NODE-M01-01",
+    "NODE-M01-02",
+    "NODE-M01-03"
+  ],
+  "next_step_file": "step3_execution_nodes/scenarios_m01_bridge_rpc_multi_browser_lease.json",
+  "next_step_prompt": "step3_execution_nodes/PROMPT_STEP3_M01.md"
+}

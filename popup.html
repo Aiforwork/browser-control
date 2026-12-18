@@ -1,0 +1,1137 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenCode Browser Control</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <aside id="chatgpt-sidepanel-shell" class="sp-shell" data-sp-mode="chat" data-sp-view="showcase" aria-label="OpenCode AI Browser Agent">
+      <div class="sp-chrome-bar">
+        <div class="sp-chrome-brand">
+          <svg class="sp-blossom-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/>
+            <polyline points="8 10 11 12 8 14"/>
+            <line x1="13" y1="14" x2="16" y2="14"/>
+          </svg>
+          <span class="sp-chrome-title">OpenCode AI Agent</span>
+        </div>
+        <div class="sp-chrome-actions">
+          <button id="sp-pin-btn" class="sp-chrome-icon" type="button" title="Ghim Chat AI cố định bên phải trang web đang mở" aria-label="Ghim Chat AI cố định bên phải trang web đang mở">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="15" y1="3" x2="15" y2="21"/>
+            </svg>
+          </button>
+          <button id="sp-close-btn" class="sp-chrome-icon sp-back-btn" type="button" title="Quay lại Bảng Điều Khiển OpenCode (6 Tabs)" aria-label="Quay lại Bảng Điều Khiển">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            <span>Bảng điều khiển</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sp-toolbar">
+        <div class="sp-toolbar-left">
+          <button id="sp-sidebar-toggle" class="sp-icon-btn" type="button" title="Mở tùy chọn Chat AI" aria-label="Mở tùy chọn Chat AI">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="14" y2="17"/>
+            </svg>
+          </button>
+          <button id="sp-new-chat" class="sp-icon-btn" type="button" title="Phiên điều khiển mới / Đổi chế độ hiển thị" aria-label="Phiên điều khiển mới">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+          <button id="sp-more-btn" class="sp-icon-btn" type="button" title="Tùy chọn Chat AI" aria-label="Tùy chọn Chat AI">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="12" r="1.6"/>
+              <circle cx="12" cy="12" r="1.6"/>
+              <circle cx="19" cy="12" r="1.6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sp-toolbar-center">
+          <div id="sp-mode-segmented" class="sp-segmented" role="group" aria-label="Chế độ Hội thoại và Agent">
+            <button id="sp-mode-chat" class="sp-seg-btn active" type="button" data-active="true">Hội thoại</button>
+            <button id="sp-mode-work" class="sp-seg-btn" type="button" data-active="false">Agent</button>
+          </div>
+
+          <div id="sp-promo-wrap" class="sp-promo-wrap">
+            <button id="sp-promo-pill" class="sp-promo-pill" type="button">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span>Gemini 3.8 Live</span>
+            </button>
+            <button id="sp-promo-close" class="sp-icon-btn sp-tiny-close" type="button" title="Ẩn trạng thái" aria-label="Ẩn trạng thái">×</button>
+          </div>
+        </div>
+
+        <div class="sp-toolbar-right">
+          <button id="sp-personalize-btn" class="sp-personalize-btn" type="button" title="Cài đặt Chat AI">
+            <span>Cài đặt</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <button id="sp-temp-chat-btn" class="sp-icon-btn" type="button" disabled title="Chưa hỗ trợ phiên tạm; Chat AI vẫn lưu lịch sử" aria-label="Phiên tạm chưa được hỗ trợ">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a9 9 0 0 1 9 9c0 4.97-4.03 9-9 9a8.96 8.96 0 0 1-4.47-1.19L3 21l1.19-4.53A8.96 8.96 0 0 1 3 12a9 9 0 0 1 9-9z" stroke-dasharray="3 2.5"/>
+              <path id="sp-temp-check" class="sp-temp-check" d="M9 12.2l2 2 4.2-4.2" stroke-dasharray="none"/>
+            </svg>
+          </button>
+          <button id="sp-share-btn" class="sp-icon-btn" type="button" title="Sao chép nhật ký điều khiển AI" aria-label="Sao chép cuộc trò chuyện">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="sp-viewport" class="sp-viewport">
+        <!-- State A: Empty State with OpenCode Terminal Prism Watermark -->
+        <div id="sp-empty-state" class="sp-empty-state" hidden>
+          <div class="sp-empty-hero">
+            <svg class="sp-watermark-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/>
+              <polyline points="8 10 11 12 8 14"/>
+              <line x1="13" y1="14" x2="16" y2="14"/>
+            </svg>
+            <span class="sp-empty-caption">OpenCode AI Browser Agent • Sẵn sàng thực thi</span>
+          </div>
+        </div>
+
+        <!-- State B: Ephemeral / Incognito Session State -->
+        <div id="sp-temp-state" class="sp-temp-state" hidden>
+          <h2 class="sp-temp-title">Phiên tạm chưa được hỗ trợ</h2>
+          <p class="sp-temp-desc">
+            Chat AI vẫn lưu lịch sử. Bạn có thể xóa hội thoại trong tùy chọn chat.
+          </p>
+        </div>
+
+        <!-- State C: Rich Interactive Browser Control & Productivity Studio -->
+        <div id="sp-conversation-state" class="sp-conversation">
+          <div class="sp-user-bubble">
+            Kết nối Gemini AI Key của tôi để trực tiếp điều khiển trình duyệt, tự động click/điền biểu mẫu, đọc web, sửa Word và tạo Slide PPT.
+          </div>
+
+          <div class="sp-assistant-rich">
+            <h2 class="sp-rich-heading">⚡ OpenCode AI • Điều khiển Trình duyệt Trực tiếp</h2>
+            <p class="sp-rich-lead">
+              Đã tích hợp trực tiếp <strong>Gemini 3.8 Flash Live API</strong> cùng bộ điều phối <strong>Chrome CDP</strong>. Nhập lệnh tự nhiên ở bên dưới hoặc chọn ngay một tác vụ tự động:
+            </p>
+
+            <!-- Card 1: Autonomous Browser DOM Controller -->
+            <article class="sp-showcase-card">
+              <div class="sp-card-hero sp-hero-pasta">
+                <svg class="sp-hero-art" viewBox="0 0 360 170" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ocAgentBg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#0f172a"/>
+                      <stop offset="55%" stop-color="#1e1b4b"/>
+                      <stop offset="100%" stop-color="#090d16"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="360" height="170" fill="url(#ocAgentBg)"/>
+                  <rect x="24" y="18" width="312" height="134" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+                  <circle cx="42" cy="34" r="4" fill="#ef4444"/>
+                  <circle cx="56" cy="34" r="4" fill="#f59e0b"/>
+                  <circle cx="70" cy="34" r="4" fill="#10b981"/>
+                  <rect x="86" y="28" width="176" height="12" rx="6" fill="#1e293b"/>
+                  <rect x="42" y="54" width="135" height="26" rx="6" fill="#1e293b" stroke="#6366f1" stroke-width="1.2"/>
+                  <text x="54" y="71" fill="#38bdf8" font-size="11" font-family="monospace">&gt; click("#submit")</text>
+                  <rect x="190" y="54" width="128" height="26" rx="6" fill="#0284c7"/>
+                  <text x="206" y="71" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="bold">⚡ CDP Live Action</text>
+                  <rect x="42" y="92" width="276" height="42" rx="8" fill="#0f172a" stroke="#334155"/>
+                  <text x="54" y="110" fill="#a5b4fc" font-size="10.5" font-family="monospace">DOM Inspect: 24 interactive nodes ready</text>
+                  <text x="54" y="125" fill="#34d399" font-size="10.5" font-family="monospace">Gemini 3.8 Flash: Connected (200 OK)</text>
+                </svg>
+                <span class="sp-card-domain">cdp-agent.opencode</span>
+              </div>
+              <h3 class="sp-card-title">1. Tự động Điều khiển DOM (Click · Điền Form · Cuộn trang)</h3>
+              <p class="sp-card-desc">
+                AI tự động quét nút bấm, ô nhập liệu và liên kết trên tab hiện tại để click, điền biểu mẫu, cuộn trang và điều hướng trực tiếp qua CDP.
+              </p>
+              <button id="sp-try-pasta" class="sp-cta-btn sp-cta-primary" type="button" data-card-skill="browser_act" data-card-prompt="Quét các phần tử tương tác trên trang web hiện tại, cuộn trang kiểm tra và phân tích bằng Gemini 3.8">
+                Thử ngay
+              </button>
+            </article>
+
+            <!-- Card 2: Word / Google Docs Co-Pilot -->
+            <article class="sp-showcase-card">
+              <div class="sp-card-hero sp-hero-word">
+                <svg class="sp-hero-art" viewBox="0 0 360 150" aria-hidden="true">
+                  <rect width="360" height="150" fill="#0f172a"/>
+                  <rect x="34" y="16" width="292" height="118" rx="10" fill="#162038" stroke="#3b82f6" stroke-width="1.5"/>
+                  <rect x="52" y="32" width="100" height="10" rx="5" fill="#3b82f6"/>
+                  <rect x="52" y="52" width="236" height="7" rx="3.5" fill="#64748b"/>
+                  <rect x="52" y="66" width="206" height="7" rx="3.5" fill="#64748b"/>
+                  <rect x="52" y="84" width="252" height="34" rx="6" fill="#0f172a" stroke="#1e3a8a"/>
+                </svg>
+                <span class="sp-card-domain">word-studio.opencode</span>
+              </div>
+              <h3 class="sp-card-title">2. Soạn thảo &amp; Chỉnh sửa Word / Google Docs</h3>
+              <p class="sp-card-desc">
+                Đọc nội dung trang web đang mở, dùng Gemini 3.8 biên tập báo cáo chuyên nghiệp, chèn bảng biểu và xuất file Word (.doc) trực tiếp trên trình duyệt.
+              </p>
+              <button id="sp-try-word" class="sp-cta-btn" type="button" data-card-skill="word_edit" data-card-prompt="/word Soạn thảo và định dạng tài liệu Word (.doc) từ nội dung trang web hiện tại">
+                Thử ngay
+              </button>
+            </article>
+
+            <!-- Card 3: PowerPoint / Slides Creator -->
+            <article class="sp-showcase-card">
+              <div class="sp-card-hero sp-hero-ppt">
+                <svg class="sp-hero-art" viewBox="0 0 360 150" aria-hidden="true">
+                  <rect width="360" height="150" fill="#0f172a"/>
+                  <rect x="34" y="16" width="292" height="118" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+                  <rect x="54" y="32" width="120" height="10" rx="5" fill="#818cf8"/>
+                  <rect x="54" y="54" width="220" height="8" rx="4" fill="#94a3b8"/>
+                  <rect x="54" y="70" width="190" height="8" rx="4" fill="#94a3b8"/>
+                  <rect x="54" y="88" width="160" height="8" rx="4" fill="#6366f1"/>
+                </svg>
+                <span class="sp-card-domain">slides-studio.opencode</span>
+              </div>
+              <h3 class="sp-card-title">3. Tạo Slide thuyết trình PowerPoint (PPT 16:9)</h3>
+              <p class="sp-card-desc">
+                Tự động phân tích dữ liệu trang web, thiết kế bộ 4 Slide thuyết trình HTML5/SVG trực quan kèm ghi chú diễn giả.
+              </p>
+              <button id="sp-try-ppt" class="sp-cta-btn" type="button" data-card-skill="ppt_create" data-card-prompt="/ppt Tạo bộ Slide thuyết trình PowerPoint tương tác từ nội dung trang web hiện tại">
+                Thử ngay
+              </button>
+            </article>
+
+            <!-- Card 4: Web Reader & 10-Prompt Loop -->
+            <article class="sp-showcase-card">
+              <div class="sp-card-hero sp-hero-web">
+                <svg class="sp-hero-art" viewBox="0 0 360 150" aria-hidden="true">
+                  <rect width="360" height="150" fill="#0f172a"/>
+                  <rect x="34" y="16" width="292" height="118" rx="10" fill="#06281e" stroke="#10b981" stroke-width="1.5"/>
+                  <rect x="54" y="32" width="110" height="10" rx="5" fill="#10b981"/>
+                  <rect x="54" y="52" width="230" height="7" rx="3.5" fill="#6ee7b7"/>
+                  <rect x="54" y="66" width="200" height="7" rx="3.5" fill="#34d399"/>
+                  <rect x="54" y="84" width="175" height="7" rx="3.5" fill="#059669"/>
+                </svg>
+                <span class="sp-card-domain">deep-reader.opencode</span>
+              </div>
+              <h3 class="sp-card-title">4. Đọc hiểu Web &amp; Chuỗi 10-Prompt Loop</h3>
+              <p class="sp-card-desc">
+                Trích xuất bài viết, bảng biểu, liên kết từ các tab đang mở (@tab) và chạy chuỗi 10 Prompt liên hoàn (Output n → Input n+1).
+              </p>
+              <button id="sp-try-web" class="sp-cta-btn" type="button" data-card-skill="web_read" data-card-prompt="/read Đọc hiểu sâu và tóm tắt điều hành trang web hiện tại">
+                Thử ngay
+              </button>
+            </article>
+          </div>
+
+          <div id="sp-live-messages" class="sp-live-messages" role="log" aria-live="polite" aria-relevant="additions text">
+            <div id="sp-chat-welcome" class="sp-assistant-bubble">Chat AI là lựa chọn phụ. Nhập yêu cầu để điều khiển tab đang mở; kết nối MCP vẫn ở bảng điều khiển chính.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Scroll-to-Bottom Button (↓) -->
+      <button id="sp-scroll-bottom" class="sp-scroll-bottom" type="button" title="Cuộn xuống cuối cuộc trò chuyện" aria-label="Cuộn xuống cuối cuộc trò chuyện">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <polyline points="19 12 12 19 5 12"/>
+        </svg>
+      </button>
+
+      <!-- Upward Floating Real AI Model Selector Popover -->
+      <div id="sp-model-popover" class="sp-model-popover" role="menu" aria-label="Chọn mô hình AI thực thi" hidden>
+        <div id="sp-popover-header" class="sp-popover-header">Chọn mô hình AI điều khiển trình duyệt</div>
+        <div id="sp-model-list" class="sp-model-list">
+          <button type="button" class="sp-model-item sp-work-only active" data-model-id="gemini-3.8-flash" data-pill-main="Gemini 3.8" data-pill-sub="Flash" data-provider="gemini" data-model="gemini-3.8-flash">
+            <span class="sp-model-item-text">
+              <span class="sp-model-item-title">Gemini 3.8 Flash</span>
+              <span class="sp-model-item-sub">Mặc định • Điều khiển DOM &amp; Tốc độ cao</span>
+            </span>
+            <span class="sp-model-check">✓</span>
+          </button>
+          <button type="button" class="sp-model-item sp-work-only" data-model-id="gemini-3.1-pro" data-pill-main="Gemini 3.1" data-pill-sub="Pro" data-provider="gemini" data-model="gemini-3.1-pro-preview">
+            <span class="sp-model-item-text">
+              <span class="sp-model-item-title">Gemini 3.1 Pro</span>
+              <span class="sp-model-item-sub">Suy luận sâu &amp; Lập kế hoạch đa bước</span>
+            </span>
+            <span class="sp-model-check"></span>
+          </button>
+          <button type="button" class="sp-model-item sp-work-only" data-model-id="gemini-3-flash" data-pill-main="Gemini 3.0" data-pill-sub="Flash" data-provider="gemini" data-model="gemini-3-flash-preview">
+            <span class="sp-model-item-title">Gemini 3.0 Flash</span>
+            <span class="sp-model-check"></span>
+          </button>
+          <button type="button" class="sp-model-item sp-work-only" data-model-id="gemini-flash-latest" data-pill-main="Gemini Flash" data-pill-sub="Latest" data-provider="gemini" data-model="gemini-flash-latest">
+            <span class="sp-model-item-title">Gemini Flash Latest</span>
+            <span class="sp-model-check"></span>
+          </button>
+          <button type="button" class="sp-model-item sp-work-only" data-model-id="gemma-4-31b" data-pill-main="Gemma 4" data-pill-sub="31B" data-provider="gemini" data-model="gemma-4-31b-it">
+            <span class="sp-model-item-title">Gemma 4 31B IT</span>
+            <span class="sp-model-check"></span>
+          </button>
+          <button type="button" class="sp-model-item sp-work-only" data-model-id="claude-sonnet-4" data-pill-main="Claude 4" data-pill-sub="Sonnet" data-provider="anthropic" data-model="claude-sonnet-4-20250514">
+            <span class="sp-model-item-title">Claude Sonnet 4</span>
+            <span class="sp-model-check"></span>
+          </button>
+          <button type="button" class="sp-model-item sp-chat-only active" data-model-id="gemini-3.8-chat" data-pill-main="Gemini 3.8" data-pill-sub="Flash" data-provider="gemini" data-model="gemini-3.8-flash">
+            <span class="sp-model-item-title">Gemini 3.8 Flash (Live)</span>
+            <span class="sp-model-check">✓</span>
+          </button>
+          <button type="button" class="sp-model-item" data-model-id="gemini-3.1-pro-chat" data-pill-main="Gemini 3.1" data-pill-sub="Pro" data-provider="gemini" data-model="gemini-3.1-pro-preview">
+            <span class="sp-model-item-title">Gemini 3.1 Pro (Deep)</span>
+            <span class="sp-model-check"></span>
+          </button>
+          <button type="button" class="sp-model-item sp-work-only" data-model-id="gpt-4.1-mini" data-pill-main="GPT-4.1" data-pill-sub="Mini" data-provider="openai" data-model="gpt-4.1-mini">
+            <span class="sp-model-item-title">GPT-4.1 Mini</span>
+            <span class="sp-model-check"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Upward Floating @tab Mentions Picker -->
+      <div id="sp-mentions-popover" class="sp-model-popover sp-mentions-popover" hidden>
+        <div class="sp-popover-header">Đính kèm Tab trình duyệt (@tab)</div>
+        <div id="sp-mentions-list" class="sp-model-list"></div>
+      </div>
+
+      <!-- Slide-Over Personalization, API Key, OAuth & Skills Drawer -->
+      <div id="sp-drawer" class="sp-drawer" hidden>
+        <div class="sp-drawer-head">
+          <strong>Cấu hình OpenCode AI Agent &amp; Kỹ năng</strong>
+          <button id="sp-drawer-close" class="sp-icon-btn" type="button" aria-label="Đóng bảng cài đặt">✕</button>
+        </div>
+        <div class="sp-drawer-body">
+          <div class="sp-drawer-section">
+            <span class="sp-drawer-label">Chế độ Bố cục Trợ lý AI</span>
+            <div class="sp-preset-grid">
+              <button id="sp-preset-showcase" class="sp-chip-btn" type="button">1. Thẻ Kỹ Năng AI</button>
+              <button id="sp-preset-work" class="sp-chip-btn" type="button">2. Agent + Model Menu</button>
+              <button id="sp-preset-chat" class="sp-chip-btn" type="button">3. Hội thoại Nhanh</button>
+              <button id="sp-preset-temp" class="sp-chip-btn" type="button" disabled>4. Phiên tạm chưa hỗ trợ</button>
+            </div>
+          </div>
+
+          <div class="sp-drawer-section">
+            <span class="sp-drawer-label">Kỹ năng Điều khiển Trình duyệt &amp; Văn phòng</span>
+            <div class="sp-preset-grid">
+              <button id="sp-drawer-word" class="sp-chip-btn primary" type="button">📄 Soạn/Sửa Word (.doc)</button>
+              <button id="sp-drawer-ppt" class="sp-chip-btn primary" type="button">📊 Tạo Slide PPT</button>
+              <button id="sp-drawer-web" class="sp-chip-btn" type="button">🌐 Đọc &amp; Tóm tắt Web</button>
+              <button id="sp-drawer-chain" class="sp-chip-btn" type="button">🔁 Loop 10 Prompts</button>
+            </div>
+          </div>
+
+          <div class="sp-drawer-section">
+            <span class="sp-drawer-label">Cài đặt và lịch sử chat</span>
+            <div class="sp-drawer-row">
+              <button id="sp-open-settings" class="sp-chip-btn" type="button">⚙️ Cài đặt Chat AI</button>
+              <button id="ai-chat-clear" class="sp-chip-btn" type="button">Xóa lịch sử chat</button>
+            </div>
+            <div id="sp-drawer-status" class="sp-drawer-status" role="status" aria-live="polite">Chat AI là tùy chọn; các công cụ MCP vẫn dùng bridge desktop.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Bottom Composer + Agent Mode Bottom Tray -->
+      <div id="sp-composer-wrap" class="sp-composer-wrap">
+        <div class="sp-composer-card">
+          <textarea
+            id="sp-chat-input"
+            class="sp-chat-input"
+            rows="1"
+            spellcheck="false"
+            aria-label="Nhập câu hỏi hoặc lệnh điều khiển trình duyệt"
+            placeholder="Nhập lệnh điều khiển trình duyệt (VD: Mở web, click, điền form, tạo Word/PPT)…"
+          ></textarea>
+          <div class="sp-composer-actions">
+            <div class="sp-composer-left">
+              <button id="sp-plus-btn" class="sp-round-icon" type="button" title="Mở tùy chọn chat và kỹ năng" aria-label="Mở tùy chọn chat">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+              <span id="sp-composer-blossom" class="sp-composer-blossom" aria-hidden="true">
+                <span class="sp-divider-v"></span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/>
+                  <polyline points="8 10 11 12 8 14"/>
+                  <line x1="13" y1="14" x2="16" y2="14"/>
+                </svg>
+              </span>
+            </div>
+
+            <div class="sp-composer-right">
+              <button id="sp-model-pill" class="sp-model-pill" type="button" title="Chọn mô hình AI thực thi" aria-label="Chọn mô hình AI">
+                <span id="sp-pill-main" class="sp-pill-main">Gemini 3.8</span>
+                <span id="sp-pill-sub" class="sp-pill-sub">Flash</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <button id="ai-chat-stop" class="sp-chat-stop" type="button" title="Gửi yêu cầu dừng tác vụ Chat AI" aria-label="Yêu cầu dừng tác vụ Chat AI" hidden>Dừng</button>
+              <button id="sp-send-btn" class="sp-send-btn" type="button" title="Thực thi lệnh AI trên trình duyệt" aria-label="Gửi yêu cầu">
+                <svg id="sp-icon-wave" class="sp-send-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="6" y1="9" x2="6" y2="15"/>
+                  <line x1="10" y1="5" x2="10" y2="19"/>
+                  <line x1="14" y1="8" x2="14" y2="16"/>
+                  <line x1="18" y1="10" x2="18" y2="14"/>
+                </svg>
+                <svg id="sp-icon-arrow" class="sp-send-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="19" x2="12" y2="5"/>
+                  <polyline points="5 12 12 5 19 12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="ai-chat-msg" class="sp-chat-status msg" role="status" aria-live="polite"></div>
+
+        <!-- Agent Mode Bottom Tray (Folder: Word/PPT, Library: Skills, @: Tab Mention) -->
+        <div id="sp-work-tray" class="sp-work-tray" hidden>
+          <button id="sp-tray-folder" class="sp-tray-btn" type="button" title="Mở trình soạn thảo Word (.doc) &amp; Slide PPT trực tiếp trên trang web" aria-label="Mở trình soạn thảo Word và PPT">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+          </button>
+          <button id="sp-tray-library" class="sp-tray-btn" type="button" title="Thư viện Kỹ năng: Điều khiển DOM, Sửa Word, Tạo PPT, Đọc Web &amp; Loop 10 Prompts" aria-label="Mở thư viện kỹ năng">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="4" height="16" rx="1"/>
+              <rect x="9" y="4" width="4" height="16" rx="1"/>
+              <path d="M15 4.5l3.8-1a1 1 0 0 1 1.2.7l3 14.3a1 1 0 0 1-.7 1.2l-3.8 1a1 1 0 0 1-1.2-.7L14.3 5.7a1 1 0 0 1 .7-1.2z"/>
+            </svg>
+          </button>
+          <button id="sp-tray-mention" class="sp-tray-btn" type="button" title="Đính kèm ngữ cảnh từ các Tab đang mở (@tab)" aria-label="Đính kèm Tab trình duyệt">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ephemeral Session Footer -->
+      <div id="sp-temp-disclaimer" class="sp-temp-disclaimer" hidden>
+        Chat AI vẫn lưu lịch sử; chế độ phiên tạm chưa được triển khai.
+      </div>
+    </aside>
+
+    <dialog id="ai-settings-dialog" class="settings-dialog" role="dialog" aria-labelledby="ai-settings-title" aria-describedby="ai-settings-description">
+      <div class="settings-dialog-head">
+        <div>
+          <span class="eyebrow">Tùy chọn</span>
+          <h2 id="ai-settings-title">Cài đặt Chat AI</h2>
+        </div>
+        <button id="ai-settings-close" class="btn icon-btn ghost" type="button" aria-label="Đóng cài đặt">×</button>
+      </div>
+      <p id="ai-settings-description" class="hint">Chat AI là lựa chọn phụ. Cấu hình API/OAuth ở đây không ảnh hưởng kết nối MCP với Codex hoặc LLM trên desktop.</p>
+      <div class="settings-fields">
+        <label class="field-label" for="ai-provider-select">Nhà cung cấp</label>
+        <select id="ai-provider-select" aria-label="Chọn nhà cung cấp AI">
+          <option value="gemini">Google Gemini / Vertex</option>
+          <option value="openai">OpenAI ChatGPT / Codex</option>
+          <option value="anthropic">Anthropic Claude</option>
+          <option value="openrouter">OpenRouter</option>
+        </select>
+        <label class="field-label" for="ai-model-select">Mô hình</label>
+        <select id="ai-model-select" aria-label="Chọn mô hình AI">
+          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+          <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview</option>
+          <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+          <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+          <option value="claude-sonnet-4-20250514">claude-sonnet-4</option>
+        </select>
+        <label class="field-label" for="ai-api-key">API key</label>
+        <input id="ai-api-key" type="password" autocomplete="off" spellcheck="false" aria-label="Nhập API key" placeholder="Dán API key; để trống nếu dùng OAuth" />
+        <div class="settings-actions">
+          <button id="ai-save-key" class="btn primary" type="button">Lưu API key</button>
+          <button id="ai-oauth-link" class="btn ghost" type="button">Liên kết OAuth</button>
+          <span id="ai-auth-badge" class="pill">Chưa kết nối</span>
+        </div>
+        <div id="ai-settings-msg" class="msg" role="status" aria-live="polite"></div>
+      </div>
+    </dialog>
+
+    <div id="dev-control-center" class="dev-control-center">
+    <header class="head">
+      <div class="logo" aria-hidden="true">&gt;_</div>
+      <div class="title">
+        <h1>OpenCode Browser Control</h1>
+        <span id="version" class="muted">v2.29.0</span>
+      </div>
+      <div class="head-actions">
+        <button
+          id="open-ai-chat"
+          class="btn icon-btn primary"
+          type="button"
+          title="Mở Giao diện Chat AI &amp; Điều khiển Trình duyệt (Gemini 3.8 Live)"
+          aria-label="Mở Giao diện Chat AI &amp; Điều khiển Trình duyệt"
+        >
+          ✦ Chat AI
+        </button>
+        <button
+          id="open-settings"
+          class="btn icon-btn ghost"
+          type="button"
+          title="Cài đặt Chat AI"
+          aria-label="Mở cài đặt Chat AI"
+          aria-haspopup="dialog"
+          aria-controls="ai-settings-dialog"
+        >
+          ⚙
+        </button>
+        <button
+          id="theme-toggle"
+          class="btn icon-btn ghost"
+          type="button"
+          title="Đổi giao diện Sáng / Tối / Hệ thống"
+          aria-label="Đổi giao diện Sáng / Tối / Hệ thống"
+        >
+          Auto
+        </button>
+        <button
+          id="dashboard-layout-toggle"
+          class="btn icon-btn ghost"
+          type="button"
+          title="Chuyển chế độ hiển thị Grid 6 Bảng / Chế độ Tab"
+          aria-label="Chuyển chế độ hiển thị Grid 6 Bảng / Chế độ Tab"
+          hidden
+        >
+          Grid
+        </button>
+        <button
+          id="open-sidepanel"
+          class="btn icon-btn ghost"
+          type="button"
+          title="Mở chế độ Side Panel (AI Assistant)"
+          aria-label="Mở chế độ Side Panel (AI Assistant)"
+        >
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
+        </button>
+        <button
+          id="open-dashboard"
+          class="btn icon-btn ghost"
+          type="button"
+          title="Mở bảng điều khiển toàn màn hình"
+          aria-label="Mở bảng điều khiển toàn màn hình"
+        >
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </button>
+        <span id="dot" class="dot" role="img" aria-label="Trạng thái bridge: chưa rõ"></span>
+      </div>
+    </header>
+
+    <div class="cmd-bar" role="search">
+      <kbd class="cmd-kbd" aria-hidden="true">⌘K</kbd>
+      <input
+        id="cmd-palette-input"
+        type="search"
+        spellcheck="false"
+        aria-label="Command Palette (Tìm nhanh hoặc chạy lệnh Ctrl+K)"
+        placeholder="Lệnh nhanh: responsive, hud, mirror, uiux, diag, clean…"
+      />
+      <button id="cmd-palette-run" class="btn tiny primary" type="button" title="Thực thi lệnh nhanh">Chạy</button>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Bảng điều khiển extension">
+      <button
+        id="tab-status"
+        class="tab"
+        type="button"
+        role="tab"
+        aria-controls="panel-status"
+        aria-selected="true"
+        tabindex="0"
+      >
+        Status
+      </button>
+      <button
+        id="tab-policy"
+        class="tab"
+        type="button"
+        role="tab"
+        aria-controls="panel-policy"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        Policy
+      </button>
+      <button
+        id="tab-trace"
+        class="tab"
+        type="button"
+        role="tab"
+        aria-controls="panel-trace"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        Trace
+      </button>
+      <button
+        id="tab-tools"
+        class="tab"
+        type="button"
+        role="tab"
+        aria-controls="panel-tools"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        Tools
+      </button>
+      <button
+        id="tab-baselines"
+        class="tab"
+        type="button"
+        role="tab"
+        aria-controls="panel-baselines"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        Baselines
+      </button>
+      <button
+        id="tab-leases"
+        class="tab"
+        type="button"
+        role="tab"
+        aria-controls="panel-leases"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        Leases
+      </button>
+    </nav>
+
+    <main class="workspace">
+      <section id="panel-status" class="panel" role="tabpanel" aria-labelledby="tab-status" tabindex="0">
+        <div class="card">
+          <div class="row">
+            <span id="state" class="state">Đang kiểm tra…</span>
+            <div class="row gap">
+              <button id="clean-tabs" class="btn ghost tiny" type="button" title="Đóng các tab trống hoặc trùng lặp ở nền">
+                Dọn tab thừa
+              </button>
+              <button id="release-all" class="btn danger tiny" type="button" title="Tháo toàn bộ debugger &amp; lease">
+                Release
+              </button>
+              <button id="reconnect" class="btn ghost tiny" type="button">Kết nối lại</button>
+            </div>
+          </div>
+          <div class="mono muted" id="bridge">ws://127.0.0.1:18760</div>
+
+          <dl class="stats" aria-label="Số liệu bridge">
+            <div class="stat">
+              <dd id="meta-tabs">0</dd>
+              <dt>Tabs</dt>
+            </div>
+            <div class="stat">
+              <dd id="meta-attached">—</dd>
+              <dt>Attached</dt>
+            </div>
+            <div class="stat">
+              <dd id="meta-snap">0</dd>
+              <dt>Snapshots</dt>
+            </div>
+            <div class="stat">
+              <dd id="meta-clients">0</dd>
+              <dt>Clients</dt>
+            </div>
+          </dl>
+          <dl class="stats-sub" aria-label="Chẩn đoán phiên">
+            <div class="stat-sub">
+              <dt>Snap Gen</dt>
+              <dd id="meta-gen">#0</dd>
+            </div>
+            <div class="stat-sub">
+              <dt>Ref Hints</dt>
+              <dd id="meta-hints">0</dd>
+            </div>
+            <div class="stat-sub">
+              <dt>Dialogs</dt>
+              <dd id="meta-dialogs">0</dd>
+            </div>
+          </dl>
+          <p class="hint">Clients = số client đã gọi tool trong trace; Ref Hints hỗ trợ tự phục hồi ref cũ.</p>
+          <div id="status-msg" class="msg" role="status" aria-live="polite"></div>
+
+          <div id="last-error" class="error-box" role="alert" hidden>
+            <div class="error-head">
+              <strong id="last-error-code">E_INTERNAL</strong>
+              <div class="row gap error-head-actions">
+                <span id="last-error-at" class="muted"></span>
+                <button id="last-error-fix" class="btn tiny" type="button" hidden>Khắc phục</button>
+                <button id="copy-error" class="btn tiny ghost" type="button" title="Sao chép chi tiết lỗi">Copy lỗi</button>
+                <button id="dismiss-error" class="btn tiny ghost" type="button" aria-label="Xoá thông báo lỗi" title="Xoá thông báo lỗi">×</button>
+              </div>
+            </div>
+            <div id="last-error-message" class="error-message"></div>
+            <div id="last-error-why" class="error-why" hidden></div>
+            <div id="last-error-hint" class="error-hint muted"></div>
+            <details id="last-error-details-wrap" class="error-tech" hidden>
+              <summary>Chi tiết kỹ thuật &amp; ngữ cảnh chẩn đoán</summary>
+              <pre id="last-error-details" class="out"></pre>
+            </details>
+          </div>
+        </div>
+
+        <div class="card">
+          <label class="label" for="label">Tên trình duyệt</label>
+          <div class="row gap">
+            <input id="label" type="text" maxlength="40" placeholder="Chrome / CocCoc / Edge" />
+            <button id="save-label" class="btn" type="button">Lưu</button>
+          </div>
+          <div class="idline">
+            <span class="muted">instanceId</span> <code id="instance">…</code>
+            <button id="copy-id" class="btn tiny ghost" type="button" aria-label="Sao chép instanceId">copy</button>
+          </div>
+          <div id="label-msg" class="msg" role="status" aria-live="polite"></div>
+        </div>
+
+        <details class="card" id="advanced">
+          <summary>Cấu hình bridge &amp; quyền</summary>
+          <label class="label" for="url">Bridge URL (chỉ localhost)</label>
+          <input id="url" type="text" spellcheck="false" placeholder="ws://127.0.0.1:18760" />
+
+          <label class="label" for="token">Pairing token <span class="muted">(tuỳ chọn)</span></label>
+          <div class="row gap">
+            <input id="token" type="password" spellcheck="false" placeholder="để trống nếu bridge không yêu cầu" />
+            <button id="toggle-token" class="btn tiny ghost" type="button" aria-label="Hiện hoặc ẩn token">hiện</button>
+          </div>
+
+          <label class="check"><input id="cfg-prevent-focus" type="checkbox" checked /> Chạy ngầm (Không tự nhảy cửa sổ Chrome đè lên app khác)</label>
+          <label class="check"><input id="cfg-reuse-tab" type="checkbox" checked /> Tái sử dụng tab hiện có (Không mở thêm tab mới thừa)</label>
+          <label class="check"><input id="autodismiss" type="checkbox" /> Tự đóng dialog JS (alert/confirm)</label>
+          <label class="check"><input id="rawcdp" type="checkbox" /> Cho phép CDP thô (cdp_raw)</label>
+          <label class="check"><input id="autodownload" type="checkbox" /> Tự động cho phép download (mọi site)</label>
+          <label class="check"><input id="trace" type="checkbox" /> Ghi trace tool call (session-only)</label>
+          <div class="row gap">
+            <button id="save-config" class="btn primary" type="button">Lưu cấu hình</button>
+            <button id="reload" class="btn ghost" type="button">Reload extension</button>
+          </div>
+          <div id="config-msg" class="msg" role="status" aria-live="polite"></div>
+        </details>
+
+        <details class="card" id="selftest-card">
+          <summary>Tự kiểm tra</summary>
+          <button id="selftest" class="btn" type="button">Chạy self-test</button>
+          <pre id="test-out" class="out">Chưa chạy. Kiểm tra bridge, attach debugger, evaluate và snapshot trên tab đang mở.</pre>
+        </details>
+      </section>
+
+      <section id="panel-policy" class="panel" role="tabpanel" aria-labelledby="tab-policy" tabindex="0" hidden>
+        <div class="card">
+          <div class="row card-section-title">
+            <strong>Chính sách &amp; Hàng rào Bảo mật (Policy Guardrails)</strong>
+          </div>
+          <p class="hint">
+            Policy được enforce trong service worker trước mọi tool call; lưu là áp dụng ngay.
+          </p>
+          <label class="label" for="policy-origins">
+            Origin được phép <span class="muted">(mỗi dòng; trống = tất cả)</span>
+          </label>
+          <textarea id="policy-origins" rows="3" spellcheck="false" placeholder="https://app.company.com"></textarea>
+
+          <label class="label" for="policy-denied">Hành động bị chặn <span class="muted">(glob)</span></label>
+          <textarea
+            id="policy-denied"
+            rows="2"
+            spellcheck="false"
+            placeholder="navigate&#10;upload_file&#10;downloads.start&#10;webmcp_call:delete_all"
+          ></textarea>
+
+          <label class="label" for="policy-confirm">
+            Hành động cần xác nhận <span class="muted">(glob; agent phải gửi confirm:true)</span>
+          </label>
+          <textarea
+            id="policy-confirm"
+            rows="2"
+            spellcheck="false"
+            placeholder="downloads&#10;upload_file&#10;cdp_raw&#10;click:submit&#10;webmcp_call:*"
+          ></textarea>
+
+          <label class="label" for="policy-confirm-remembered">
+            Nhớ phê duyệt trong phiên <span class="muted">(tuỳ chọn; glob)</span>
+          </label>
+          <textarea
+            id="policy-confirm-remembered"
+            rows="2"
+            spellcheck="false"
+            placeholder="cookies:set&#10;downloads:start"
+          ></textarea>
+          <p class="hint">
+            Chỉ dùng cho action an toàn lặp lại; KHÔNG dùng cho click / thanh toán / submit (các action không thể đảo ngược bị chặn nhớ tự động).
+          </p>
+          <div class="row actions">
+            <span id="policy-remembered-status" class="pill" role="status" aria-live="polite">Đã nhớ trong phiên: 0</span>
+            <button id="clear-approvals" class="btn" type="button">Xoá phê duyệt đã nhớ</button>
+          </div>
+
+          <div class="row actions">
+            <button id="save-policy" class="btn primary" type="button">Lưu chính sách</button>
+          </div>
+          <div id="policy-msg" class="msg" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <strong>Kiểm thử chính sách (Dry-run)</strong>
+          </div>
+          <p class="hint">Kiểm tra nhanh một tool/origin với cấu hình chính sách đang nhập trước khi lưu.</p>
+          <label class="label" for="sim-tool">Tool / Action cần thử</label>
+          <input id="sim-tool" type="text" spellcheck="false" placeholder="click, navigate, webmcp_call:delete_all…" />
+
+          <label class="label" for="sim-url">URL / Origin mục tiêu</label>
+          <input id="sim-url" type="text" spellcheck="false" placeholder="https://app.company.com/settings" />
+
+          <label class="check"><input id="sim-confirm" type="checkbox" /> Gửi kèm confirm:true</label>
+          <div class="row">
+            <button id="sim-run" class="btn" type="button">Kiểm tra</button>
+          </div>
+          <div id="sim-out" class="msg" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="panel-trace" class="panel" role="tabpanel" aria-labelledby="tab-trace" tabindex="0" hidden>
+        <div class="card">
+          <div class="row">
+            <strong>Trace &amp; Replay Studio</strong>
+            <div class="row gap">
+              <button id="trace-refresh" class="btn tiny ghost" type="button" aria-label="Làm mới danh sách trace">
+                Làm mới
+              </button>
+              <span id="trace-state" class="pill">—</span>
+            </div>
+          </div>
+          <dl class="stats stats-3" aria-label="Số liệu trace">
+            <div class="stat">
+              <dd id="trace-count">0</dd>
+              <dt>Entries</dt>
+            </div>
+            <div class="stat">
+              <dd id="trace-dropped">0</dd>
+              <dt>Dropped</dt>
+            </div>
+            <div class="stat">
+              <dd id="trace-clients">0</dd>
+              <dt>Clients</dt>
+            </div>
+          </dl>
+          <div id="trace-range" class="mono muted">chưa có entry</div>
+
+          <div class="row gap filter-bar">
+            <input
+              id="trace-search"
+              type="search"
+              aria-label="Lọc trace theo tool, client hoặc mã lỗi"
+              placeholder="Lọc tool, client, mã lỗi (click, E_STALE_REF)…"
+            />
+            <select id="trace-filter-status" aria-label="Lọc theo trạng thái">
+              <option value="all">Mọi TT</option>
+              <option value="ok">OK</option>
+              <option value="error">Lỗi (ERR)</option>
+              <option value="retried">Có retry</option>
+            </select>
+          </div>
+
+          <table id="trace-table" class="table trace-list" hidden>
+            <caption class="sr-only">Nhật ký các lần gọi tool gần đây</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Tool &amp; Tab</th>
+                <th scope="col">TT</th>
+                <th scope="col">Thời gian</th>
+              </tr>
+            </thead>
+            <tbody id="trace-rows"></tbody>
+          </table>
+          <div id="trace-empty" class="muted">Chưa có lệnh tool nào được ghi.</div>
+          <pre id="trace-detail" class="out" hidden></pre>
+
+          <div class="row gap actions wrap">
+            <button id="trace-dryrun" class="btn primary tiny" type="button">Dry-run Replay</button>
+            <button id="trace-export-wf" class="btn tiny ghost" type="button">Xuất Workflow</button>
+            <button id="trace-export-pw" class="btn tiny ghost" type="button">Xuất Playwright</button>
+            <button id="trace-workflow" class="btn ghost tiny" type="button">Xuất Scenario JSON</button>
+            <button id="trace-otel" class="btn ghost tiny" type="button">Tải OTel JSON</button>
+            <button id="trace-export" class="btn tiny" type="button">Tải trace JSON</button>
+            <button id="trace-clear" class="btn danger tiny" type="button">Xoá trace</button>
+          </div>
+          <pre id="trace-dryrun-out" class="out" hidden></pre>
+          <pre id="trace-replay-out" class="out" hidden></pre>
+          <div id="trace-msg" class="msg" role="status" aria-live="polite"></div>
+          <p class="hint">Trace chỉ nằm trong service worker (mất khi reload). Payload nhạy cảm đã được redact.</p>
+        </div>
+      </section>
+
+      <section id="panel-tools" class="panel" role="tabpanel" aria-labelledby="tab-tools" tabindex="0" hidden>
+        <div class="card">
+          <div class="row">
+            <strong>Kiểm tra nhanh tab hiện tại</strong>
+            <div class="row gap">
+              <button id="inspect-copy" class="btn tiny ghost" type="button" title="Sao chép kết quả kiểm tra">Copy KQ</button>
+              <button id="inspect-clear" class="btn tiny ghost" type="button" title="Xoá kết quả kiểm tra">Xoá</button>
+            </div>
+          </div>
+          <p class="hint">Kiểm thử tự động thay thế Tester trên 22+ hệ điều hành (Windows, macOS, ChromeOS, 6 bản Linux, iOS, iPadOS, Android, OriginOS, HarmonyOS NEXT, GrapheneOS, LineageOS, Ubuntu Touch, Sailfish OS, KaiOS, webOS, VIDAA TV).</p>
+          <div class="row gap" style="margin-bottom:6px">
+            <button id="inspect-auto-qa" class="btn primary btn-hero" type="button" style="flex:1.15;margin-bottom:0" title="Chạy Autonomous QA Tester: Quét 22+ OS, Responsive, A11y, UI/UX, Perf, Console/Network &amp; D-Pad">
+              ✦ Auto-QA Tester (22+ OS)
+            </button>
+            <button id="inspect-autofix" class="btn primary btn-hero" type="button" style="flex:1;margin-bottom:0" title="Tự động phát hiện lỗi tràn ngang/vỡ khung, tiêm CSS vá lỗi trực tiếp qua CDP &amp; xác minh đạt 100/100">
+              ✦ Auto-Fix CSS (100/100)
+            </button>
+            <button id="inspect-responsive" class="btn btn-hero" type="button" style="flex:0.95;margin-bottom:0" title="Kiểm thử Responsive đa màn hình &amp; đa nền tảng (Mobile + Tablet + Desktop + Linux + TV)">
+              ✦ Ma trận Đa Màn Hình
+            </button>
+          </div>
+          <div id="responsive-matrix-cards" class="resp-matrix" role="group" aria-label="Ma trận Đa Màn Hình &amp; Đa Hệ Điều Hành">
+            <button type="button" class="resp-vp-card" data-vp-device="iphone_13" title="Giả lập Mobile iOS 18 / Android 15 (375×812 @3x)">
+              <span class="resp-vp-head"><span class="resp-vp-name">Mobile</span><span id="resp-score-mobile" class="resp-vp-badge">375×812</span></span>
+              <span id="resp-meta-mobile" class="resp-vp-meta">iOS 18 · Android 15</span>
+            </button>
+            <button type="button" class="resp-vp-card" data-vp-device="ipad" title="Giả lập Tablet iPadOS 18 (768×1024 @2x)">
+              <span class="resp-vp-head"><span class="resp-vp-name">Tablet</span><span id="resp-score-tablet" class="resp-vp-badge">768×1024</span></span>
+              <span id="resp-meta-tablet" class="resp-vp-meta">iPad Air · iPad Pro</span>
+            </button>
+            <button type="button" class="resp-vp-card" data-vp-device="macos_sequoia" title="Giả lập Desktop Windows 11 / macOS Sequoia / ChromeOS">
+              <span class="resp-vp-head"><span class="resp-vp-name">Desktop</span><span id="resp-score-desktop" class="resp-vp-badge">1440×900</span></span>
+              <span id="resp-meta-desktop" class="resp-vp-meta">Win11 · macOS · CrOS</span>
+            </button>
+            <button type="button" class="resp-vp-card" data-vp-device="linux_ubuntu" title="Giả lập 6 bản phân phối Linux (Ubuntu, Mint, Fedora, Manjaro, Elementary, Zorin)">
+              <span class="resp-vp-head"><span class="resp-vp-name">Linux (6)</span><span id="resp-score-linux" class="resp-vp-badge">1920×1080</span></span>
+              <span id="resp-meta-linux" class="resp-vp-meta">Ubuntu · Fedora</span>
+            </button>
+            <button type="button" class="resp-vp-card" data-vp-device="harmonyos_next" title="Giả lập HarmonyOS NEXT, OriginOS, GrapheneOS, LineageOS, Ubuntu Touch, Sailfish OS">
+              <span class="resp-vp-head"><span class="resp-vp-name">Alt OS</span><span id="resp-score-altos" class="resp-vp-badge">416×900</span></span>
+              <span id="resp-meta-altos" class="resp-vp-meta">Harmony · Origin</span>
+            </button>
+            <button type="button" class="resp-vp-card" data-vp-device="lg_webos_tv" title="Giả lập Smart TV (LG webOS, Hisense VIDAA 10ft) &amp; KaiOS 240×320 D-Pad">
+              <span class="resp-vp-head"><span class="resp-vp-name">TV/KaiOS</span><span id="resp-score-tv" class="resp-vp-badge">10ft/Key</span></span>
+              <span id="resp-meta-tv" class="resp-vp-meta">webOS · VIDAA</span>
+            </button>
+          </div>
+          <div class="row gap filter-bar">
+            <select id="device-preset-select" aria-label="Chọn hệ điều hành và thiết bị giả lập" style="flex:1">
+              <optgroup label="iOS 18 &amp; iPadOS 18 (iPhone / iPad)">
+                <option value="iphone_13">iPhone 13 · iOS</option>
+                <option value="iphone_15_pro_max">iPhone 15PM · iOS</option>
+                <option value="iphone_se">iPhone SE · iOS</option>
+                <option value="ipad">iPad Air · iPadOS</option>
+                <option value="ipad_pro">iPad Pro · iPadOS</option>
+              </optgroup>
+              <optgroup label="Android 15, OriginOS &amp; HarmonyOS / NEXT">
+                <option value="pixel_8">Pixel 8 · Android</option>
+                <option value="vivo_v2417a">Vivo X100 · OriginOS</option>
+                <option value="harmonyos">Mate 60 · HarmonyOS</option>
+                <option value="harmonyos_next">Mate 70 · HarmonyNEXT</option>
+              </optgroup>
+              <optgroup label="Desktop OS (Windows / macOS / ChromeOS)">
+                <option value="win11_desktop">Windows 11 Desktop</option>
+                <option value="desktop_fhd">Windows 11 Full HD</option>
+                <option value="laptop">Windows 11 Laptop</option>
+                <option value="macos_sequoia">macOS Sequoia MBP</option>
+                <option value="imac_sequoia">macOS Sequoia iMac</option>
+                <option value="chromeos">ChromeOS Plus</option>
+              </optgroup>
+              <optgroup label="Linux Distros (Ubuntu / Mint / Fedora / Manjaro / Elementary / Zorin)">
+                <option value="linux_ubuntu">Ubuntu 24.04 LTS</option>
+                <option value="linux_mint">Linux Mint 22</option>
+                <option value="linux_fedora">Fedora 41 Wayland</option>
+                <option value="linux_manjaro">Manjaro KDE Plasma</option>
+                <option value="linux_elementary">Elementary OS 8</option>
+                <option value="linux_zorin">Zorin OS 17 Core</option>
+              </optgroup>
+              <optgroup label="Privacy &amp; Mobile Linux OS (Graphene / Lineage / Ubuntu Touch / Sailfish)">
+                <option value="grapheneos">GrapheneOS Pixel 8</option>
+                <option value="lineageos">LineageOS 21 AOSP</option>
+                <option value="ubuntu_touch">Ubuntu Touch Phone</option>
+                <option value="sailfish_os">Sailfish OS Jolla</option>
+              </optgroup>
+              <optgroup label="Feature Phone &amp; Smart TV OS (KaiOS / webOS / VIDAA)">
+                <option value="kaios">KaiOS 3.1 (240×320)</option>
+                <option value="lg_webos_tv">LG webOS Smart TV</option>
+                <option value="hisense_vidaa_tv">Hisense VIDAA TV</option>
+              </optgroup>
+            </select>
+            <button id="device-preset-apply" class="btn tiny" type="button" title="Áp dụng kích thước thiết bị cho tab đang mở">Giả lập</button>
+            <button id="device-preset-reset" class="btn tiny ghost" type="button" title="Khôi phục kích thước màn hình gốc">Reset</button>
+            <button id="device-mirror-toggle" class="btn tiny ghost" type="button" title="Đồng bộ cuộn &amp; click đa màn hình (Responsively Mirror)">Mirror</button>
+            <button id="hud-overlay-toggle" class="btn tiny ghost" type="button" title="Bật/Tắt Shadow DOM HUD Overlay trên trang (Plasmo/Loom/Scribe style)">HUD</button>
+            <button id="agent-glow-toggle" class="btn tiny ghost" type="button" title="Bật/Tắt viền sáng Agent Glow + Phantom Cursor (Claude in Chrome style)">Glow</button>
+          </div>
+          <div class="inspector-grid">
+            <button id="inspect-diag" class="btn primary tiny" type="button" title="Chẩn đoán QA tổng hợp (Console, Network, A11y, Perf, Ảnh hỏng)">✦ Chẩn đoán QA</button>
+            <button id="inspect-uiux" class="btn primary tiny" type="button" title="Thẩm định bố cục UI/UX (Tràn ngang, cắt chữ, đè phần tử, nút lệch cỡ)">✦ Audit UI/UX</button>
+            <button id="inspect-prompt-scan" class="btn primary tiny" type="button" title="Quét bảo mật Prompt Injection, Unicode ẩn &amp; Phishing URL (Claude Guard)">✦ Guard Scan</button>
+            <button id="inspect-gif-export" class="btn tiny" type="button" title="Ghi &amp; xuất GIF89a Storyboard kèm vòng tròn click và nhãn hành động">✦ GIF Storyboard</button>
+            <button id="inspect-audit" class="btn tiny" type="button" title="Kiểm tra trợ năng WCAG AA (A11y Audit)">A11y Audit</button>
+            <button id="inspect-perf" class="btn tiny" type="button" title="Audit Performance &amp; Web Vitals on active tab">Perf / Vitals</button>
+            <button id="inspect-auth" class="btn tiny" type="button" title="Inspect Auth / SSO state &amp; Bot / Challenge widgets on active tab">Auth &amp; Bot</button>
+            <button id="inspect-stealth" class="btn tiny" type="button" title="Inspect Stealth, Bot Fingerprint &amp; Challenge Archetype on active tab">Stealth &amp; FP</button>
+            <button id="inspect-storage" class="btn tiny" type="button" title="Inspect Web Storage, IndexedDB &amp; Service Workers on active tab">Storage</button>
+            <button id="inspect-net" class="btn tiny" type="button" title="Inspect WebSocket, SSE &amp; HAR Mock state">WS / Mock</button>
+            <button id="inspect-webmcp" class="btn tiny" type="button" title="Quét WebMCP (Chrome 145+)">WebMCP</button>
+          </div>
+          <pre id="inspect-out" class="out">Chọn một công cụ kiểm tra nhanh trên tab đang mở.</pre>
+          <div id="inspect-msg" class="msg" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <strong>Danh mục 47 Agent Tools</strong>
+            <span id="tools-count" class="pill">47</span>
+          </div>
+          <div class="row gap filter-bar">
+            <input
+              id="tools-search"
+              type="search"
+              aria-label="Tìm kiếm trong 47 tool"
+              placeholder="Tìm tool (vd: visual_diff, network, webmcp)…"
+            />
+            <select id="tools-filter-risk" aria-label="Lọc theo mức độ rủi ro">
+              <option value="all">Mọi mức</option>
+              <option value="read">Read-only</option>
+              <option value="write">Write</option>
+              <option value="destructive">Destructive</option>
+              <option value="confirm">Cần confirm</option>
+            </select>
+          </div>
+          <div class="table-scroll">
+            <table id="tools-table" class="table">
+              <caption class="sr-only">Danh sách 47 công cụ điều khiển trình duyệt và phân loại rủi ro</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tool</th>
+                  <th scope="col">Rủi ro</th>
+                  <th scope="col">Cờ bảo vệ</th>
+                </tr>
+              </thead>
+              <tbody id="tools-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-baselines" class="panel" role="tabpanel" aria-labelledby="tab-baselines" tabindex="0" hidden>
+        <div class="card">
+          <div class="row">
+            <strong>Visual baselines</strong>
+            <span id="baseline-count" class="pill">0</span>
+          </div>
+          <div id="baseline-summary" class="muted">Chưa có baseline nào.</div>
+
+          <div class="quota-box">
+            <div class="row">
+              <span class="muted">Session storage</span>
+              <span id="baseline-quota-text" class="mono muted">0 KB / 8192 KB (0%)</span>
+            </div>
+            <progress id="baseline-quota-bar" class="quota-bar" max="8388608" value="0"></progress>
+          </div>
+
+          <div class="row gap filter-bar">
+            <input
+              id="baseline-filter"
+              type="search"
+              aria-label="Lọc baseline theo tab hoặc tên"
+              placeholder="Lọc theo tab, tên baseline, hoặc client…"
+            />
+          </div>
+
+          <table id="baseline-table" class="table" hidden>
+            <caption class="sr-only">Baseline theo tab và tên</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tab</th>
+                <th scope="col">Tên</th>
+                <th scope="col">Kích thước</th>
+              </tr>
+            </thead>
+            <tbody id="baseline-rows"></tbody>
+          </table>
+          <div class="row gap actions wrap">
+            <button id="baseline-capture" class="btn primary tiny" type="button">Chụp baseline tab hiện tại</button>
+            <button id="baseline-clear" class="btn danger tiny" type="button">Xoá tất cả baseline</button>
+          </div>
+          <div id="baseline-msg" class="msg" role="status" aria-live="polite"></div>
+          <p class="hint">
+            Baseline nằm trong bộ nhớ session của service worker (tối đa 8MB), tách theo client + tab + tên.
+          </p>
+        </div>
+      </section>
+
+      <section id="panel-leases" class="panel" role="tabpanel" aria-labelledby="tab-leases" tabindex="0" hidden>
+        <div class="card">
+          <div class="row">
+            <strong>Tab leases</strong>
+            <span id="lease-count" class="pill">0</span>
+          </div>
+          <table id="lease-table" class="table" hidden>
+            <caption class="sr-only">Lease đang giữ theo tab</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tab</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Còn lại</th>
+                <th scope="col"><span class="sr-only">Hành động</span></th>
+              </tr>
+            </thead>
+            <tbody id="lease-rows"></tbody>
+          </table>
+          <div id="lease-empty" class="muted">Không có lease nào.</div>
+          <div class="row gap actions">
+            <button id="lease-clear-all" class="btn danger tiny" type="button">Thu hồi tất cả lease</button>
+          </div>
+          <div id="lease-msg" class="msg" role="status" aria-live="polite"></div>
+          <p class="hint">
+            Popup là local control: có thể thu hồi lease của bất kỳ client nào, kể cả agent đang chạy.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <strong>Cấp quyền mượn tab (Borrow grant)</strong>
+          </div>
+          <div class="row gap filter-bar">
+            <input
+              id="lease-borrow-tab"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="Tab ID"
+              aria-label="Tab ID cần cấp quyền mượn"
+            />
+            <input
+              id="lease-borrow-requester"
+              type="text"
+              placeholder="Requester clientId (vd: agent-2)"
+              aria-label="Requester clientId"
+              spellcheck="false"
+            />
+          </div>
+          <div class="row gap actions">
+            <button id="lease-borrow-mint" type="button" class="btn tiny">Cấp quyền mượn (60s)</button>
+          </div>
+          <div id="lease-borrow-grant" class="mono muted"></div>
+          <p class="hint">
+            Cấp grantId dùng 1 lần (hạn 60s) để client khác mượn tab tạm thời mà không lộ lease gen.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span id="proto" class="muted">protocol v2</span>
+      <a href="https://github.com/" id="docs" class="muted" target="_blank" rel="noreferrer">hướng dẫn</a>
+    </footer>
+    </div>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

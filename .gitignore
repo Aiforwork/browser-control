@@ -1,0 +1,43 @@
+node_modules/
+mcp/node_modules/
+memory/node_modules/
+dist/
+agents/.queue/
+agents/state.json
+test/.gate.json
+*.log
+*-out.txt
+
+# Generated gate/live/benchmark logs (local only)
+/*.txt
+bench/last-*.json
+bench/policy-eval.json
+bench/last.json
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Nested task checkouts are independent worktrees, not extension source.
+.worktrees/
+
+# Graphify machine-local interpreter/cache/scratch (keep graph.json, GRAPH_REPORT.md, graph.html, wiki/, manifest.json tracked)
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/.graphify_detect.json
+graphify-out/.graphify_extract.json
+graphify-out/.graphify_ast.json
+graphify-out/.graphify_semantic.json
+graphify-out/.graphify_analysis.json
+graphify-out/.graphify_chunk_*.json
+graphify-out/.graphify_partial.txt
+graphify-out/.graphify_build_state.json
+graphify-out/.graphify_labels.pending.json
+graphify-out/.pending_changes
+graphify-out/.pending_full
+graphify-out/.needs_update
+graphify-out/.rebuild.lock
+graphify-out/cache/
+graphify-out/20??-??-??/

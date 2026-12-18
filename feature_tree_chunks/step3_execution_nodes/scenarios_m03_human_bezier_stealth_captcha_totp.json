@@ -1,0 +1,178 @@
+{
+  "step": 3,
+  "module_id": "M03",
+  "slug": "m03_human_bezier_stealth_captcha_totp",
+  "name": "Chuột Sinh Học Cubic Bezier + WindMouse Fitts's Law, Chống Phát Hiện Bot, Vượt CAPTCHA (F03/F07) & 2FA TOTP (F19)",
+  "contextcraft_tier": "FULL (u=1.00) — Execution Nodes with Preconditions, Action, Expected & Verifier",
+  "execution_nodes": [
+    {
+      "node_id": "NODE-M03-01",
+      "sub_feature": "F03.1",
+      "title": "Sinh quỹ đạo chuột WindMouse + Meyer's Law và vi chuyển động tiếp cận đích (Sub-movement Homing)",
+      "preconditions": [
+        "Module lib/human.js sẵn sàng với buildWindMousePath và buildBezierPath."
+      ],
+      "action_stimulus": "Gọi buildWindMousePath({ x: 100, y: 100 }, { x: 800, y: 600 }, { targetWidth: 24 }).",
+      "expected_behavior": {
+        "ok": true,
+        "bezierSteps_gte": 10,
+        "phase_annotated": true,
+        "peak_velocity_front_loaded": true,
+        "homing_steps_present": true,
+        "verification_command": "node --test test/unit/m03-biometrics-stealth.test.mjs"
+      },
+      "ears_specification": "WHILE (Module lib/human.js sẵn sàng.), WHEN (Gọi buildWindMousePath cho đích hẹp ở khoảng cách xa.), THE M03 SHALL đảm bảo ({\"ok\":true,\"bezierSteps_gte\":10,\"phase_annotated\":true,\"peak_velocity_front_loaded\":true,\"homing_steps_present\":true,\"verification_command\":\"node --test test/unit/m03-biometrics-stealth.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/m03-biometrics-stealth.test.mjs",
+        "pass_criteria": "Exit code 0; đỉnh vận tốc rơi vào t=0.20-0.60 (Meyer's law) và có pha vi hiệu chỉnh homing."
+      }
+    },
+    {
+      "node_id": "NODE-M03-02",
+      "sub_feature": "F03.1",
+      "title": "Nhịp gõ Gaussian, gối phím digram nhanh (Rollover Overlap) và tự sửa lỗi phím lân cận (Typo Correction)",
+      "preconditions": [
+        "Module lib/human.js sẵn sàng với buildTypingScheduleV2 và buildTypingSchedule."
+      ],
+      "action_stimulus": "Gọi buildTypingScheduleV2('the quick brown fox', { wpm: 75, rollover: true }) và buildTypingScheduleV2('test', { typoRate: 0.15 }).",
+      "expected_behavior": {
+        "ok": true,
+        "dwell_variance_natural": true,
+        "fast_digram_rollover_negative_flight": true,
+        "typo_backspace_sequence_generated": true,
+        "verification_command": "node --test test/unit/m03-biometrics-stealth.test.mjs"
+      },
+      "ears_specification": "WHILE (Module lib/human.js sẵn sàng.), WHEN (Gọi buildTypingScheduleV2 với tốc độ cao hoặc bật tỷ lệ lỗi gõ.), THE M03 SHALL đảm bảo ({\"ok\":true,\"dwell_variance_natural\":true,\"fast_digram_rollover_negative_flight\":true,\"typo_backspace_sequence_generated\":true,\"verification_command\":\"node --test test/unit/m03-biometrics-stealth.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/m03-biometrics-stealth.test.mjs",
+        "pass_criteria": "Exit code 0; digram 'th' có flightMs < 0 (nhấn trước khi nhả) và typo sinh kèm Backspace tự nhiên."
+      }
+    },
+    {
+      "node_id": "NODE-M03-03",
+      "sub_feature": "F03.2",
+      "title": "Phát hiện và xác thực Cloudflare Turnstile / reCAPTCHA bằng quỹ đạo chuột sinh học (AGI F03)",
+      "preconditions": [
+        "Trang web chứa iframe Cloudflare Turnstile tại tọa độ (248, 312) kích thước 300x65."
+      ],
+      "action_stimulus": "Gọi runCaptchaVerifySkill({ tabId: 5, sendCdp }) hoặc gửi lệnh '/f3 xác thực captcha chống bot'.",
+      "expected_behavior": {
+        "ok": true,
+        "detected": true,
+        "verified": true,
+        "challengeType": "cloudflare_turnstile",
+        "trajectorySteps_gte": 12,
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs"
+      },
+      "ears_specification": "WHILE (Trang web chứa iframe Cloudflare Turnstile tại tọa độ (248, 312) kích thước 300x65.), WHEN (Gọi runCaptchaVerifySkill({ tabId: 5, sendCdp }) hoặc gửi lệnh '/f3 xác thực captcha chống bot'.), THE M03 SHALL đảm bảo ({\"ok\":true,\"detected\":true,\"verified\":true,\"challengeType\":\"cloudflare_turnstile\",\"trajectorySteps_gte\":12,\"verification_command\":\"node --test test/unit/phase-o-ai-chat-studio.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/phase-o-ai-chat-studio.test.mjs",
+        "pass_criteria": "Exit code 0; runCaptchaVerifySkill xác định đúng tọa độ checkbox và hoàn tất >=12 bước Bezier."
+      }
+    },
+    {
+      "node_id": "NODE-M03-04",
+      "sub_feature": "F03.2",
+      "title": "Giải 9 dạng thử thách chống bot nâng cao: kéo thanh trượt (Slider Overshoot), nhấn giữ (Press-and-Hold), xoay ảnh, lưới hình ảnh, giải toán & cảm ứng đa điểm",
+      "preconditions": [
+        "Trang web hiển thị thử thách slider, press_and_hold, rotate, visual_grid, text_captcha hoặc yêu cầu vuốt/chạm cảm ứng đa điểm."
+      ],
+      "action_stimulus": "Gọi planSliderSteps(100, 200, 240), planHoldSteps(150, 250, 1200), buildTouchGesturePoints('pinch', ...) và click({ solveChallenge: true }).",
+      "expected_behavior": {
+        "ok": true,
+        "slider_overshoot_settled": true,
+        "hold_micro_tremor": true,
+        "multi_archetype_solved": true,
+        "verification_command": "node --test test/unit/human.test.mjs test/unit/auth.test.mjs"
+      },
+      "ears_specification": "WHILE (Trang web hiển thị thử thách slider, press_and_hold, rotate, visual_grid, text_captcha hoặc yêu cầu vuốt/chạm cảm ứng đa điểm.), WHEN (Gọi planSliderSteps(100, 200, 240), planHoldSteps(150, 250, 1200), buildTouchGesturePoints('pinch', ...) và click({ solveChallenge: true }).), THE M03 SHALL đảm bảo ({\"ok\":true,\"slider_overshoot_settled\":true,\"hold_micro_tremor\":true,\"multi_archetype_solved\":true,\"verification_command\":\"node --test test/unit/human.test.mjs test/unit/auth.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/human.test.mjs test/unit/auth.test.mjs",
+        "pass_criteria": "Exit code 0; toàn bộ 9 dạng thử thách và cảm ứng sinh trắc học vượt qua kiểm định."
+      }
+    },
+    {
+      "node_id": "NODE-M03-05",
+      "sub_feature": "F03.3",
+      "title": "Sinh mã 2FA TOTP 6–8 chữ số chuẩn RFC-6238, tự bù trễ chu kỳ 30s (nextCode), bóc OTP từ tab Email và giả lập Passkey WebAuthn (AGI F19)",
+      "preconditions": [
+        "Module lib/auth.js (generateTotp, parseOtpAuthUri, fillTotpOrMfa, handleWebAuthnEmulate) và tính năng F19 trong lib/ai-studio.mjs sẵn sàng."
+      ],
+      "action_stimulus": "Gọi generateTotp, emulate({ action: 'totp_fill', timestampMs: 29000 }), emulate({ action: 'extract_otp' }), emulate({ action: 'webauthn_enable' }) và runUniversalAgiFeatureSkill({ featureId: 19 }).",
+      "expected_behavior": {
+        "ok": true,
+        "code": "F19",
+        "totp_digits": 6,
+        "rollover_uses_nextCode": true,
+        "webauthn_virtual_authenticator": true,
+        "verification_command": "node --test test/unit/auth.test.mjs"
+      },
+      "ears_specification": "WHILE (Module lib/auth.js (generateTotp, parseOtpAuthUri, fillTotpOrMfa, handleWebAuthnEmulate) và tính năng F19 trong lib/ai-studio.mjs sẵn sàng.), WHEN (Gọi generateTotp, emulate({ action: 'totp_fill', timestampMs: 29000 }), emulate({ action: 'extract_otp' }), emulate({ action: 'webauthn_enable' }) và runUniversalAgiFeatureSkill({ featureId: 19 }).), THE M03 SHALL đảm bảo ({\"ok\":true,\"code\":\"F19\",\"totp_digits\":6,\"rollover_uses_nextCode\":true,\"webauthn_virtual_authenticator\":true,\"verification_command\":\"node --test test/unit/auth.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/auth.test.mjs",
+        "pass_criteria": "Exit code 0; mã TOTP đúng chuẩn RFC-6238, tự chọn nextCode khi còn <=2s và kích hoạt Virtual Passkey."
+      }
+    },
+    {
+      "node_id": "NODE-M03-06",
+      "sub_feature": "F03.4",
+      "title": "Kích hoạt tàng hình thế hệ 2 (Stealth v2) với che giấu toString native code và nhiễu vi lượng Canvas/Audio",
+      "preconditions": [
+        "Module lib/stealth-v2.mjs sẵn sàng."
+      ],
+      "action_stimulus": "Gọi buildStealthScriptV2({ languages: ['en-US'], seed: 42 }) và evalIsolatedCdp trên trang thử nghiệm.",
+      "expected_behavior": {
+        "ok": true,
+        "toString_native_code_masked": true,
+        "no_detectable_global_leak": true,
+        "seeded_canvas_audio_noise_active": true,
+        "verification_command": "node --test test/unit/m03-biometrics-stealth.test.mjs"
+      },
+      "ears_specification": "WHILE (Module lib/stealth-v2.mjs sẵn sàng.), WHEN (Gọi buildStealthScriptV2 và đánh giá qua evalIsolatedCdp.), THE M03 SHALL đảm bảo ({\"ok\":true,\"toString_native_code_masked\":true,\"no_detectable_global_leak\":true,\"seeded_canvas_audio_noise_active\":true,\"verification_command\":\"node --test test/unit/m03-biometrics-stealth.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/m03-biometrics-stealth.test.mjs",
+        "pass_criteria": "Exit code 0; Function.prototype.toString trả về [native code] và không để lộ biến toàn cục lạ."
+      }
+    },
+    {
+      "node_id": "NODE-M03-07",
+      "sub_feature": "F03.5",
+      "title": "Chấm điểm định lượng Entropy sinh trắc học hành vi (Behavioral Telemetry Entropy Scorer 0–100)",
+      "preconditions": [
+        "Hàm scoreBehavioralEntropy trong lib/stealth-v2.mjs sẵn sàng."
+      ],
+      "action_stimulus": "Chấm điểm đường di chuyển thẳng tuyến tính (bot) và đường WindMouse/Bezier (human).",
+      "expected_behavior": {
+        "bot_score_lt_50": true,
+        "human_score_gte_70": true,
+        "parts_evaluated": 4,
+        "verification_command": "node --test test/unit/m03-biometrics-stealth.test.mjs"
+      },
+      "ears_specification": "WHILE (Hàm scoreBehavioralEntropy sẵn sàng.), WHEN (Chấm điểm chuỗi dữ liệu đầu vào bot và human.), THE M03 SHALL phân định rõ ràng ({\"bot_score_lt_50\":true,\"human_score_gte_70\":true,\"parts_evaluated\":4,\"verification_command\":\"node --test test/unit/m03-biometrics-stealth.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/m03-biometrics-stealth.test.mjs",
+        "pass_criteria": "Exit code 0; bot score < 50 và human score >= 70 với 4 chỉ số (straightness, velocityPeak, stepVariation, timingJitter)."
+      }
+    },
+    {
+      "node_id": "NODE-M03-08",
+      "sub_feature": "F03.6",
+      "title": "Phân giải phím vật lý nâng cao (Numpad, Modifiers Location) và phát sự kiện qua CDP",
+      "preconditions": [
+        "Module lib/keyboard.js sẵn sàng."
+      ],
+      "action_stimulus": "Gọi parseKey('Numpad5'), parseKey('Control_L'), parseKey('Shift_R') và keyEventPayloads.",
+      "expected_behavior": {
+        "numpad_location_3": true,
+        "left_modifier_location_1": true,
+        "right_modifier_location_2": true,
+        "verification_command": "node --test test/unit/m03-biometrics-stealth.test.mjs"
+      },
+      "ears_specification": "WHILE (Module lib/keyboard.js sẵn sàng.), WHEN (Phân giải phím numpad hoặc phím bổ trợ trái/phải.), THE M03 SHALL đảm bảo vị trí phần cứng ({\"numpad_location_3\":true,\"left_modifier_location_1\":true,\"right_modifier_location_2\":true,\"verification_command\":\"node --test test/unit/m03-biometrics-stealth.test.mjs\"}).",
+      "karpathy_verifier_contract": {
+        "verification_command": "node --test test/unit/m03-biometrics-stealth.test.mjs",
+        "pass_criteria": "Exit code 0; location của Numpad là 3, Left modifier là 1, Right modifier là 2."
+      }
+    }
+  ]
+}

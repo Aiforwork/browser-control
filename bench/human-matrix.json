@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 2,
+  "runId": "2026-10-30T20-32-48-019Z",
+  "browser": "oc97a9bc753f31",
+  "version": "v2.41.0",
+  "only": null,
+  "startedAt": "2026-10-30T20:32:48.019Z",
+  "preflight": "OK doctor: bridge=server ext=v2.41.0 tools=95 clients=13 warmup=pass",
+  "rows": [
+    {
+      "id": "incolumitas",
+      "url": "https://bot.incolumitas.com/",
+      "kind": "page",
+      "verdict": "BLOCKED",
+      "reason": "abs.incolumitas.com unavailable (frames undefined); behavioral score cannot be computed",
+      "evidence": {
+        "score": null,
+        "behavioral": "...",
+        "bdClient": false
+      },
+      "input": {
+        "via": "cdp",
+        "reason": null
+      },
+      "visible": true,
+      "attempts": 1,
+      "durationMs": 18732
+    },
+    {
+      "id": "incolumitas-behavior",
+      "url": "https://bot.incolumitas.com/#botBehavior",
+      "kind": "blocked",
+      "verdict": "BLOCKED",
+      "reason": "abs.incolumitas.com 502/CORS + newTests.js frames undefined (do not retry)",
+      "evidence": {},
+      "attempts": 0,
+      "input": null
+    },
+    {
+      "id": "deviceinfo",
+      "url": "https://deviceandbrowserinfo.com/are_you_a_bot",
+      "kind": "page",
+      "verdict": "PASS",
+      "reason": "no failed checklist line",
+      "evidence": {
+        "isBot": false,
+        "flags": [],
+        "headline": "✅ You are human!"
+      },
+      "input": {
+        "via": "cdp",
+        "reason": null
+      },
+      "visible": true,
+      "attempts": 1,
+      "durationMs": 5522
+    },
+    {
+      "id": "pixelscan",
+      "url": "https://pixelscan.net/",
+      "kind": "page",
+      "verdict": "PASS",
+      "reason": "consistent, no proxy, no masking, no automated behavior",
+      "evidence": {
+        "status": "consistent",
+        "proxy": "No proxy detected",
+        "masking": "No masking detected",
+        "bot": "No automated behavior detected",
+        "action": "click",
+        "clickVia": "cdp"
+      },
+      "input": {
+        "via": "cdp",
+        "reason": null
+      },
+      "visible": true,
+      "attempts": 1,
+      "durationMs": 8983
+    },
+    {
+      "id": "iphey",
+      "url": "https://iphey.com/",
+      "kind": "page",
+      "verdict": "PASS",
+      "reason": "trust 100 (Trustworthy), no unreliable flag",
+      "evidence": {
+        "score": 100,
+        "label": "Trustworthy",
+        "bot": "BOT hasCDP false hasWebdriver false hasUserAgent false hasNavigator false"
+      },
+      "input": {
+        "via": "cdp",
+        "reason": null
+      },
+      "visible": true,
+      "attempts": 1,
+      "durationMs": 10444
+    },
+    {
+      "id": "creepjs",
+      "url": "https://abrahamjuliot.github.io/creepjs/",
+      "kind": "page",
+      "verdict": "PASS",
+      "reason": "trust n/a, lies n/a, headless 0%, stealth 0%, like-headless 19% (trust/lies not rendered by this creepjs build)",
+      "evidence": {
+        "trust": null,
+        "lies": null,
+        "headless": 0,
+        "stealth": 0,
+        "likeHeadless": 19,
+        "chromium": true
+      },
+      "input": {
+        "via": "cdp",
+        "reason": null
+      },
+      "visible": true,
+      "attempts": 1,
+      "durationMs": 23099
+    },
+    {
+      "id": "browserleaks-tls",
+      "url": "https://browserleaks.com/tls",
+      "kind": "native",
+      "verdict": "N/A",
+      "reason": "TLS/JA3 fingerprint is set by the network stack (JA3 0df8538aae9fe0becd3be9939589eef7)",
+      "evidence": {
+        "ja3": "0df8538aae9fe0becd3be9939589eef7",
+        "ja4": "t13d1517h2_8daaf6152771_cb7bf5808d99",
+        "ja3n": "bd4930bd9b000ee684830e44bab76fdf"
+      },
+      "input": {
+        "via": "cdp",
+        "reason": null
+      },
+      "visible": true,
+      "attempts": 1,
+      "durationMs": 4142
+    },
+    {
+      "id": "tls-peet",
+      "url": "https://tls.peet.ws/api/all",
+      "kind": "native",
+      "verdict": "N/A",
+      "reason": "TLS/JA3/JA4 + HTTP2 frame order are native (JA3 c6c1472f2412f51939c58ac2018eab6f)",
+      "evidence": {
+        "ja3": "c6c1472f2412f51939c58ac2018eab6f",
+        "ja4": "t13d1518h2_8daaf6152771_e2d80978ab2e",
+        "ja3n": null
+      },
+      "input": {
+        "via": "cdp",
+        "reason": null
+      },
+      "visible": true,
+      "attempts": 1,
+      "durationMs": 3384
+    },
+    {
+      "id": "hcaptcha-demo",
+      "url": "https://accounts.hcaptcha.com/demo",
+      "kind": "captcha",
+      "verdict": "PASS",
+      "reason": "captcha widget rendered; render-only, never solved",
+      "evidence": {
+        "widget": true,
+        "iframe": true
+      },
+      "input": {
+        "via": "cdp",
+        "reason": null
+      },
+      "visible": true,
+      "attempts": 1,
+      "durationMs": 2511
+    },
+    {
+      "id": "turnstile-demo",
+      "url": "https://demo.turnstile.workers.dev/",
+      "kind": "captcha",
+      "verdict": "PASS",
+      "reason": "captcha widget rendered; render-only, never solved",
+      "evidence": {
+        "widget": true,
+        "iframe": false
+      },
+      "input": {
+        "via": "cdp",
+        "reason": null
+      },
+      "visible": true,
+      "attempts": 1,
+      "durationMs": 1297
+    },
+    {
+      "id": "recaptcha-v3",
+      "url": "https://antcpt.com/score_detector/",
+      "kind": "captcha",
+      "verdict": "N/A",
+      "reason": "captcha scope: v3 score 0.9 recorded; not part of the human verdict",
+      "evidence": {
+        "score": 0.9,
+        "widget": true
+      },
+      "input": {
+        "via": "cdp",
+        "reason": null
+      },
+      "visible": true,
+      "attempts": 1,
+      "durationMs": 4923
+    },
+    {
+      "id": "fingerprint",
+      "url": "https://fingerprint.com/demo/",
+      "kind": "page",
+      "verdict": "FAIL",
+      "reason": "confidence 0.98 < 1",
+      "evidence": {
+        "visitorId": "yisiEH0I4yI5to7qALDO",
+        "confidence": 0.98,
+        "suspect": "label present"
+      },
+      "input": {
+        "via": "cdp",
+        "reason": null
+      },
+      "visible": true,
+      "attempts": 1,
+      "durationMs": 7053
+    },
+    {
+      "id": "sannysoft",
+      "url": "https://bot.sannysoft.com/",
+      "kind": "page",
+      "verdict": "PASS",
+      "reason": "all 58 rows passed",
+      "evidence": {
+        "webdriver": "missing (passed)",
+        "plugins": "5",
+        "webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 (0x00002584) Direct3D11 vs_5_0 ps_5_0, D3",
+        "failed": []
+      },
+      "input": {
+        "via": "cdp",
+        "reason": null
+      },
+      "visible": true,
+      "attempts": 1,
+      "durationMs": 5050
+    },
+    {
+      "id": "amiunique",
+      "url": "https://amiunique.org/fingerprint",
+      "kind": "page",
+      "verdict": "N/A",
+      "reason": "real browser is unique by design; uniqueness ratio not rendered",
+      "evidence": {
+        "ratio": null,
+        "botFlag": null
+      },
+      "input": {
+        "via": "cdp",
+        "reason": null
+      },
+      "visible": true,
+      "attempts": 1,
+      "durationMs": 10696
+    }
+  ],
+  "summary": {
+    "counts": {
+      "BLOCKED": 2,
+      "PASS": 7,
+      "N/A": 4,
+      "FAIL": 1
+    },
+    "failures": 1,
+    "lines": [
+      "BLOCKED incolumitas: abs.incolumitas.com unavailable (frames undefined); behavioral score cannot be computed",
+      "BLOCKED incolumitas-behavior: abs.incolumitas.com 502/CORS + newTests.js frames undefined (do not retry)",
+      "N/A browserleaks-tls: TLS/JA3 fingerprint is set by the network stack (JA3 0df8538aae9fe0becd3be9939589eef7)",
+      "N/A tls-peet: TLS/JA3/JA4 + HTTP2 frame order are native (JA3 c6c1472f2412f51939c58ac2018eab6f)",
+      "N/A recaptcha-v3: captcha scope: v3 score 0.9 recorded; not part of the human verdict",
+      "FAIL fingerprint: confidence 0.98 < 1",
+      "N/A amiunique: real browser is unique by design; uniqueness ratio not rendered"
+    ]
+  }
+}
